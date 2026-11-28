@@ -17,6 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from nx_deadline import render_deadline_callout
 
 ASSETS = "https://jfnewsom.github.io/is3513-assets"
+PLACEHOLDER_IMG = "images/PLACEHOLDER-DELETE-BEFORE-PUBLISH.png"  # loud temp image; lint blocks publish while present
 
 # ── Callout type → (css_class, icon, default_title) ──────────────────────────
 CALLOUT_MAP = {
@@ -519,6 +520,32 @@ def render_ai_assist(block):
     return callout("nx-purple", block.get("icon", "smart_toy"), block.get("title", "AI Assist"), body)
 
 
+def render_image_block(block):
+    """Inline figure. While src is the loud placeholder, it renders a can't-miss
+    banner (and lint blocks publish). Swap src to the real capture path to clear it.
+    Optional plannedSrc documents the intended final file for the author."""
+    src = block.get("src") or PLACEHOLDER_IMG
+    alt = h(block.get("alt") or block.get("caption") or "Screenshot")
+    caption = block.get("caption", "")
+    planned = block.get("plannedSrc", "")
+    ph_name = PLACEHOLDER_IMG.rsplit("/", 1)[-1]
+    is_ph = src.rsplit("/", 1)[-1] == ph_name
+    url = src if src.startswith("http") else f"{ASSETS}/{src.lstrip('/')}"
+    cls = "nx-figure nx-figure--placeholder" if is_ph else "nx-figure"
+    banner = ""
+    if is_ph:
+        hint = f' &rarr; save as <code>{h(planned)}</code>' if planned else ""
+        banner = ('      <div class="nx-figure-ph-banner">'
+                  '<span class="material-icons" aria-hidden="true">warning</span>'
+                  f'PLACEHOLDER &mdash; build the screencap and replace before publishing{hint}</div>\n')
+    figcap = f'      <figcaption class="nx-figcaption">{caption}</figcaption>\n' if caption else ""
+    return (f'    <figure class="{cls}">\n'
+            f'{banner}'
+            f'      <img src="{url}" alt="{alt}" loading="lazy">\n'
+            f'{figcap}'
+            f'    </figure>\n')
+
+
 def render_checkpoint_content(content_list):
     """Route each content block in a checkpoint to its renderer."""
     out = ""
@@ -530,6 +557,8 @@ def render_checkpoint_content(content_list):
             out += render_generic_table(block)
         elif btype == "steps":
             out += render_steps_block(block)
+        elif btype == "image":
+            out += render_image_block(block)
         elif btype == "conversionTable":
             out += render_conversion_table(block)
         elif btype == "cidrVisualizer":

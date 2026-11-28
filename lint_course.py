@@ -10,6 +10,8 @@ Checks (per project standards):
   E  Canvas referenced as a FILE SOURCE ("download from Canvas", etc.)
   E  Lab JSON with no corresponding rendered HTML (stale / never rendered)
   E  Textbook listed as a valid/counting reference (contradicts Citations policy)
+  E  Lab timesheetNote missing or not stating billing status (foundation=internal training, engagement=billable)
+  W  Placeholder screenshot still present (W normally; ERROR under --strict, the merge-into-main gate)
   W  File reference without an accompanying GitHub Pages link
   W  Expected client name absent from a client-facing lab
   W  Known structural bug: two "subheading" keys in one named_section object
@@ -30,6 +32,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent
 QUIET = "--quiet" in sys.argv
+STRICT = "--strict" in sys.argv   # promote the placeholder check to an ERROR for the pre-publish gate
 
 GITHUB_PAGES = "jfnewsom.github.io/is3513-assets"
 EXPECTED_CLIENTS = [
@@ -410,6 +413,71 @@ def check_lab_rendered(json_path, data):
 
 # ── main ─────────────────────────────────────────────────────────────────────
 
+# ── timesheet-note consistency ────────────────────────────────────
+# Added 2026-11-28. Every graded lab's time guide carries a `timesheetNote` that
+# tells the student how to log the unit's hours; the EP timesheet depends on it.
+# The field drifts when it is reused for an unrelated tip (Lab 4.1 once held a
+# cracking-time caveat; EP 1 and EP 5 held generic "don't rush" tips), silently
+# dropping the logging cue. Enforce that the note states the unit's billing status:
+#   foundation (training) labs  -> time is "internal ... training" (any adjective)
+#   engagement (EP) labs        -> time is "billable"
+# The Module-0 intro lab (1_0) is exempt: it has nothing to log.
+TS_INTERNAL_RE = re.compile(r"internal(?:\s+\w+)?\s+training", re.I)
+TS_BILLABLE_RE = re.compile(r"billable", re.I)
+
+
+def find_timesheet_note(data):
+    def walk(o):
+        if isinstance(o, dict):
+            if "timesheetNote" in o:
+                return o["timesheetNote"]
+            for v in o.values():
+                r = walk(v)
+                if r is not None:
+                    return r
+        elif isinstance(o, list):
+            for v in o:
+                r = walk(v)
+                if r is not None:
+                    return r
+    return walk(data)
+
+
+def check_timesheet_note(path, data, lab_id):
+    if lab_id == "1_0":
+        return  # Module-0 intro lab: nothing to log, nothing to report
+    note = find_timesheet_note(data)
+    if not note or not note.strip():
+        err(path, "no timesheetNote — every graded lab's time guide must tell the "
+                  "student how to log this unit's hours")
+        return
+    if data.get("meta", {}).get("labType", "") == "engagement":
+        if not TS_BILLABLE_RE.search(note):
+            err(path, "timesheetNote doesn't state the unit is client-billable — an "
+                      "engagement lab must tell the student how the EP timesheet bills it")
+    else:
+        if not TS_INTERNAL_RE.search(note):
+            err(path, "timesheetNote doesn't log the hours as internal training — a "
+                      "foundation lab must tell the student to log this unit as internal training")
+
+
+# ── placeholder screenshots ─────────────────────────────────────
+# Added 2026-11-28. Figures seeded with the loud PLACEHOLDER image must be replaced
+# with real captures before the course goes live. It's a WARNING during the build so
+# work can be pushed to the staging branch, and an ERROR under --strict, which is the
+# gate the merge of spring-2027 into main (CI runs `lint_course.py --strict` on PRs to main).
+PLACEHOLDER_IMG_NAME = "PLACEHOLDER-DELETE-BEFORE-PUBLISH.png"
+
+
+def check_placeholder_images(path, text):
+    n = text.count(PLACEHOLDER_IMG_NAME)
+    if not n:
+        return
+    msg = (f"{n} placeholder screenshot(s) still present "
+           f"(replace with real captures before merging to the live branch)")
+    (err if STRICT else warn)(path, msg)
+
+
 def lint():
     json_files = sorted((REPO / "pages").rglob("*.json"))
     if not json_files:
@@ -429,12 +497,14 @@ def lint():
         check_file_links(rel, data)
         check_double_subheading(jp, data)
         check_retired_values(rel, _flatten_markup(" \n".join(iter_strings(data))))
+        check_placeholder_images(rel, json.dumps(data))
 
         # lab-specific checks
         if "/labs/json/" in rel and jp.name.startswith("lab"):
             lab_id = data.get("meta", {}).get("labId", "").replace(".", "_")
             check_lab_rendered(rel, data)
             check_client_present(rel, data, lab_id)
+            check_timesheet_note(rel, data, lab_id)
 
     # Rendered HTML gets the denylist too. JSON is the source, but a stale render
     # is what students actually read — and the retired rates have historically
@@ -447,6 +517,7 @@ def lint():
             continue
         check_retired_values(rel, _flatten_markup(raw))
         check_swallowed_placeholders(rel, raw)
+        check_placeholder_images(rel, raw)
 
     return
 
