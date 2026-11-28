@@ -18,7 +18,9 @@ Usage:
 Source filename convention: module_N_worksheet.json
 Output filename convention: module-N-study-worksheet.html
 """
-import json, sys, os, glob
+import json, sys, os, glob, re
+from nx_hero import render_hero  # page hero image (generated NEXUS art)
+import nx_tabbed                 # tabbed layout shared with the lab assignment sheets
 
 ASSETS   = "https://jfnewsom.github.io/is3513-assets"
 CSS_PATH = "../../site.css"
@@ -291,7 +293,14 @@ def render(data):
 
     # Intro callout (How to Use) is rendered immediately after page header
     if data.get("intro"):
-        parts.append(render_intro_callout(data["intro"], accent))
+        intro_html = render_intro_callout(data["intro"], accent)
+        hero = render_hero(data.get("heroImage"))
+        if hero:  # hero sits at the top of the intro card
+            marker = 'style="--accent: %s;">\n' % accent
+            i = intro_html.index('class="nx-card nx-card--sym"')
+            j = intro_html.index(marker, i) + len(marker)
+            intro_html = intro_html[:j] + hero + intro_html[j:]
+        parts.append(intro_html)
 
     # Numbered worksheet sections — each gets accent by semantic category
     # (Foundations, Content, Lab Knowledge, Professional, Concept Check)
@@ -304,8 +313,27 @@ def render(data):
     if data.get("closing"):
         parts.append(render_closing_callout(data["closing"], accent))
 
-    body = "\n\n".join(parts)
-    return shell(html_title, module_num, title, accent, subtitle, body)
+    # Tabbed layout (mirrors the lab assignment sheets): Overview, then one tab
+    # per worksheet section. Each section already carries its own header and
+    # card, so the tab body is whole sections. The closing callout rides at the
+    # end of the last tab. worksheet-copy.js copies every tab (it unhides them).
+    page_header = nx_tabbed.header_row("study guide", module_num, subtitle, accent)
+    wrap = lambda inner: f'<div class="nx-section">\n{inner}\n</div>\n'
+    tabs = [{"id": "overview", "name": "Overview", "sections": True,
+             "body": wrap(page_header + (parts[0] if data.get("intro") else ""))}]
+    n_sections = len(data.get("sections", []))
+    first = 1 if data.get("intro") else 0
+    for k in range(n_sections):
+        sec = data["sections"][k]
+        plain = re.sub(r"<[^>]+>", "", sec["title"]).replace("&mdash;", "-").replace("&amp;", "&")
+        tabs.append({"id": f"part-{k + 1}", "name": f"Part {k + 1}", "tip": plain,
+                     "sections": True, "body": wrap(parts[first + k])})
+    if data.get("closing"):
+        tabs[-1]["body"] += f'<div class="nx-section">\n{parts[-1]}\n</div>\n'
+    return nx_tabbed.page(html_title, f"study guide {module_num}: {title}", tabs, accent,
+                          aria="Worksheet parts", doc_dir_css=CSS_PATH,
+                          body_class="nx-worksheet-body", main_class="nx-page",
+                          extra_scripts=f'<script src="{ASSETS}/worksheet-copy.js"></script>\n')
 
 
 # ── File entry points ─────────────────────────────────────────────────────────

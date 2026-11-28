@@ -13,6 +13,8 @@ Output:  pages/support/Home.html
 """
 import json, sys, os
 from render_recordings import render_home_recordings_block
+from nx_hero import render_hero  # page hero image (generated NEXUS art)
+import nx_tabbed                 # tabbed layout shared with the lab assignment sheets
 
 CSS_PATH = "../../site.css"
 ASSETS   = "https://jfnewsom.github.io/is3513-assets"
@@ -280,43 +282,21 @@ def render(data):
         f'    <div class="nx-page-footer">{data["footer"]}</div>',
     ]
 
-    body = "\n\n".join(filter(None, parts))
-
-    return f"""<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" type="image/png" href="{ASSETS}/favicon.png">
-  <title>{course_code} - Information Assurance and Security</title>
-  <link rel="stylesheet" href="{CSS_PATH}">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
-</head>
-<body>
-
-<div class="nx-page">
-
-  <div class="nx-section nx-section--flush">
-    <div class="nx-header" style="--accent: {accent};">
-      <div class="nx-header-top">
-        <div class="nx-kw">{course_code}</div>
-        <div class="nx-sec">{title}</div>
-      </div>
-      <div class="nx-sub">{term}</div>
-    </div>
-  </div>
-
-  <div class="nx-card" style="--accent: {accent};">
-
-{body}
-
-  </div>
-
-</div>
-
-<script src="{ASSETS}/nav.js"></script>
-</body>
-</html>"""
+    # Tabbed layout (mirrors the lab assignment sheets). The hero opens the
+    # Overview tab; the footer closes the last tab.
+    hero = render_hero(data.get("heroImage"))
+    groups = [("Overview", hero + "\n\n".join(filter(None, parts[0:4]))),
+              ("Clients", "\n\n".join(filter(None, parts[4:5]))),
+              ("Course", "\n\n".join(filter(None, parts[5:8]))),
+              ("Modules", "\n\n".join(filter(None, parts[8:11]))),
+              ("Recordings", "\n\n".join(filter(None, parts[11:12])))]
+    groups = [(n, b) for n, b in groups if b.strip()]
+    groups[-1] = (groups[-1][0], groups[-1][1] + "\n\n" + parts[12])
+    tabs = [{"id": n.lower(), "name": n, "body": b,
+             "header": nx_tabbed.header_row(course_code, title if k == 0 else n, term if k == 0 else f"{title}: {n}", accent)}
+            for k, (n, b) in enumerate(groups)]
+    return nx_tabbed.page(f"{course_code} - Information Assurance and Security", f"{course_code} {title}",
+                          tabs, accent, aria="Home sections", doc_dir_css=CSS_PATH)
 
 
 def main():

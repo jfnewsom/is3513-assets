@@ -6,6 +6,47 @@
   "headerKeyword": "scoring",
   "headerSecondary": "your findings",
   "headerSubtitle": "CVSS, the Risk Matrix, and Why the Two Don&#8217;t Always Agree",
+  "heroImage": {
+    "src": "art/web/pg-scoring-guide.webp",
+    "alt": "A color-graded risk grid running from green to orange with a marker pin on one cell, beside a scoring dial and a calculator."
+  },
+  "tabs": [
+    {
+      "name": "Overview",
+      "sections": [
+        0,
+        2
+      ]
+    },
+    {
+      "name": "CVSS",
+      "sections": [
+        3,
+        6
+      ]
+    },
+    {
+      "name": "Risk Matrix",
+      "sections": [
+        7,
+        8
+      ]
+    },
+    {
+      "name": "Priority",
+      "sections": [
+        9,
+        11
+      ]
+    },
+    {
+      "name": "Reference",
+      "sections": [
+        12,
+        14
+      ]
+    }
+  ],
   "sections": [
     {
       "type": "intro",

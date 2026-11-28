@@ -340,6 +340,10 @@ def render_steps_block(block):
             out += '        </ul>\n'
         if wtd:
             out += render_what_this_does(wtd)
+        img = step.get("image")
+        if img:
+            for one in (img if isinstance(img, list) else [img]):
+                out += render_image_block(one)
         out += f'      </li>\n'
     out += f'    </ol>\n'
     return out

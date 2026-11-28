@@ -8,13 +8,23 @@
   <link rel="stylesheet" href="../../site.css">
   <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
 </head>
-<body>
-
-<div class="nx-page">
-
+<body class="nx-tabbed">
+<h1 class="nx-sr-only">module 2: Cryptography &amp; Authentication</h1>
+<div class="nx-tb-bar">
+  <div class="nx-tb-title">module 2: Cryptography &amp; Authentication</div>
+  <div class="nx-tb-scroller">
+    <button type="button" class="nx-tb-fade l" aria-label="More tabs to the left">&lsaquo;</button>
+    <nav class="nx-tb-tabs" role="tablist" aria-label="Module sections"><a class="nx-tb-tab" role="tab" href="#overview" data-tab="overview" style="--tab:#7B68EE">Overview</a><a class="nx-tb-tab" role="tab" href="#labs" data-tab="labs" style="--tab:#7B68EE">Labs</a><a class="nx-tb-tab" role="tab" href="#client" data-tab="client" style="--tab:#7B68EE">Client</a><a class="nx-tb-tab" role="tab" href="#reading" data-tab="reading" style="--tab:#7B68EE">Reading</a><a class="nx-tb-tab" role="tab" href="#skills" data-tab="skills" style="--tab:#7B68EE">Skills</a><a class="nx-tb-tab" role="tab" href="#recordings" data-tab="recordings" style="--tab:#7B68EE">Recordings</a></nav>
+    <button type="button" class="nx-tb-fade r" aria-label="More tabs to the right">&rsaquo;</button>
+  </div>
+  <div class="nx-tb-tools">
+    <button type="button" class="nx-tb-all" aria-pressed="false" title="Show every tab on one page, for searching (Ctrl+F) and printing">Show all</button>
+    <a class="nx-tb-newtab" id="nx-tb-newtab" href="#" target="_blank" rel="noopener" hidden>Open in new tab &#8599;</a>
+  </div>
+</div>
+<main class="nx-tb-main">
+<section class="nx-tb-panel" id="p-overview" data-tab="overview" role="tabpanel" style="--tab-accent:#7B68EE" hidden>
 <div class="nx-section">
-
-  <!-- Header — generated from JSON, no external SVG -->
   <div class="nx-header" style="--accent: #7B68EE;">
     <div class="nx-header-top">
       <div class="nx-kw">module</div>
@@ -22,9 +32,12 @@
     </div>
     <div class="nx-sub">Cryptography & Authentication</div>
   </div>
-
-  <!-- Main card -->
   <div class="nx-card nx-card--sym" style="--accent: #7B68EE;">
+
+    <div class="nx-page-hero">
+      <img src="https://jfnewsom.github.io/is3513-assets/art/web/pg-module-2.webp" alt="A vault door with a colorful cipher disk in front of it and a ring of keys beside it." loading="lazy">
+    </div>
+
 
     <div class="nx-info-bar">
       <div class="nx-info-stat">
@@ -47,6 +60,21 @@
       <div class="nx-client-ctx__label">One Engagement, Three Graded Parts</div>
       <div class="nx-client-ctx__body">Module 2 is a single engagement for Gulf Coast Healthcare, delivered in three parts that are each graded on their own: Lab 2.1, Lab 2.2, and EP 2. Lab 2.1 and Lab 2.2 are your Training Labs, where you do the hands-on work and capture your screenshots. EP 2 is your Engagement Packet, where you compile that same evidence into one client report. Your lab screenshots are not only for the lab grade. They are what your EP is built from, so capture them carefully as you go.</div>
     </div>
+
+  </div>
+</div>
+<div class="nx-tb-botnav"><a class="nx-tb-next" href="#labs" data-tab="labs">Next: Labs &rarr;</a></div>
+</section>
+<section class="nx-tb-panel" id="p-labs" data-tab="labs" role="tabpanel" style="--tab-accent:#7B68EE" hidden>
+<div class="nx-section">
+  <div class="nx-header" style="--accent: #7B68EE;">
+    <div class="nx-header-top">
+      <div class="nx-kw">module</div>
+      <div class="nx-sec">2</div>
+    </div>
+    <div class="nx-sub">Cryptography & Authentication: Labs</div>
+  </div>
+  <div class="nx-card nx-card--sym" style="--accent: #7B68EE;">
 
     <div class="nx-week-list">
       <div class="nx-section-label">This Module</div>
@@ -76,6 +104,30 @@
       </div>
     </div>
 
+    <div class="nx-callout nx-blue">
+      <div class="nx-callout-icon"><span class="material-icons" aria-hidden="true">schedule</span></div>
+      <div class="nx-callout-body">
+        <div class="nx-callout-title">All Due Times Are 11:59 p.m. US Central Time</div>
+        <p>Lab and Engagement Packet deadlines are <strong>11:59 p.m. US Central Time</strong> (the home time zone of UT San Antonio) on their due date, no matter where you are located. Module exams open Sunday and close the following Tuesday at the same 11:59 p.m. US Central Time. Canvas enforces this cutoff automatically, so submit early to be safe.</p>
+      </div>
+    </div>
+
+
+  </div>
+</div>
+<div class="nx-tb-botnav"><a class="nx-tb-back" href="#overview" data-tab="overview">&larr; Back: Overview</a><a class="nx-tb-next" href="#client" data-tab="client">Next: Client &rarr;</a></div>
+</section>
+<section class="nx-tb-panel" id="p-client" data-tab="client" role="tabpanel" style="--tab-accent:#7B68EE" hidden>
+<div class="nx-section">
+  <div class="nx-header" style="--accent: #7B68EE;">
+    <div class="nx-header-top">
+      <div class="nx-kw">module</div>
+      <div class="nx-sec">2</div>
+    </div>
+    <div class="nx-sub">Cryptography & Authentication: Client</div>
+  </div>
+  <div class="nx-card nx-card--sym" style="--accent: #7B68EE;">
+
     <div class="nx-client-ctx" style="--client-color: #00BCD4; --client-rgb: 0, 188, 212;">
       <div class="nx-client-ctx__label">Client Context: Gulf Coast Healthcare Partners</div>
       <div class="nx-client-ctx__body">Patients are seeing browser security warnings when accessing the portal. Dr. Okonkwo (CMIO) is concerned about patient trust. Jennifer Walsh (CISO) needs the certificate issue diagnosed and fixed &#8212; with documentation suitable for HIPAA compliance records.</div>
@@ -104,6 +156,21 @@
       </div>
     </div>
 
+  </div>
+</div>
+<div class="nx-tb-botnav"><a class="nx-tb-back" href="#labs" data-tab="labs">&larr; Back: Labs</a><a class="nx-tb-next" href="#reading" data-tab="reading">Next: Reading &rarr;</a></div>
+</section>
+<section class="nx-tb-panel" id="p-reading" data-tab="reading" role="tabpanel" style="--tab-accent:#7B68EE" hidden>
+<div class="nx-section">
+  <div class="nx-header" style="--accent: #7B68EE;">
+    <div class="nx-header-top">
+      <div class="nx-kw">module</div>
+      <div class="nx-sec">2</div>
+    </div>
+    <div class="nx-sub">Cryptography & Authentication: Reading</div>
+  </div>
+  <div class="nx-card nx-card--sym" style="--accent: #7B68EE;">
+
     <div class="nx-readings-block">
       <div class="nx-section-label" style="--accent: #7B68EE; color: #7B68EE; border-bottom-color: #7B68EE;">Reading Assignments</div>
       <a class="nx-reading-row" href="../reading/CH06-Reading.html">
@@ -122,6 +189,21 @@
       </a>
     </div>
 
+  </div>
+</div>
+<div class="nx-tb-botnav"><a class="nx-tb-back" href="#client" data-tab="client">&larr; Back: Client</a><a class="nx-tb-next" href="#skills" data-tab="skills">Next: Skills &rarr;</a></div>
+</section>
+<section class="nx-tb-panel" id="p-skills" data-tab="skills" role="tabpanel" style="--tab-accent:#7B68EE" hidden>
+<div class="nx-section">
+  <div class="nx-header" style="--accent: #7B68EE;">
+    <div class="nx-header-top">
+      <div class="nx-kw">module</div>
+      <div class="nx-sec">2</div>
+    </div>
+    <div class="nx-sub">Cryptography & Authentication: Skills</div>
+  </div>
+  <div class="nx-card nx-card--sym" style="--accent: #7B68EE;">
+
     <div>
       <div class="nx-section-label nx-section-label--green">Skills You&#8217;ll Build</div>
       <div class="nx-skills">
@@ -137,6 +219,21 @@
         </div>
       </div>
     </div>
+
+  </div>
+</div>
+<div class="nx-tb-botnav"><a class="nx-tb-back" href="#reading" data-tab="reading">&larr; Back: Reading</a><a class="nx-tb-next" href="#recordings" data-tab="recordings">Next: Recordings &rarr;</a></div>
+</section>
+<section class="nx-tb-panel" id="p-recordings" data-tab="recordings" role="tabpanel" style="--tab-accent:#7B68EE" hidden>
+<div class="nx-section">
+  <div class="nx-header" style="--accent: #7B68EE;">
+    <div class="nx-header-top">
+      <div class="nx-kw">module</div>
+      <div class="nx-sec">2</div>
+    </div>
+    <div class="nx-sub">Cryptography & Authentication: Recordings</div>
+  </div>
+  <div class="nx-card nx-card--sym" style="--accent: #7B68EE;">
 
     <div class="nx-recordings-block">
       <div class="nx-section-label nx-section-label--orange">Recordings</div>
@@ -158,22 +255,54 @@
       </div>
     </div>
 
-    <div class="nx-callout nx-blue">
-      <div class="nx-callout-icon"><span class="material-icons" aria-hidden="true">schedule</span></div>
-      <div class="nx-callout-body">
-        <div class="nx-callout-title">All Due Times Are 11:59 p.m. US Central Time</div>
-        <p>Lab and Engagement Packet deadlines are <strong>11:59 p.m. US Central Time</strong> (the home time zone of UT San Antonio) on their due date, no matter where you are located. Module exams open Sunday and close the following Tuesday at the same 11:59 p.m. US Central Time. Canvas enforces this cutoff automatically, so submit early to be safe.</p>
-      </div>
-    </div>
-
-
     <div class="nx-page-footer">Start with Lab 2.1 in the Modules section.</div>
 
   </div>
-
 </div>
-
-</div>
+<div class="nx-tb-botnav"><a class="nx-tb-back" href="#skills" data-tab="skills">&larr; Back: Skills</a></div>
+</section>
+</main>
+<script>
+(function(){
+const nav=document.querySelector('.nx-tb-tabs'), inIframe=window.self!==window.top, pos={}; let cur=null;
+// Hidden content stays findable: browsers that support hidden="until-found"
+// (Chrome, Edge) let Ctrl+F search every tab and open the match.
+const UF='onbeforematch' in document.body, HIDE=UF?'until-found':true;
+const allBtn=document.querySelector('.nx-tb-all');
+function setAll(on){document.body.classList.toggle('nx-showall',on);allBtn.setAttribute('aria-pressed',on);allBtn.textContent=on?'Show one tab':'Show all';}
+function show(id,push){
+  if(!document.getElementById('p-'+id)) id='overview';
+  if(cur) pos[cur]=scrollY;
+  document.querySelectorAll('.nx-tb-panel').forEach(p=>p.hidden=p.dataset.tab!==id?HIDE:false);
+  document.querySelectorAll('.nx-tb-tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.tab===id));
+  cur=id;
+  const a=nav.querySelector('[aria-selected=true]'); if(a) a.scrollIntoView({block:'nearest',inline:'center'});
+  if(a) document.body.style.setProperty('--cur',a.style.getPropertyValue('--tab'));
+  scrollTo(0,pos[id]||0);
+  if(push) history.replaceState(null,'','#'+id);
+  document.getElementById('nx-tb-newtab').href=location.href.split('#')[0]+'#'+id;
+  fades();
+}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[data-tab]'); if(a){e.preventDefault();show(a.dataset.tab,true);}
+});
+const L=document.querySelector('.nx-tb-fade.l'),Rt=document.querySelector('.nx-tb-fade.r');
+function fades(){L.classList.toggle('on',nav.scrollLeft>4);Rt.classList.toggle('on',nav.scrollLeft+nav.clientWidth<nav.scrollWidth-4);}
+nav.addEventListener('scroll',fades); addEventListener('resize',fades);
+L.onclick=()=>nav.scrollBy({left:-nav.clientWidth*.7,behavior:'smooth'});
+Rt.onclick=()=>nav.scrollBy({left:nav.clientWidth*.7,behavior:'smooth'});
+if(inIframe) document.getElementById('nx-tb-newtab').hidden=false;
+document.addEventListener('beforematch',e=>{
+  const pn=e.target.closest('.nx-tb-panel'); if(pn&&pn.dataset.tab!==cur)show(pn.dataset.tab,true);
+},true);
+allBtn.addEventListener('click',()=>setAll(!document.body.classList.contains('nx-showall')));
+// Browsers without until-found: Ctrl/Cmd+F shows everything first so find works.
+addEventListener('keydown',e=>{if(!UF&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='f')setAll(true);});
+addEventListener('beforeprint',()=>setAll(true));
+addEventListener('hashchange',()=>show(location.hash.slice(1),false));
+show(location.hash.slice(1)||'overview',false);
+})();
+</script>
 <script src="https://jfnewsom.github.io/is3513-assets/nav.js"></script>
 </body>
 </html>

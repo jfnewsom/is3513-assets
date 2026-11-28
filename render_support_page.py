@@ -14,6 +14,8 @@ Usage:
   python3 render_support_page.py <src.json> <out.html>
 """
 import json, sys, os, glob, re
+from nx_hero import render_hero  # page hero image (generated NEXUS art)
+import nx_tabbed                 # tabbed layout shared with the lab assignment sheets
 
 ASSETS   = "https://jfnewsom.github.io/is3513-assets"
 CSS_PATH = "../../site.css"
@@ -742,7 +744,7 @@ def render_sections(sections):
 
 # ── Shell ──────────────────────────────────────────────────────────────────────
 
-def shell(html_title, accent, keyword, secondary, subtitle, body):
+def shell(html_title, accent, keyword, secondary, subtitle, body, hero=""):
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -770,7 +772,7 @@ def shell(html_title, accent, keyword, secondary, subtitle, body):
   <!-- Main card -->
   <div class="nx-card nx-card--sym" style="--accent: {accent};">
 
-{body}
+{hero}{body}
 
   </div>
 
@@ -782,13 +784,42 @@ def shell(html_title, accent, keyword, secondary, subtitle, body):
 </html>"""
 
 
+def render_tabbed(data, accent, keyword, secondary, subtitle, hero):
+    """Tabbed layout (mirrors the lab assignment sheets). JSON "tabs" is a list
+    of {"name", "sections": [first, last]} with inclusive section numbers; every
+    section must land in exactly one tab. The hero and the full page header open
+    the first tab; later tabs repeat the keyword and show the tab name."""
+    secs = data["sections"]
+    tabs, used, nxt = [], set(), 0
+    for i, t in enumerate(data["tabs"]):
+        a, b = t["sections"]
+        if a != nxt or b < a or b >= len(secs):
+            raise ValueError(f'{data["htmlTitle"]}: tab "{t["name"]}" sections {a}-{b} do not follow on from section {nxt - 1}')
+        nxt = b + 1
+        body = render_sections(secs[a:b + 1])
+        if i == 0:
+            head = nx_tabbed.header_row(keyword, secondary, subtitle, accent)
+            body = hero + body
+        else:
+            head = nx_tabbed.header_row(keyword, secondary, t.get("title", t["name"]), accent)
+        tabs.append({"id": nx_tabbed.slug(t["name"], used), "name": t["name"], "header": head,
+                     "body": body, "tip": t.get("title")})
+    if nxt != len(secs):
+        raise ValueError(f'{data["htmlTitle"]}: sections {nxt}-{len(secs) - 1} are not in any tab')
+    bar = f"{keyword} {secondary}".strip()
+    return nx_tabbed.page(data["htmlTitle"], bar, tabs, accent, aria="Page sections", doc_dir_css=CSS_PATH)
+
+
 def render(data):
     accent    = data["accentColor"]
     keyword   = data.get("headerKeyword",   data["title"].split("–")[0].split("—")[0].strip().lower())
     secondary = data.get("headerSecondary", "")
     subtitle  = data.get("headerSubtitle",  "")
+    hero      = render_hero(data.get("heroImage"))
+    if data.get("tabs"):
+        return render_tabbed(data, accent, keyword, secondary, subtitle, hero)
     body      = render_sections(data["sections"])
-    return shell(data["htmlTitle"], accent, keyword, secondary, subtitle, body)
+    return shell(data["htmlTitle"], accent, keyword, secondary, subtitle, body, hero)
 
 
 # ── Entry point ────────────────────────────────────────────────────────────────

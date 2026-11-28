@@ -231,6 +231,29 @@ Content (bullets, video scripts, key terms, questions, source URLs) all
 lives inline in the per-deck script as Python string literals. The library
 does no parsing of external files.
 
+## Generated art (NEXUS isometric style)
+
+Added 2026-11-28. Two optional parameters put generated art on slides:
+
+- `add_title_slide(..., hero_image=art('lab-1-1'), hero_alt='...')` puts the
+  opener at the lower left, balancing the NEXUS logo.
+- `add_concept_slide(..., side_image=art('m1-u1'), side_alt='...')` puts art in
+  a right-hand column inside the card. The card heading stays full width; the
+  lead and bullets narrow to make the column. Do not combine it with
+  `extra_bullet` (the build raises an error).
+
+`art(id)` returns `<id>.png` from `$IS3513_ART_DIR`, then `<repo>/art/`, then
+`<repo>/art/batch1/`, or `None` when the file does not exist yet. `None` means
+the slide builds without an image, so a deck can be built before its art is
+made. Always pass real alt text.
+
+Every image is trimmed and shrunk to 1000 px (long side) in a work folder
+before it goes into the deck; the original is never touched. Full-size art is
+not kept in this repo (about 1.3 MB per image).
+
+If the pptx skill has no `office/unpack.py` or `office/pack.py` (newer skill
+versions dropped them), the builder falls back to plain zip handling.
+
 ## Known issues
 
 - **Template v6, slide 10 (module).** The dotted "CLIENT LOGO" image

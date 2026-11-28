@@ -16,6 +16,8 @@ import json, sys, os, glob
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from render_recordings import render_module_recordings_block
 from nx_deadline import render_deadline_callout  # single-source deadline callout
+from nx_hero import render_hero  # page hero image (generated NEXUS art)
+import nx_tabbed                 # tabbed layout shared with the lab assignment sheets
 
 CSS_PATH = "../../site.css"   # relative from pages/support/ to repo root
 
@@ -28,7 +30,7 @@ CLIENT_RGB = {
 }
 
 
-def shell(module_num, title, accent, body):
+def shell(module_num, title, accent, body, hero=""):
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -57,7 +59,7 @@ def shell(module_num, title, accent, body):
   <!-- Main card -->
   <div class="nx-card nx-card--sym" style="--accent: {accent};">
 
-{body}
+{hero}{body}
 
   </div>
 
@@ -325,8 +327,28 @@ def render(data):
     # Deadline / time-zone reminder — single-sourced across all surfaces.
     deadline_section = render_deadline_callout()
 
-    body = "\n\n".join(filter(None, [info_bar, overview, notice_html, framing_html, week_section, client_ctx, readings_section, skills_section, recordings_section, deadline_section, footer]))
-    return shell(n, title, accent, body)
+    # Tabbed layout (mirrors the lab assignment sheets): Overview . Labs .
+    # Client . Reading . Skills . Recordings. The deadline reminder rides with
+    # the Labs tab; the footer closes the last tab. Empty tabs are dropped.
+    hero = render_hero(data.get("heroImage"))
+    groups = [
+        ("Overview",   [hero, info_bar, overview, notice_html, framing_html]),
+        ("Labs",       [week_section, deadline_section]),
+        ("Client",     [client_ctx]),
+        ("Reading",    [readings_section]),
+        ("Skills",     [skills_section]),
+        ("Recordings", [recordings_section]),
+    ]
+    groups = [(name, "\n\n".join(filter(None, parts))) for name, parts in groups]
+    groups = [(name, body) for name, body in groups if body.strip()]
+    groups[-1] = (groups[-1][0], groups[-1][1] + "\n\n" + footer)
+    tabs = []
+    for i, (name, body) in enumerate(groups):
+        sub = title if i == 0 else f"{title}: {name}"
+        tabs.append({"id": name.lower(), "name": name, "body": body,
+                     "header": nx_tabbed.header_row("module", n, sub, accent)})
+    return nx_tabbed.page(f"Module {n}: {title} &#8211; IS3513", f"module {n}: {title}", tabs, accent,
+                          aria="Module sections", doc_dir_css=CSS_PATH)
 
 
 def main():

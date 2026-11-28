@@ -60,6 +60,24 @@ LAYOUT TO TEMPLATE SOURCE MAPPING (v6 template, 12 source slides)
 
 When the template gains new layouts, add the slide source index to LAYOUT
 and write a new add_*_slide method.
+
+
+GENERATED ART (NEXUS isometric style)
+-------------------------------------
+    from build_lib import DeckBuilder, art
+
+    deck.add_title_slide(..., hero_image=art('lab-1-1'),
+                         hero_alt='A laptop with a virtual machine inside it.')
+    deck.add_concept_slide(..., side_image=art('m1-u1'),
+                           side_alt='Three pillars holding up a shield.')
+
+  art(id) looks for <id>.png in $IS3513_ART_DIR, then <repo>/art/, then
+  <repo>/art/batch1/. Returns None when the file is missing, so a deck still
+  builds before its art exists (the slide just has no image).
+  Images are shrunk to 1000 px (long side) before they go in the deck.
+  hero_image: title slide, lower left, balancing the NEXUS logo on the right.
+  side_image: concept slide, right column inside the card; the lead and
+  bullets narrow to make a plain column (the card heading stays full width).
 """
 import os
 import re
@@ -69,7 +87,7 @@ import sys
 from pathlib import Path
 
 from pptx import Presentation
-from pptx.util import Inches
+from pptx.util import Inches, Emu
 
 # ----- Paths -----
 LIB_DIR = Path(__file__).resolve().parent
@@ -295,6 +313,84 @@ PNG_X = Inches(0.75)
 PNG_Y = Inches(2.20)
 PNG_W = Inches(11.83)
 
+# ----- Generated art placement (NEXUS isometric style) -----
+# Slide is 13.333 x 7.5 in. All boxes are (x, y, w, h) in inches. The image is
+# scaled to fit inside its box, never stretched or cropped.
+#
+# Title slide (white background): lower left, under the yellow subhead band,
+# left of the centered attribution line and clear of the NEXUS logo (right)
+# and the UTSA logo (bottom center). Balances the NEXUS logo.
+HERO_BOX = (0.40, 4.45, 3.55, 2.45)
+# Concept slide (dark card): right column inside the card. Text boxes that sit
+# at x=0.75 with the full 11.83 in width are narrowed so they end before it.
+SIDE_BOX = (8.30, 3.07, 4.28, 3.65)   # starts level with the lead paragraph
+SIDE_TEXT_RIGHT = 8.00          # lead and bullets end here when a side image is used
+SIDE_LEAD_TOP = 3.07            # template top of the lead text box
+SIDE_BULLETS_TOP = 3.87         # template top of the bullets text box
+SIDE_BULLETS_DROP = 0.20        # bullets move down this much: the narrowed lead can wrap to a third line
+SIDE_TEXT_MATCH_X = 0.75        # text boxes starting here are the ones narrowed
+SIDE_TEXT_MATCH_W = 11.83
+ART_MAX_PX = 1000               # long side of the copy that goes into a deck
+
+# Where art() looks for <id>.png (first hit wins)
+ART_DIRS = [
+    Path(os.environ['IS3513_ART_DIR']) if os.environ.get('IS3513_ART_DIR') else None,
+    REPO_ROOT.parent / 'art',
+    REPO_ROOT.parent / 'art' / 'batch1',
+]
+
+
+def art(art_id, fallback=None):
+    """Return the path of generated art <art_id>.png, or `fallback` (default
+    None) when it does not exist yet. A None result means "no image": the slide
+    still builds, so a deck can be built before its art is made."""
+    for d in ART_DIRS:
+        if d is None:
+            continue
+        p = Path(d) / f'{art_id}.png'
+        if p.exists():
+            return str(p)
+    if fallback is None:
+        print(f'  note: art "{art_id}" not found; slide built without an image.')
+    return fallback
+
+
+def _shrink(src, dest_dir, max_px=ART_MAX_PX):
+    """Write a copy of `src` no larger than max_px on its long side (alpha
+    kept) into dest_dir and return the copy's path. Full-size art is ~1.3 MB
+    per image and made 28-slide decks too big to copy around; 1000 px looks the
+    same on a slide. The original is never touched."""
+    from PIL import Image
+    src = Path(src)
+    dest_dir = Path(dest_dir)
+    dest_dir.mkdir(parents=True, exist_ok=True)
+    dest = dest_dir / f'{src.stem}_{max_px}.png'
+    if dest.exists() and dest.stat().st_mtime >= src.stat().st_mtime:
+        return str(dest)
+    im = Image.open(src).convert('RGBA')
+    # Trim empty transparent margins so the picture fits its box tightly.
+    bbox = im.getchannel('A').point(lambda a: 255 if a > 8 else 0).getbbox()
+    if bbox:
+        im = im.crop(bbox)
+    scale = max_px / max(im.size)
+    if scale < 1:
+        im = im.resize((round(im.width * scale), round(im.height * scale)), Image.LANCZOS)
+    im.save(dest, optimize=True)
+    return str(dest)
+
+
+def _fit(img_path, box, align='center'):
+    """Return (x, y, w, h) in EMU: the image scaled to fit inside `box`
+    (inches), vertically centered, horizontally left/center/right aligned."""
+    from PIL import Image
+    bx, by, bw, bh = box
+    iw, ih = Image.open(img_path).size
+    s = min(bw / iw, bh / ih)
+    w, h = iw * s, ih * s
+    x = {'left': bx, 'center': bx + (bw - w) / 2, 'right': bx + bw - w}[align]
+    y = by + (bh - h) / 2
+    return Inches(x), Inches(y), Inches(w), Inches(h)
+
 
 # =============================================================================
 # Helpers
@@ -436,13 +532,39 @@ class DeckBuilder:
         self.work.mkdir(parents=True)
 
         # Unpack the template
-        self._run([sys.executable, str(UNPACK), str(self.template), str(self.work / 'unpacked')])
+        self._unpack(self.template, self.work / 'unpacked')
         self.unpacked = self.work / 'unpacked'
         self.slides_dir = self.unpacked / 'ppt' / 'slides'
 
         # Track new slides and pending PNG inserts / notes
         # Each slide entry: {'xml_file': 'slide36.xml', 'notes': '<text>', 'png': <png path or None>}
         self.slides = []
+
+    # ----- unpack / pack -----
+    # The pptx skill used to ship office/unpack.py and office/pack.py. Newer
+    # versions of the skill do not, so fall back to plain zip handling. A .pptx
+    # is a zip; [Content_Types].xml must be the first entry when repacking.
+    def _unpack(self, pptx, dest):
+        if UNPACK.exists():
+            self._run([sys.executable, str(UNPACK), str(pptx), str(dest)])
+            return
+        import zipfile
+        with zipfile.ZipFile(pptx) as z:
+            z.extractall(dest)
+
+    def _pack(self, src_dir, out_pptx):
+        if PACK.exists():
+            self._run([sys.executable, str(PACK), str(src_dir), str(out_pptx),
+                       '--original', str(self.template)])
+            return
+        import zipfile
+        src_dir = Path(src_dir)
+        files = [p for p in src_dir.rglob('*') if p.is_file()]
+        files.sort(key=lambda p: (p.relative_to(src_dir).as_posix() != '[Content_Types].xml',
+                                  p.relative_to(src_dir).as_posix()))
+        with zipfile.ZipFile(out_pptx, 'w', zipfile.ZIP_DEFLATED) as z:
+            for p in files:
+                z.write(p, p.relative_to(src_dir).as_posix())
 
     # ----- subprocess helper -----
     def _run(self, cmd):
@@ -455,7 +577,7 @@ class DeckBuilder:
     def _duplicate(self, layout_key):
         source_slide = f'slide{LAYOUT[layout_key]}.xml'
         out = self._run([sys.executable, str(ADD_SLIDE), str(self.unpacked), source_slide])
-        m = re.search(r'Created (slide\d+\.xml)', out)
+        m = re.search(r'Created (?:ppt/slides/)?(slide\d+\.xml)', out)
         if not m:
             raise RuntimeError(f'Could not parse add_slide output:\n{out}')
         return m.group(1)
@@ -466,12 +588,31 @@ class DeckBuilder:
     def _write(self, slide_filename, xml):
         (self.slides_dir / slide_filename).write_text(xml)
 
+    def _image_spec(self, path, alt, box, align):
+        """Shrink `path` to a deck-size copy and return a one-item list of
+        (file, x, y, w, h, alt) in EMU for save() to place; [] when no image."""
+        if not path:
+            return []
+        if not Path(path).exists():
+            raise FileNotFoundError(f'Image not found: {path}')
+        if not alt:
+            print(f'  warning: {Path(path).name} has no alt text; add side_alt=/hero_alt=.')
+        small = _shrink(path, self.work / 'art_small')
+        x, y, w, h = _fit(small, box, align)
+        return [(small, x, y, w, h, alt)]
+
     # =========================================================================
     # Slide builders (one per layout)
     # =========================================================================
 
-    def add_title_slide(self, course_id, course_name, subtitle, attribution=None, notes=''):
-        """Title slide. course_id (large block) + course_name + subtitle + attribution line."""
+    def add_title_slide(self, course_id, course_name, subtitle, attribution=None, notes='',
+                        hero_image=None, hero_alt=''):
+        """Title slide. course_id (large block) + course_name + subtitle + attribution line.
+
+        hero_image (path, optional): generated opener art, placed lower left
+        (HERO_BOX). Pass art('<id>'); None means no image. hero_alt is the
+        alt text a screen reader announces.
+        """
         if attribution is None:
             attribution = PH['title']['attribution']
         fn = self._duplicate('title')
@@ -483,10 +624,12 @@ class DeckBuilder:
         xml = _replace_text(xml, PH['title']['subtitle'],    subtitle)
         xml = _replace_text(xml, PH['title']['attribution'], attribution)
         self._write(fn, xml)
-        self.slides.append({'xml_file': fn, 'notes': notes, 'png': None, 'is_png_slide': False})
+        self.slides.append({'xml_file': fn, 'notes': notes, 'png': None, 'is_png_slide': False,
+                            'images': self._image_spec(hero_image, hero_alt, HERO_BOX, 'left')})
 
     def add_concept_slide(self, kicker, title, subhead, section_kicker,
-                          card_heading, lead, bullets, extra_bullet=None, notes=''):
+                          card_heading, lead, bullets, extra_bullet=None, notes='',
+                          side_image=None, side_alt=''):
         """Concept slide: header keyword + title + yellow subhead + card with
         kicker/heading/lead and 4 bullets.
 
@@ -497,10 +640,19 @@ class DeckBuilder:
         into the bullet text-body after the standard 4. Use this sparingly and
         only when none of the 5 items can be cut without losing meaning. The
         per-deck script should comment on why the exception applies.
+
+        side_image (path, optional): generated art in a right-hand column
+        inside the card (SIDE_BOX), beside the lead and bullets. Those two text
+        boxes narrow to make a plain column (the card heading stays full
+        width), so keep the lead and bullets a little tighter, and do not use
+        side_image together with extra_bullet (five bullets will not fit). Pass art('<id>'); None means no image and the slide
+        keeps its full width. side_alt is the alt text.
         """
         if len(bullets) > 4:
             raise ValueError(f'Concept slide accepts up to 4 standard bullets, got {len(bullets)}. '
                              f'For a 5th item, use extra_bullet=...')
+        if side_image and extra_bullet:
+            raise ValueError('side_image and extra_bullet cannot be combined: five bullets do not fit the narrowed column.')
         bullets = list(bullets) + [''] * (4 - len(bullets))
 
         fn = self._duplicate('concept')
@@ -520,7 +672,9 @@ class DeckBuilder:
         for ph, bullet in zip(PH['concept']['bullets'], bullets):
             xml = _replace_text(xml, ph, bullet)
         self._write(fn, xml)
-        self.slides.append({'xml_file': fn, 'notes': notes, 'png': None, 'is_png_slide': False})
+        images = self._image_spec(side_image, side_alt, SIDE_BOX, 'right')
+        self.slides.append({'xml_file': fn, 'notes': notes, 'png': None, 'is_png_slide': False,
+                            'images': images, 'narrow_text': bool(images)})
 
     def add_two_column_slide(self, kicker, title, subhead,
                               left_kicker, left_heading, left_bullets,
@@ -767,8 +921,7 @@ class DeckBuilder:
         self._run([sys.executable, str(CLEAN), str(self.unpacked)])
 
         intermediate = self.work / '_intermediate.pptx'
-        self._run([sys.executable, str(PACK), str(self.unpacked), str(intermediate),
-                   '--original', str(self.template)])
+        self._pack(self.unpacked, intermediate)
 
         # 3) Open with python-pptx; add PNGs (if any future PNG slide types) and notes
         prs = Presentation(str(intermediate))
@@ -780,6 +933,26 @@ class DeckBuilder:
         for slide, spec in zip(prs.slides, self.slides):
             if spec['is_png_slide'] and spec['png']:
                 slide.shapes.add_picture(spec['png'], PNG_X, PNG_Y, width=PNG_W)
+            if spec.get('narrow_text'):
+                # Make room for the side image: narrow the full-width text
+                # boxes (found by geometry, so no dependence on shape names).
+                # The section kicker and card heading stay full width (headings
+                # are long sentences); only the lead and bullets make the column.
+                for shp in slide.shapes:
+                    if not (shp.has_text_frame
+                            and abs(shp.left - Inches(SIDE_TEXT_MATCH_X)) < Inches(0.02)
+                            and abs(shp.width - Inches(SIDE_TEXT_MATCH_W)) < Inches(0.02)):
+                        continue
+                    if abs(shp.top - Inches(SIDE_LEAD_TOP)) < Inches(0.02):
+                        shp.width = Inches(SIDE_TEXT_RIGHT - SIDE_TEXT_MATCH_X)
+                    elif abs(shp.top - Inches(SIDE_BULLETS_TOP)) < Inches(0.02):
+                        shp.width = Inches(SIDE_TEXT_RIGHT - SIDE_TEXT_MATCH_X)
+                        shp.top = shp.top + Inches(SIDE_BULLETS_DROP)
+                        shp.height = shp.height - Inches(SIDE_BULLETS_DROP)
+            for (img, x, y, w, h, alt) in spec.get('images', []):
+                pic = slide.shapes.add_picture(img, x, y, width=w, height=h)
+                pic.name = 'NEXUS art'
+                pic._element.nvPicPr.cNvPr.set('descr', alt or '')
             if spec['notes']:
                 slide.notes_slide.notes_text_frame.text = spec['notes']
 
@@ -789,4 +962,5 @@ class DeckBuilder:
         print(f'Saved: {output_path}')
         print(f'  {len(self.slides)} slides, '
               f'{sum(1 for s in self.slides if s["png"])} PNGs, '
+              f'{sum(len(s.get("images", [])) for s in self.slides)} art images, '
               f'{sum(1 for s in self.slides if s["notes"])} notes pages.')

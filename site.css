@@ -978,6 +978,25 @@ summary {
   height: auto;
 }
 
+/* ── Page hero (generated NEXUS art, top of the main card) ─── */
+/* The art is borderless with a transparent background, made for the dark
+   card. Sized by height so wide and tall pictures sit at the same scale. */
+.nx-page-hero {
+  margin: 0 0 26px;
+  text-align: center;
+}
+.nx-page-hero img {
+  display: block;
+  margin: 0 auto;
+  width: auto;
+  max-width: 100%;
+  max-height: 300px;
+  height: auto;
+}
+@media (max-width: 640px) {
+  .nx-page-hero img { max-height: 220px; }
+}
+
 /* ── Card variant: symmetric padding (no left callout icons) ─ */
 /* Use on pages that don't have the nx-callout left-offset icons */
 .nx-card--sym {
@@ -2902,3 +2921,14 @@ body:not(.nx-showall) .nx-tb-panel[hidden], body:not(.nx-showall) .nx-tb-cardpan
 
 /* Data tables reuse the time-guide look, but not its narrow centered last column (2026-11-27). */
 .nx-data-table th:last-child, .nx-data-table td:last-child { width: auto; text-align: left; }
+
+/* Tabbed study worksheets: each tab opens flush under the tab bar, with the
+   same one-row header size as the other tabbed pages. */
+.nx-tabbed.nx-worksheet-body .nx-worksheet-section { margin: 0; }
+.nx-tabbed.nx-worksheet-body .nx-section { margin: 0; }
+.nx-tabbed.nx-worksheet-body .nx-header.nx-checkpoint { margin-top: 0; border-left-width: 0; }
+.nx-tabbed.nx-worksheet-body .nx-header.nx-checkpoint .nx-header-top { min-height: 0; }
+.nx-tabbed.nx-worksheet-body .nx-header.nx-checkpoint .nx-kw,
+.nx-tabbed.nx-worksheet-body .nx-header.nx-checkpoint .nx-sec { font-size: 30px; padding: 10px 20px; }
+.nx-tabbed.nx-worksheet-body .nx-header.nx-checkpoint .nx-sub { font-size: 22px; padding: 12px 24px; }
+.nx-tabbed main.nx-page { margin: 0; max-width: none; padding: 0; }

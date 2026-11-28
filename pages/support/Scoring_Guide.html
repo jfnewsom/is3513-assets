@@ -6,14 +6,25 @@
   <title>Scoring Your Findings &#8211; IS3513</title>
   <link rel="icon" type="image/png" href="https://jfnewsom.github.io/is3513-assets/favicon.png">
   <link rel="stylesheet" href="../../site.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
 </head>
-<body>
-
-<div class="nx-page">
-
+<body class="nx-tabbed">
+<h1 class="nx-sr-only">scoring your findings</h1>
+<div class="nx-tb-bar">
+  <div class="nx-tb-title">scoring your findings</div>
+  <div class="nx-tb-scroller">
+    <button type="button" class="nx-tb-fade l" aria-label="More tabs to the left">&lsaquo;</button>
+    <nav class="nx-tb-tabs" role="tablist" aria-label="Page sections"><a class="nx-tb-tab" role="tab" href="#overview" data-tab="overview" style="--tab:#7B68EE">Overview</a><a class="nx-tb-tab" role="tab" href="#cvss" data-tab="cvss" style="--tab:#7B68EE">CVSS</a><a class="nx-tb-tab" role="tab" href="#risk-matrix" data-tab="risk-matrix" style="--tab:#7B68EE">Risk Matrix</a><a class="nx-tb-tab" role="tab" href="#priority" data-tab="priority" style="--tab:#7B68EE">Priority</a><a class="nx-tb-tab" role="tab" href="#reference" data-tab="reference" style="--tab:#7B68EE">Reference</a></nav>
+    <button type="button" class="nx-tb-fade r" aria-label="More tabs to the right">&rsaquo;</button>
+  </div>
+  <div class="nx-tb-tools">
+    <button type="button" class="nx-tb-all" aria-pressed="false" title="Show every tab on one page, for searching (Ctrl+F) and printing">Show all</button>
+    <a class="nx-tb-newtab" id="nx-tb-newtab" href="#" target="_blank" rel="noopener" hidden>Open in new tab &#8599;</a>
+  </div>
+</div>
+<main class="nx-tb-main">
+<section class="nx-tb-panel" id="p-overview" data-tab="overview" role="tabpanel" style="--tab-accent:#7B68EE" hidden>
 <div class="nx-section">
-
-  <!-- Header -->
   <div class="nx-header" style="--accent: #7B68EE;">
     <div class="nx-header-top">
       <div class="nx-kw">scoring</div>
@@ -21,10 +32,11 @@
     </div>
     <div class="nx-sub">CVSS, the Risk Matrix, and Why the Two Don&#8217;t Always Agree</div>
   </div>
-
-  <!-- Main card -->
   <div class="nx-card nx-card--sym" style="--accent: #7B68EE;">
 
+    <div class="nx-page-hero">
+      <img src="https://jfnewsom.github.io/is3513-assets/art/web/pg-scoring-guide.webp" alt="A color-graded risk grid running from green to orange with a marker pin on one cell, beside a scoring dial and a calculator." loading="lazy">
+    </div>
   <p class="nx-support-intro">You&#8217;ve finished Lab 5.1. You have your top 10 vulnerabilities on LoneStar DevOps &#8212; now you&#8217;re staring at the <strong style="color:#ffffff;">Findings</strong> and <strong style="color:#ffffff;">Risk Analysis</strong> sections wondering how to turn &#8220;I found a thing&#8221; into a defensible score. Here&#8217;s the one idea to hold onto: <strong style="color:#ffffff;">every finding gets two different numbers, and they answer two different questions.</strong> Most of the confusion comes from treating them as the same number. They&#8217;re not.</p>
 
   <div class="nx-named-section">
@@ -40,6 +52,21 @@
       <p>When these two scores <strong style="color:#ffffff;">disagree</strong>, that disagreement is the most valuable thing in your report. A high-CVSS bug on a throwaway asset and a mid-CVSS bug on the crown jewels is exactly the judgment a client pays a consultant for. Part 3 is where that pays off.</p>
     </div>
   </div>
+
+  </div>
+</div>
+<div class="nx-tb-botnav"><a class="nx-tb-next" href="#cvss" data-tab="cvss">Next: CVSS &rarr;</a></div>
+</section>
+<section class="nx-tb-panel" id="p-cvss" data-tab="cvss" role="tabpanel" style="--tab-accent:#7B68EE" hidden>
+<div class="nx-section">
+  <div class="nx-header" style="--accent: #7B68EE;">
+    <div class="nx-header-top">
+      <div class="nx-kw">scoring</div>
+      <div class="nx-sec">your findings</div>
+    </div>
+    <div class="nx-sub">CVSS</div>
+  </div>
+  <div class="nx-card nx-card--sym" style="--accent: #7B68EE;">
 
   <div class="nx-named-section">
     <div class="nx-section-label" style="--accent: #7B68EE; color: #7B68EE; border-bottom-color: #7B68EE;">Part 1 &#183; CVSS 3.1 &#8212; Scoring the Vulnerability Itself</div>
@@ -75,6 +102,21 @@
     <p class="nx-named-tip">That&#8217;s the textbook worst case. Every one of your findings is a step down from it &#8212; an attacker who needs local access first (AV:L), a bug that only leaks data (I:N), a flaw that needs a click (UI:R). Move the metrics to match reality and let the calculator do the arithmetic.</p>
   </div>
 
+  </div>
+</div>
+<div class="nx-tb-botnav"><a class="nx-tb-back" href="#overview" data-tab="overview">&larr; Back: Overview</a><a class="nx-tb-next" href="#risk-matrix" data-tab="risk-matrix">Next: Risk Matrix &rarr;</a></div>
+</section>
+<section class="nx-tb-panel" id="p-risk-matrix" data-tab="risk-matrix" role="tabpanel" style="--tab-accent:#7B68EE" hidden>
+<div class="nx-section">
+  <div class="nx-header" style="--accent: #7B68EE;">
+    <div class="nx-header-top">
+      <div class="nx-kw">scoring</div>
+      <div class="nx-sec">your findings</div>
+    </div>
+    <div class="nx-sub">Risk Matrix</div>
+  </div>
+  <div class="nx-card nx-card--sym" style="--accent: #7B68EE;">
+
   <div class="nx-named-section">
     <div class="nx-section-label" style="--accent: #00BCD4; color: #00BCD4; border-bottom-color: #00BCD4;">Part 2 &#183; The 5&#215;5 Risk Matrix &#8212; Scoring the Risk to LoneStar</div>
     <p class="nx-exam-body">Now switch hats &#8212; CVSS is done. You&#8217;re building a <strong style="color:#ffffff;">5&#215;5 grid</strong>: every finding gets a Likelihood (1&#8211;5) and an Impact (1&#8211;5), and <strong style="color:#ffffff;">Risk = Likelihood &#215; Impact</strong>. This is where LoneStar&#8217;s world comes back into the picture.</p>
@@ -98,6 +140,21 @@
     <p class="nx-exam-body"><table style="width:100%;border-collapse:collapse;font-size:14px;"><thead><tr><th style="color:#7B68EE;text-align:left;padding:8px 12px;border-bottom:2px solid #7B68EE;">Risk = Likelihood &#215; Impact</th><th style="color:#7B68EE;text-align:left;padding:8px 12px;border-bottom:2px solid #7B68EE;">Band</th></tr></thead><tbody><tr><td style="color:#B0B8C4;padding:8px 12px;border-bottom:1px solid #1e2535;">15 &#8211; 25</td><td style="color:#E63946;padding:8px 12px;border-bottom:1px solid #1e2535;font-weight:600;">Critical</td></tr><tr><td style="color:#B0B8C4;padding:8px 12px;border-bottom:1px solid #1e2535;">10 &#8211; 14</td><td style="color:#FF9F1C;padding:8px 12px;border-bottom:1px solid #1e2535;font-weight:600;">High</td></tr><tr><td style="color:#B0B8C4;padding:8px 12px;border-bottom:1px solid #1e2535;">5 &#8211; 9</td><td style="color:#FEC618;padding:8px 12px;border-bottom:1px solid #1e2535;font-weight:600;">Medium</td></tr><tr><td style="color:#B0B8C4;padding:8px 12px;">1 &#8211; 4</td><td style="color:#00D26A;padding:8px 12px;font-weight:600;">Low</td></tr></tbody></table></p>
     <p class="nx-exam-body">Plot all 10 findings on the 5&#215;5 grid. That visual is what Amanda actually reads &#8212; executives grasp &#8220;top-right red quadrant&#8221; far faster than &#8220;CVSS 9.8.&#8221; Translating the technical into the visual-and-business is the whole job of this section.</p>
   </div>
+
+  </div>
+</div>
+<div class="nx-tb-botnav"><a class="nx-tb-back" href="#cvss" data-tab="cvss">&larr; Back: CVSS</a><a class="nx-tb-next" href="#priority" data-tab="priority">Next: Priority &rarr;</a></div>
+</section>
+<section class="nx-tb-panel" id="p-priority" data-tab="priority" role="tabpanel" style="--tab-accent:#7B68EE" hidden>
+<div class="nx-section">
+  <div class="nx-header" style="--accent: #7B68EE;">
+    <div class="nx-header-top">
+      <div class="nx-kw">scoring</div>
+      <div class="nx-sec">your findings</div>
+    </div>
+    <div class="nx-sub">Priority</div>
+  </div>
+  <div class="nx-card nx-card--sym" style="--accent: #7B68EE;">
 
   <div class="nx-named-section">
     <div class="nx-section-label" style="--accent: #E63946; color: #E63946; border-bottom-color: #E63946;">Part 3 &#183; CVSS &#8800; Business Priority</div>
@@ -131,6 +188,21 @@
     </div>
   </div>
 
+  </div>
+</div>
+<div class="nx-tb-botnav"><a class="nx-tb-back" href="#risk-matrix" data-tab="risk-matrix">&larr; Back: Risk Matrix</a><a class="nx-tb-next" href="#reference" data-tab="reference">Next: Reference &rarr;</a></div>
+</section>
+<section class="nx-tb-panel" id="p-reference" data-tab="reference" role="tabpanel" style="--tab-accent:#7B68EE" hidden>
+<div class="nx-section">
+  <div class="nx-header" style="--accent: #7B68EE;">
+    <div class="nx-header-top">
+      <div class="nx-kw">scoring</div>
+      <div class="nx-sec">your findings</div>
+    </div>
+    <div class="nx-sub">Reference</div>
+  </div>
+  <div class="nx-card nx-card--sym" style="--accent: #7B68EE;">
+
   <div class="nx-named-section">
     <div class="nx-section-label" style="--accent: #7B68EE; color: #7B68EE; border-bottom-color: #7B68EE;">Quick Reference</div>
     <ul class="nx-exam-tips">
@@ -156,10 +228,51 @@
   <div class="nx-page-footer">Still stuck on a specific finding? Bring it to the <strong>Tuesday drop-in Zoom (6:00 p.m. CT)</strong> or post it in <strong>#module-5-help</strong> &#8212; paste your metric selections and your reasoning, and we&#8217;ll work it live.</div>
 
   </div>
-
 </div>
-
-</div>
+<div class="nx-tb-botnav"><a class="nx-tb-back" href="#priority" data-tab="priority">&larr; Back: Priority</a></div>
+</section>
+</main>
+<script>
+(function(){
+const nav=document.querySelector('.nx-tb-tabs'), inIframe=window.self!==window.top, pos={}; let cur=null;
+// Hidden content stays findable: browsers that support hidden="until-found"
+// (Chrome, Edge) let Ctrl+F search every tab and open the match.
+const UF='onbeforematch' in document.body, HIDE=UF?'until-found':true;
+const allBtn=document.querySelector('.nx-tb-all');
+function setAll(on){document.body.classList.toggle('nx-showall',on);allBtn.setAttribute('aria-pressed',on);allBtn.textContent=on?'Show one tab':'Show all';}
+function show(id,push){
+  if(!document.getElementById('p-'+id)) id='overview';
+  if(cur) pos[cur]=scrollY;
+  document.querySelectorAll('.nx-tb-panel').forEach(p=>p.hidden=p.dataset.tab!==id?HIDE:false);
+  document.querySelectorAll('.nx-tb-tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.tab===id));
+  cur=id;
+  const a=nav.querySelector('[aria-selected=true]'); if(a) a.scrollIntoView({block:'nearest',inline:'center'});
+  if(a) document.body.style.setProperty('--cur',a.style.getPropertyValue('--tab'));
+  scrollTo(0,pos[id]||0);
+  if(push) history.replaceState(null,'','#'+id);
+  document.getElementById('nx-tb-newtab').href=location.href.split('#')[0]+'#'+id;
+  fades();
+}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[data-tab]'); if(a){e.preventDefault();show(a.dataset.tab,true);}
+});
+const L=document.querySelector('.nx-tb-fade.l'),Rt=document.querySelector('.nx-tb-fade.r');
+function fades(){L.classList.toggle('on',nav.scrollLeft>4);Rt.classList.toggle('on',nav.scrollLeft+nav.clientWidth<nav.scrollWidth-4);}
+nav.addEventListener('scroll',fades); addEventListener('resize',fades);
+L.onclick=()=>nav.scrollBy({left:-nav.clientWidth*.7,behavior:'smooth'});
+Rt.onclick=()=>nav.scrollBy({left:nav.clientWidth*.7,behavior:'smooth'});
+if(inIframe) document.getElementById('nx-tb-newtab').hidden=false;
+document.addEventListener('beforematch',e=>{
+  const pn=e.target.closest('.nx-tb-panel'); if(pn&&pn.dataset.tab!==cur)show(pn.dataset.tab,true);
+},true);
+allBtn.addEventListener('click',()=>setAll(!document.body.classList.contains('nx-showall')));
+// Browsers without until-found: Ctrl/Cmd+F shows everything first so find works.
+addEventListener('keydown',e=>{if(!UF&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='f')setAll(true);});
+addEventListener('beforeprint',()=>setAll(true));
+addEventListener('hashchange',()=>show(location.hash.slice(1),false));
+show(location.hash.slice(1)||'overview',false);
+})();
+</script>
 <script src="https://jfnewsom.github.io/is3513-assets/nav.js"></script>
 </body>
 </html>
