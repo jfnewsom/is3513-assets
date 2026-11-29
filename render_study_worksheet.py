@@ -317,6 +317,9 @@ def render(data):
     # per worksheet section. Each section already carries its own header and
     # card, so the tab body is whole sections. The closing callout rides at the
     # end of the last tab. worksheet-copy.js copies every tab (it unhides them).
+    if not nx_tabbed.wanted(data):   # classic single-page layout (tabs are opt-in)
+        body = "\n\n".join(parts)
+        return shell(html_title, module_num, title, accent, subtitle, body)
     page_header = nx_tabbed.header_row("study guide", module_num, subtitle, accent)
     wrap = lambda inner: f'<div class="nx-section">\n{inner}\n</div>\n'
     tabs = [{"id": "overview", "name": "Overview", "sections": True,

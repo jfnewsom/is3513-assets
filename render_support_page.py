@@ -816,7 +816,7 @@ def render(data):
     secondary = data.get("headerSecondary", "")
     subtitle  = data.get("headerSubtitle",  "")
     hero      = render_hero(data.get("heroImage"))
-    if data.get("tabs"):
+    if data.get("tabs") and nx_tabbed.wanted(data):
         return render_tabbed(data, accent, keyword, secondary, subtitle, hero)
     body      = render_sections(data["sections"])
     return shell(data["htmlTitle"], accent, keyword, secondary, subtitle, body, hero)

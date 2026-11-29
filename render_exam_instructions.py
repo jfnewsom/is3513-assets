@@ -14,6 +14,8 @@ import json, sys, os, glob
 # Single-source deadline callout (wording lives in exactly one place).
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from nx_deadline import render_deadline_callout
+import nx_tabbed
+import nx_hero
 
 CSS_PATH = "../../site.css"
 ASSETS   = "https://jfnewsom.github.io/is3513-assets"
@@ -148,6 +150,34 @@ def render(data):
 
     # Footer
     footer = f'    <div class="nx-page-footer">{data["readyMessage"]} <strong>Good luck, analyst!</strong></div>'
+
+    if data.get("layout") == "page":   # new look, one panel, no tab bar (Spring 2027)
+        hero = nx_hero.render_hero(data["heroImage"], rel="../../") if data.get("heroImage") else ""
+        body = hero + "\n\n".join([stat_blocks, two_col, integrity, deadline, footer])
+        tabs = [{"id": "exam", "name": "Exam",
+                 "header": nx_tabbed.header_row("exam", module_num, module_title, ACCENT), "body": body}]
+        return nx_tabbed.page(f"Module {module_num} Exam &#8211; IS3513", f"Exam {module_num}: {module_title}",
+                              tabs, ACCENT, aria="Exam", doc_dir_css=CSS_PATH, body_class="nx-single")
+
+    if nx_tabbed.wanted(data):
+        def sec(label, inner, mod=""):
+            return (f'        <div class="nx-exam-section">\n          <div class="nx-section-label{mod}">{label}</div>\n'
+                    f'{inner}\n        </div>')
+        exam_body = "\n\n".join([stat_blocks, sec("Chapters Covered", f'          <div class="nx-exam-list">\n{chapters_html}\n          </div>')])
+        rules_body = "\n\n".join([
+            sec("Allowed Materials", f'          <div class="nx-exam-body">{data["allowed"]}</div>', " nx-section-label--green"),
+            sec("Not Allowed", f'          <div class="nx-exam-body">{data["notAllowed"]}</div>', " nx-section-label--red"),
+            integrity, deadline])
+        tips_body = "\n\n".join([
+            sec("Tips for Success", f'          <ul class="nx-exam-tips">\n{tips_html}\n          </ul>', " nx-section-label--cyan"),
+            sec("Time Management", f'          <div class="nx-exam-body">{data["timeManagement"]}</div>', " nx-section-label--orange"),
+            footer])
+        groups = [("exam", "Exam", exam_body), ("rules", "Rules", rules_body), ("tips", "Tips", tips_body)]
+        tabs = [{"id": i, "name": n, "body": b,
+                 "header": nx_tabbed.header_row("exam", module_num, module_title if k == 0 else f"{module_title}: {n}", ACCENT)}
+                for k, (i, n, b) in enumerate(groups)]
+        return nx_tabbed.page(f"Module {module_num} Exam &#8211; IS3513", f"Exam {module_num}: {module_title}",
+                              tabs, ACCENT, aria="Exam sections", doc_dir_css=CSS_PATH)
 
     body = "\n\n".join([stat_blocks, two_col, integrity, deadline, footer])
     return shell(module_num, module_title, body)

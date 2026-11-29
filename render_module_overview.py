@@ -331,6 +331,9 @@ def render(data):
     # Client . Reading . Skills . Recordings. The deadline reminder rides with
     # the Labs tab; the footer closes the last tab. Empty tabs are dropped.
     hero = render_hero(data.get("heroImage"))
+    if not nx_tabbed.wanted(data):   # classic single-page layout (tabs are opt-in)
+        body = "\n\n".join(filter(None, [info_bar, overview, notice_html, framing_html, week_section, client_ctx, readings_section, skills_section, recordings_section, deadline_section, footer]))
+        return shell(n, title, accent, body, hero)
     groups = [
         ("Overview",   [hero, info_bar, overview, notice_html, framing_html]),
         ("Labs",       [week_section, deadline_section]),

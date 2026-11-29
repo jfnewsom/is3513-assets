@@ -10,6 +10,10 @@ Usage:
 
 import json, sys, os, glob, re
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import nx_tabbed
+import nx_hero
+
 ASSETS   = "https://jfnewsom.github.io/is3513-assets"
 CSS_PATH = "../../site.css"
 
@@ -20,6 +24,8 @@ def h(text):
 
 
 def render(data):
+    tabbed = nx_tabbed.wanted(data)
+    single = data.get("layout") == "page"   # new look, one panel, no tab bar (Spring 2027)
     ch       = data["chapter"]
     title    = data["title"]
     module   = data["module"]
@@ -64,6 +70,52 @@ def render(data):
     focus_html = f"""        <h3 class="nx-reading-h3">Focus Areas</h3>
         <p class="nx-reading-text">{h(focus)}</p>
 """ if focus else ""
+
+    # ── Tabbed layout (Spring 2027): Reading / Focus ──────────────
+    if tabbed or single:
+        accent = "#4169E1"
+        cover = '../../third-party/cover.jpg'
+        read_body = f"""    <p class="nx-module-label">{h(module)}</p>
+{partial_html}
+    <div class="nx-reading-layout">
+
+      <div class="nx-reading-content">
+        <h3 class="nx-reading-h3">Assignment</h3>
+        <p class="nx-reading-text">Read <strong style="color: #ffffff;">{h(assign)}</strong></p>
+{read_html}{skip_html}
+      </div>
+
+      <div class="nx-reading-cover">
+        <img src="{cover}" alt="Principles of Computer Security, 6th Edition">
+      </div>
+
+    </div>"""
+        secplus_html = f"""    <div class="nx-callout nx-purple">
+      <div class="nx-callout-icon"><span class="material-icons" aria-hidden="true">menu_book</span></div>
+      <div class="nx-callout-body">
+        <div class="nx-callout-title">Security+ Exam Alignment</div>
+        <p>{h(secplus)}</p>
+      </div>
+    </div>"""
+        focus_body = (f'''    <h3 class="nx-reading-h3">Focus Areas</h3>
+    <p class="nx-reading-text">{h(focus)}</p>
+
+''' if focus else "") + (secplus_html if secplus else "")
+        if single:
+            hero = nx_hero.render_hero(data["heroImage"], rel="../../") if data.get("heroImage") else ""
+            body = hero + read_body + ("\n\n" + focus_body if focus_body.strip() else "")
+            tabs = [{"id": "reading", "name": "Reading",
+                     "header": nx_tabbed.header_row("chapter", ch, h(title), accent), "body": body}]
+            return nx_tabbed.page(f"Chapter {ch} Reading &#8212; {h(title)}", f"Chapter {ch} Reading: {h(title)}",
+                                  tabs, accent, aria="Reading", doc_dir_css=CSS_PATH, body_class="nx-single")
+        tabs = [{"id": "reading", "name": "Reading", "name": "Reading",
+                 "header": nx_tabbed.header_row("chapter", ch, h(title), accent), "body": read_body}]
+        if focus_body.strip():
+            tabs.append({"id": "focus", "name": "Focus",
+                         "header": nx_tabbed.header_row("chapter", ch, f"{h(title)}: Focus", accent),
+                         "body": focus_body})
+        return nx_tabbed.page(f"Chapter {ch} Reading &#8212; {h(title)}", f"Chapter {ch} Reading: {h(title)}",
+                              tabs, accent, aria="Reading sections", doc_dir_css=CSS_PATH)
 
     # ── Full page ─────────────────────────────────────────────────
     return f"""<!DOCTYPE html>

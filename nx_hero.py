@@ -23,7 +23,7 @@ from html import escape
 ASSETS = "https://jfnewsom.github.io/is3513-assets"
 
 
-def render_hero(hero):
+def render_hero(hero, rel="../../"):
     if not hero:
         return ""
     src = (hero.get("src") or "").strip()
@@ -32,7 +32,10 @@ def render_hero(hero):
         raise ValueError("heroImage needs a src")
     if not alt:
         raise ValueError(f"heroImage {src} needs real alt text (describe the picture)")
-    url = src if src.startswith("http") else f"{ASSETS}/{src.lstrip('/')}"
+    # Relative to the page (pages/support/ is two levels below the site root), like
+    # the stylesheet link, so the image loads from wherever the page is served:
+    # a local file, a staging branch, or the live site after the merge.
+    url = src if src.startswith("http") else f"{rel}{src.lstrip('/')}"
     return f"""    <div class="nx-page-hero">
       <img src="{escape(url, quote=True)}" alt="{escape(alt, quote=True)}" loading="lazy">
     </div>

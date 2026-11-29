@@ -2932,3 +2932,8 @@ body:not(.nx-showall) .nx-tb-panel[hidden], body:not(.nx-showall) .nx-tb-cardpan
 .nx-tabbed.nx-worksheet-body .nx-header.nx-checkpoint .nx-sec { font-size: 30px; padding: 10px 20px; }
 .nx-tabbed.nx-worksheet-body .nx-header.nx-checkpoint .nx-sub { font-size: 22px; padding: 12px 24px; }
 .nx-tabbed main.nx-page { margin: 0; max-width: none; padding: 0; }
+
+/* Single-panel pages in the new look (reading pages): same header/card as the
+   tabbed pages, but no title bar, tab strip or Back/Next. */
+.nx-tabbed.nx-single .nx-tb-bar,
+.nx-tabbed.nx-single .nx-tb-botnav { display: none; }

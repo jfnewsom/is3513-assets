@@ -25,10 +25,19 @@ Tab layout for the support pages lives in each page's JSON ("tabs": a name and
 an inclusive [first, last] range of section numbers for each tab).
 """
 import html as H
+import os
 import re
 
 FAVICON = "https://jfnewsom.github.io/is3513-assets/favicon.png"
 ASSETS = "https://jfnewsom.github.io/is3513-assets"
+
+
+def wanted(data):
+    """Tabs are opt-in (Spring 2027). A page renders tabbed when its JSON has
+    "layout": "tabs", or when NX_LAYOUT=tabs is set in the environment, e.g.
+        NX_LAYOUT=tabs python3 render_support_page.py
+    Otherwise it renders in the classic single-page layout (hero image included)."""
+    return data.get("layout") == "tabs" or os.environ.get("NX_LAYOUT") == "tabs"
 
 
 def is_light(hex_color):

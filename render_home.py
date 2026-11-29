@@ -285,6 +285,43 @@ def render(data):
     # Tabbed layout (mirrors the lab assignment sheets). The hero opens the
     # Overview tab; the footer closes the last tab.
     hero = render_hero(data.get("heroImage"))
+    if not nx_tabbed.wanted(data):   # classic single-page layout (tabs are opt-in)
+        body = "\n\n".join(filter(None, parts))
+        return f"""<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" href="{ASSETS}/favicon.png">
+  <title>{course_code} - Information Assurance and Security</title>
+  <link rel="stylesheet" href="{CSS_PATH}">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">
+</head>
+<body>
+
+<div class="nx-page">
+
+  <div class="nx-section nx-section--flush">
+    <div class="nx-header" style="--accent: {accent};">
+      <div class="nx-header-top">
+        <div class="nx-kw">{course_code}</div>
+        <div class="nx-sec">{title}</div>
+      </div>
+      <div class="nx-sub">{term}</div>
+    </div>
+  </div>
+
+  <div class="nx-card" style="--accent: {accent};">
+
+{hero}{body}
+
+  </div>
+
+</div>
+
+<script src="{ASSETS}/nav.js"></script>
+</body>
+</html>"""
     groups = [("Overview", hero + "\n\n".join(filter(None, parts[0:4]))),
               ("Clients", "\n\n".join(filter(None, parts[4:5]))),
               ("Course", "\n\n".join(filter(None, parts[5:8]))),
@@ -293,7 +330,7 @@ def render(data):
     groups = [(n, b) for n, b in groups if b.strip()]
     groups[-1] = (groups[-1][0], groups[-1][1] + "\n\n" + parts[12])
     tabs = [{"id": n.lower(), "name": n, "body": b,
-             "header": nx_tabbed.header_row(course_code, title if k == 0 else n, term if k == 0 else f"{title}: {n}", accent)}
+             "header": nx_tabbed.header_row(course_code, title.replace("&amp; Security", "<br>&amp; Security") if k == 0 else "SP27", term.replace(" &mdash; ", "<br>", 1) + " &bull; John Newsom" if k == 0 else f"{title}: {n}", accent)}
             for k, (n, b) in enumerate(groups)]
     return nx_tabbed.page(f"{course_code} - Information Assurance and Security", f"{course_code} {title}",
                           tabs, accent, aria="Home sections", doc_dir_css=CSS_PATH)
