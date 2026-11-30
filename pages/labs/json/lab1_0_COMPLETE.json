@@ -5,7 +5,8 @@
   "labType": "foundation",
   "module": "Module 1: Threat Intelligence &amp; Reconnaissance",
   "chapters": [],
-  "layout": "tabs"
+  "layout": "tabs",
+  "heroImage": {"src": "art/web/lab-1-0.webp", "alt": "A junior analyst at a desk with a laptop showing a shield, a rubber stamp, and a large blank document held above the desk by dotted guide lines."}
  },
  "intro": {
   "overview": "Welcome to NEXUS Security Consulting. Before you touch a client engagement, you need to be able to produce a document that holds together. Every Engagement Packet you submit this term is graded partly on mechanics: whether your Table of Contents is accurate, whether your figures are numbered and referenced, whether your sources are cited. Those points were the single largest avoidable loss last term, and none of them had anything to do with security knowledge. This lab teaches the mechanics once, on a sandbox document you cannot break in any way that matters, and then tests them on a quiz you can take as many times as you like.",
@@ -104,10 +105,10 @@
        "command": null,
        "whatThisDoes": null,
        "image": {
-        "src": "images/PLACEHOLDER-DELETE-BEFORE-PUBLISH.png",
+        "src": "images/placeholder-duck.png",
         "plannedSrc": "images/lab1_0/fig-01-win-taskmgr-performance.png",
-        "alt": "Windows Task Manager Performance tab",
-        "caption": "Windows Task Manager &rarr; Performance &rarr; Memory, with the Virtualization line on the right &mdash; where steps 1 and 4 read their numbers."
+        "alt": "Windows Task Manager Performance Memory pane",
+        "caption": "Windows Task Manager &rarr; Performance &rarr; Memory &mdash; where step 1 reads your installed RAM."
        }
       },
       {
@@ -120,7 +121,7 @@
        "command": null,
        "whatThisDoes": null,
        "image": {
-        "src": "images/PLACEHOLDER-DELETE-BEFORE-PUBLISH.png",
+        "src": "images/placeholder-duck.png",
         "plannedSrc": "images/lab1_0/fig-02-mac-about-this-mac.png",
         "alt": "macOS About This Mac",
         "caption": "macOS About This Mac, showing the Chip (Apple M-series vs Intel) and Memory &mdash; the Mac read for steps 1 and 3."
@@ -129,7 +130,13 @@
       {
        "text": "Windows only: confirm virtualization is enabled. Task Manager &gt; Performance &gt; CPU. Look for &#8216;Virtualization: Enabled&#8217; on the right. If it says Disabled, it has to be turned on in your BIOS/UEFI before any hypervisor can run a VM at all. <strong>Search the web for &#8220;enable virtualization&#8221; plus your computer&#8217;s make and model</strong>: the key you press at boot (often F2, F10, Del or Esc) and the name of the setting (VT-x, AMD-V, SVM Mode, Intel Virtualization Technology) both differ by manufacturer, so there is no single instruction that covers everyone.",
        "command": null,
-       "whatThisDoes": null
+       "whatThisDoes": null,
+       "image": {
+        "src": "images/placeholder-duck.png",
+        "plannedSrc": "images/lab1_0/fig-01b-win-taskmgr-cpu-virtualization.png",
+        "alt": "Windows Task Manager CPU pane showing Virtualization Enabled",
+        "caption": "Windows Task Manager &rarr; Performance &rarr; <strong>CPU</strong> &mdash; the <strong>Virtualization</strong> line (here Enabled) sits under the graph on the right. If it reads Disabled, turn it on in your BIOS/UEFI first."
+       }
       },
       {
        "text": "<strong>Take a screenshot of each check.</strong> <strong>Windows:</strong> press Windows&nbsp;+&nbsp;Shift&nbsp;+&nbsp;S and drag a box around the panel. The snip goes to your clipboard, and a notification appears in the bottom-right. Click it, then press Ctrl&nbsp;+&nbsp;S to save the file. If that feels fiddly, press Windows&nbsp;+&nbsp;PrtScn instead: it grabs the whole screen and writes a .png straight into Pictures &gt; Screenshots with nothing further to do.",
@@ -250,7 +257,7 @@
        "command": null,
        "whatThisDoes": null,
        "image": {
-        "src": "images/PLACEHOLDER-DELETE-BEFORE-PUBLISH.png",
+        "src": "images/placeholder-duck.png",
         "plannedSrc": "images/lab1_0/fig-03-navigation-pane-on.png",
         "alt": "Word with the Navigation Pane open",
         "caption": "The sandbox open in desktop Word, maximized, with the Navigation Pane on down the left listing the document&#8217;s sections."
@@ -302,7 +309,7 @@
        "command": null,
        "whatThisDoes": null,
        "image": {
-        "src": "images/PLACEHOLDER-DELETE-BEFORE-PUBLISH.png",
+        "src": "images/placeholder-duck.png",
         "plannedSrc": "images/lab1_0/fig-04-pair1-caption-vs-heading.png",
         "alt": "A correct caption beside a heading-styled one",
         "caption": "Pair 1: the correct caption beside the one wrongly styled Heading 2. The Navigation Pane lists only the Heading-2 version as a section."
@@ -313,7 +320,7 @@
        "command": null,
        "whatThisDoes": null,
        "image": {
-        "src": "images/PLACEHOLDER-DELETE-BEFORE-PUBLISH.png",
+        "src": "images/placeholder-duck.png",
         "plannedSrc": "images/lab1_0/fig-05-pair2-blank-heading.png",
         "alt": "A blank entry in the Navigation Pane",
         "caption": "Pair 2: the blank entry in the Navigation Pane &mdash; an empty paragraph carrying a heading style, invisible in the body."
@@ -329,7 +336,7 @@
        "command": null,
        "whatThisDoes": null,
        "image": {
-        "src": "images/PLACEHOLDER-DELETE-BEFORE-PUBLISH.png",
+        "src": "images/placeholder-duck.png",
         "plannedSrc": "images/lab1_0/fig-06-field-vs-typed-gray.png",
         "alt": "A field shaded gray next to typed text",
         "caption": "A real field shaded gray when clicked, next to typed text that stays white &mdash; the quickest way to tell a field from text."
@@ -367,7 +374,7 @@
        "command": null,
        "whatThisDoes": null,
        "image": {
-        "src": "images/PLACEHOLDER-DELETE-BEFORE-PUBLISH.png",
+        "src": "images/placeholder-duck.png",
         "plannedSrc": "images/lab1_0/fig-08-apply-normal-style.png",
         "alt": "Applying the Normal style",
         "caption": "Home &rarr; Styles &rarr; Normal applied to the blank heading; the blank entry drops out of the Navigation Pane."
@@ -378,7 +385,7 @@
        "command": null,
        "whatThisDoes": null,
        "image": {
-        "src": "images/PLACEHOLDER-DELETE-BEFORE-PUBLISH.png",
+        "src": "images/placeholder-duck.png",
         "plannedSrc": "images/lab1_0/fig-09-insert-caption.png",
         "alt": "Insert Caption dialog",
         "caption": "References &rarr; Insert Caption, used in steps 2 and 4."
@@ -389,7 +396,7 @@
        "command": null,
        "whatThisDoes": null,
        "image": {
-        "src": "images/PLACEHOLDER-DELETE-BEFORE-PUBLISH.png",
+        "src": "images/placeholder-duck.png",
         "plannedSrc": "images/lab1_0/fig-10-insert-picture.png",
         "alt": "Insert Pictures from this device",
         "caption": "Insert &rarr; Pictures &rarr; This Device, to drop a hardware screenshot into Pair 1 (step 3)."
@@ -405,7 +412,7 @@
        "command": null,
        "whatThisDoes": null,
        "image": {
-        "src": "images/PLACEHOLDER-DELETE-BEFORE-PUBLISH.png",
+        "src": "images/placeholder-duck.png",
         "plannedSrc": "images/lab1_0/fig-11-cross-reference-dialog.png",
         "alt": "Cross-reference dialog",
         "caption": "References &rarr; Cross-reference: Reference type = Figure, Insert reference to = Only label and number (step 5)."
@@ -416,7 +423,7 @@
        "command": null,
        "whatThisDoes": null,
        "image": {
-        "src": "images/PLACEHOLDER-DELETE-BEFORE-PUBLISH.png",
+        "src": "images/placeholder-duck.png",
         "plannedSrc": "images/lab1_0/fig-12-insert-citation-add-source.png",
         "alt": "Insert Citation Add New Source dialog",
         "caption": "References &rarr; Insert Citation &rarr; Add New Source (step 6)."
@@ -468,7 +475,7 @@
        "command": null,
        "whatThisDoes": null,
        "image": {
-        "src": "images/PLACEHOLDER-DELETE-BEFORE-PUBLISH.png",
+        "src": "images/placeholder-duck.png",
         "plannedSrc": "images/lab1_0/fig-13-update-toc-entire-table.png",
         "alt": "Update entire table dialog",
         "caption": "Right-click the Table of Contents &rarr; Update Field &rarr; Update entire table (step 3)."
@@ -484,7 +491,7 @@
        "command": null,
        "whatThisDoes": null,
        "image": {
-        "src": "images/PLACEHOLDER-DELETE-BEFORE-PUBLISH.png",
+        "src": "images/placeholder-duck.png",
         "plannedSrc": "images/lab1_0/fig-14-toc-matches-nav.png",
         "alt": "TOC and Navigation Pane agreeing",
         "caption": "The verified end state: the Table of Contents and Navigation Pane agree, only real sections listed."
@@ -532,7 +539,7 @@
        "command": null,
        "whatThisDoes": null,
        "image": {
-        "src": "images/PLACEHOLDER-DELETE-BEFORE-PUBLISH.png",
+        "src": "images/placeholder-duck.png",
         "plannedSrc": "images/lab1_0/fig-15-author-property.png",
         "alt": "Author document property",
         "caption": "File &rarr; Info with your abc123 in the Author field. Shown with <code>dup174</code> &mdash; put your own abc123 in its place."
@@ -548,7 +555,7 @@
        "command": null,
        "whatThisDoes": null,
        "image": {
-        "src": "images/PLACEHOLDER-DELETE-BEFORE-PUBLISH.png",
+        "src": "images/placeholder-duck.png",
         "plannedSrc": "images/lab1_0/fig-16-custom-property.png",
         "alt": "Custom document property",
         "caption": "Advanced Properties &rarr; Custom tab with the abc123 custom property set. Example <code>dup174</code> &mdash; use your own abc123."

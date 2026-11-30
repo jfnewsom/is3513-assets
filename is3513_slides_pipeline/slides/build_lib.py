@@ -321,6 +321,15 @@ PNG_W = Inches(11.83)
 # left of the centered attribution line and clear of the NEXUS logo (right)
 # and the UTSA logo (bottom center). Balances the NEXUS logo.
 HERO_BOX = (0.40, 4.45, 3.55, 2.45)
+# v8 title slide: full-bleed background (ppt/IS3513_Title_Bg.jpg) above a white
+# footer strip that keeps the UTSA logo. The title band moves to the top and
+# the NEXUS logo is dropped (the shield in the art carries the brand).
+TITLE_BG_DEFAULT = REPO_ROOT / 'ppt' / 'IS3513_Title_Bg.jpg'
+TITLE_BG_ALT = 'Purple shield with a star between a red network on the left and a blue network on the right'
+UT_LOGO_REV = REPO_ROOT / 'ppt' / 'IS3513_UT_Logo_Rev.png'   # reversed (white) UT San Antonio logo
+TITLE_SHIELD_CENTER = 0.469      # shield's vertical centre in IS3513_Title_Bg.jpg, fraction of its height
+TITLE_FOOT = 0.09               # footer strip height, fraction of slide
+TITLE_ATTRIBUTION = 'PROF. JOHN NEWSOM'   # no semester, so decks can be reused without re-rendering
 # Concept slide (dark card): right column inside the card. Text boxes that sit
 # at x=0.75 with the full 11.83 in width are narrowed so they end before it.
 SIDE_BOX = (8.30, 3.07, 4.28, 3.65)   # starts level with the lead paragraph
@@ -395,6 +404,108 @@ def _fit(img_path, box, align='center'):
 # =============================================================================
 # Helpers
 # =============================================================================
+
+def _apply_title_bg(prs, slide, bg_path):
+    """v8 title layout: full-bleed art with the shield centred below the banner, title band
+    moved to the top on one line, attribution in white, NEXUS logo removed.
+    Shapes are found by the template's names (title slide = template slide 1)."""
+    from pptx.util import Pt
+    from pptx.enum.text import PP_ALIGN
+    from pptx.dml.color import RGBColor
+    from PIL import Image
+    W, H = prs.slide_width, prs.slide_height
+    by = {s.name: s for s in slide.shapes}
+    with Image.open(bg_path) as im:
+        iw, ih = im.size
+    scaled_h = int(W * ih / iw)
+    # Centre the shield between the bottom of the yellow banner and the bottom
+    # of the slide. The art runs to the slide bottom (the logo may overlap it);
+    # the space above it is the black slide background.
+    banner_bottom = int(H * (0.05 + 0.12 + 0.065))
+    target_center = (banner_bottom + H) / 2
+    top = int(target_center - TITLE_SHIELD_CENTER * scaled_h)
+    pic = slide.shapes.add_picture(str(bg_path), 0, top, W, scaled_h)
+    pic.name = 'Title background'
+    pic._element.nvPicPr.cNvPr.set('descr', TITLE_BG_ALT)
+    if top + scaled_h > H:                      # trim what runs past the bottom
+        pic.crop_bottom = (top + scaled_h - H) / scaled_h
+        pic.height = H - top
+    tree = slide.shapes._spTree                 # behind everything but the white slide rectangle
+    tree.remove(pic._element)
+    tree.insert(3, pic._element)
+    x0, y0 = int(W * 0.03), int(H * 0.05)
+    block_w, band_h, sub_h = int(W * 0.16), int(H * 0.12), int(H * 0.065)
+    full_w = int(W * 0.94)
+    def place(shape, l, t, w, h):
+        shape.left, shape.top, shape.width, shape.height = l, t, w, h
+    place(by['Rectangle 2'], x0, y0, block_w, band_h)
+    place(by['Rectangle 3'], x0 + block_w, y0, full_w - block_w, band_h)
+    place(by['Rectangle 4'], x0, y0 + band_h, full_w, sub_h)
+    by['Rectangle 5'].left, by['Rectangle 5'].top, by['Rectangle 5'].height = x0, y0 + band_h, sub_h
+    for name, pt in (('Rectangle 2', 40), ('Rectangle 3', 36)):
+        for para in by[name].text_frame.paragraphs:
+            for r in para.runs:
+                r.font.size = Pt(pt)
+    attr = by['TextBox 6']
+    place(attr, x0, int(H * 0.935), int(W * 0.30), int(H * 0.04))     # bottom left, level with the logo
+    for para in attr.text_frame.paragraphs:
+        para.alignment = PP_ALIGN.LEFT
+        for r in para.runs:
+            r.font.color.rgb = RGBColor(255, 255, 255)
+            r.font.size = Pt(14)
+    logo = by.get('Picture 7')                  # NEXUS logo
+    if logo is not None:
+        logo._element.getparent().remove(logo._element)
+
+
+# v8 text sizes (pt) by template shape top (in) and left (in). The v7 sizes were
+# too small to read on a recorded video; these are the larger set.
+SIZE_RULES = {
+    'concept': {2.44: 30, 3.07: 18, 3.87: 20},
+    'two_col': {2.42: 24, 3.07: 18},
+}
+
+
+def _apply_text_sizes(slide, kind):
+    from pptx.util import Pt
+    rules = SIZE_RULES[kind]
+    for shp in slide.shapes:
+        if not shp.has_text_frame or not shp.text_frame.text.strip():
+            continue
+        top = round(shp.top / 914400, 2)
+        pt = None
+        for t, size in rules.items():
+            if abs(top - t) < 0.03:
+                pt = size
+        if pt is None:
+            continue
+        for para in shp.text_frame.paragraphs:
+            for r in para.runs:
+                r.font.size = Pt(pt)
+
+
+def _apply_footer(prs, slide):
+    """v8 footer on every slide: black background, reversed UT San Antonio logo.
+    The slide's full-size 'Rectangle 1' is the background; the old dark logo is
+    the picture sitting in the bottom strip."""
+    from pptx.dml.color import RGBColor
+    W, H = prs.slide_width, prs.slide_height
+    for shp in list(slide.shapes):
+        if shp.name == 'Rectangle 1' and shp.width >= W * 0.99 and shp.height >= H * 0.99:
+            shp.fill.solid()
+            shp.fill.fore_color.rgb = RGBColor(0, 0, 0)
+        elif shp.shape_type == 13 and shp.top > H * 0.9:      # old footer logo
+            shp._element.getparent().remove(shp._element)
+    if UT_LOGO_REV.exists():
+        from PIL import Image
+        with Image.open(UT_LOGO_REV) as im:
+            iw, ih = im.size
+        h = int(H * 0.044)
+        w = int(h * iw / ih)
+        pic = slide.shapes.add_picture(str(UT_LOGO_REV), int((W - w) / 2), int(H * 0.955 - h / 2), w, h)
+        pic.name = 'UT San Antonio logo'
+        pic._element.nvPicPr.cNvPr.set('descr', 'UT San Antonio')
+
 
 def _xml_escape(s):
     return s.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
@@ -606,15 +717,23 @@ class DeckBuilder:
     # =========================================================================
 
     def add_title_slide(self, course_id, course_name, subtitle, attribution=None, notes='',
-                        hero_image=None, hero_alt=''):
+                        hero_image=None, hero_alt='', bg_image='default'):
         """Title slide. course_id (large block) + course_name + subtitle + attribution line.
 
         hero_image (path, optional): generated opener art, placed lower left
         (HERO_BOX). Pass art('<id>'); None means no image. hero_alt is the
         alt text a screen reader announces.
         """
+        # bg_image: 'default' = the v8 full-bleed title art; a path = other art;
+        # None = the old white v7 layout (hero_image applies only there).
+        if bg_image == 'default':
+            bg_image = TITLE_BG_DEFAULT if (TITLE_BG_DEFAULT.exists() and not hero_image) else None
+        if bg_image and not Path(bg_image).exists():
+            raise FileNotFoundError(f'Title background not found: {bg_image}')
+        if bg_image and hero_image:
+            raise ValueError('bg_image and hero_image cannot be combined.')
         if attribution is None:
-            attribution = PH['title']['attribution']
+            attribution = TITLE_ATTRIBUTION if bg_image else PH['title']['attribution']
         fn = self._duplicate('title')
         xml = self._read(fn)
         # Note: course_id placeholder is 'IS3513'; if course_id matches, the replacement
@@ -625,6 +744,7 @@ class DeckBuilder:
         xml = _replace_text(xml, PH['title']['attribution'], attribution)
         self._write(fn, xml)
         self.slides.append({'xml_file': fn, 'notes': notes, 'png': None, 'is_png_slide': False,
+                            'title_bg': str(bg_image) if bg_image else None,
                             'images': self._image_spec(hero_image, hero_alt, HERO_BOX, 'left')})
 
     def add_concept_slide(self, kicker, title, subhead, section_kicker,
@@ -674,7 +794,7 @@ class DeckBuilder:
         self._write(fn, xml)
         images = self._image_spec(side_image, side_alt, SIDE_BOX, 'right')
         self.slides.append({'xml_file': fn, 'notes': notes, 'png': None, 'is_png_slide': False,
-                            'images': images, 'narrow_text': bool(images)})
+                            'images': images, 'narrow_text': bool(images), 'size_kind': 'concept'})
 
     def add_two_column_slide(self, kicker, title, subhead,
                               left_kicker, left_heading, left_bullets,
@@ -699,7 +819,7 @@ class DeckBuilder:
         for ph, b in zip(PH['two_col']['right_bullets'], right_bullets):
             xml = _replace_text(xml, ph, b)
         self._write(fn, xml)
-        self.slides.append({'xml_file': fn, 'notes': notes, 'png': None, 'is_png_slide': False})
+        self.slides.append({'xml_file': fn, 'notes': notes, 'png': None, 'is_png_slide': False, 'size_kind': 'two_col'})
 
     def add_intro_slide(self, kicker, title, subhead, role_kicker, name,
                         tagline, facts, pullquote, notes=''):
@@ -933,6 +1053,11 @@ class DeckBuilder:
         for slide, spec in zip(prs.slides, self.slides):
             if spec['is_png_slide'] and spec['png']:
                 slide.shapes.add_picture(spec['png'], PNG_X, PNG_Y, width=PNG_W)
+            _apply_footer(prs, slide)
+            if spec.get('title_bg'):
+                _apply_title_bg(prs, slide, spec['title_bg'])
+            if spec.get('size_kind'):
+                _apply_text_sizes(slide, spec['size_kind'])
             if spec.get('narrow_text'):
                 # Make room for the side image: narrow the full-width text
                 # boxes (found by geometry, so no dependence on shape names).

@@ -17,7 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from nx_deadline import render_deadline_callout
 
 ASSETS = "https://jfnewsom.github.io/is3513-assets"
-PLACEHOLDER_IMG = "images/PLACEHOLDER-DELETE-BEFORE-PUBLISH.png"  # loud temp image; lint blocks publish while present
+PLACEHOLDER_IMG = "images/placeholder-duck.png"  # the KNXS-TV duck; lint "duck hunt" blocks publish while present
 
 # ── Callout type → (css_class, icon, default_title) ──────────────────────────
 CALLOUT_MAP = {

@@ -11,7 +11,7 @@ Checks (per project standards):
   E  Lab JSON with no corresponding rendered HTML (stale / never rendered)
   E  Textbook listed as a valid/counting reference (contradicts Citations policy)
   E  Lab timesheetNote missing or not stating billing status (foundation=internal training, engagement=billable)
-  W  Placeholder screenshot still present (W normally; ERROR under --strict, the merge-into-main gate)
+  W  Placeholder duck still present - "duck hunt" (W normally; ERROR under --strict, the merge-into-main gate)
   W  File reference without an accompanying GitHub Pages link
   W  Expected client name absent from a client-facing lab
   W  Known structural bug: two "subheading" keys in one named_section object
@@ -466,14 +466,14 @@ def check_timesheet_note(path, data, lab_id):
 # with real captures before the course goes live. It's a WARNING during the build so
 # work can be pushed to the staging branch, and an ERROR under --strict, which is the
 # gate the merge of spring-2027 into main (CI runs `lint_course.py --strict` on PRs to main).
-PLACEHOLDER_IMG_NAME = "PLACEHOLDER-DELETE-BEFORE-PUBLISH.png"
+PLACEHOLDER_IMG_NAME = "placeholder-duck.png"
 
 
 def check_placeholder_images(path, text):
     n = text.count(PLACEHOLDER_IMG_NAME)
     if not n:
         return
-    msg = (f"{n} placeholder screenshot(s) still present "
+    msg = (f"{n} duck(s) still on the page - go duck hunting "
            f"(replace with real captures before merging to the live branch)")
     (err if STRICT else warn)(path, msg)
 

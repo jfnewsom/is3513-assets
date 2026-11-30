@@ -32,6 +32,9 @@
     <div class="nx-sub">Document Standards</div>
   </div>
   <div class="nx-card" style="--accent: #4169E1;">
+    <div class="nx-page-hero">
+      <img src="../../art/web/lab-1-0.webp" alt="A junior analyst at a desk with a laptop showing a shield, a rubber stamp, and a large blank document held above the desk by dotted guide lines." loading="lazy">
+    </div>
 
     <p class="nx-module-label">Module 1: Threat Intelligence &amp; Reconnaissance</p>
 
@@ -128,8 +131,8 @@
       <li>Check your memory. Windows: Task Manager &gt; Performance &gt; Memory. Mac: Apple menu &gt; About This Mac.
     <figure class="nx-figure nx-figure--placeholder">
       <div class="nx-figure-ph-banner"><span class="material-icons" aria-hidden="true">warning</span>PLACEHOLDER &mdash; build the screencap and replace before publishing &rarr; save as <code>images/lab1_0/fig-01-win-taskmgr-performance.png</code></div>
-      <img src="https://jfnewsom.github.io/is3513-assets/images/PLACEHOLDER-DELETE-BEFORE-PUBLISH.png" alt="Windows Task Manager Performance tab" loading="lazy">
-      <figcaption class="nx-figcaption">Windows Task Manager &rarr; Performance &rarr; Memory, with the Virtualization line on the right &mdash; where steps 1 and 4 read their numbers.</figcaption>
+      <img src="https://jfnewsom.github.io/is3513-assets/images/placeholder-duck.png" alt="Windows Task Manager Performance Memory pane" loading="lazy">
+      <figcaption class="nx-figcaption">Windows Task Manager &rarr; Performance &rarr; Memory &mdash; where step 1 reads your installed RAM.</figcaption>
     </figure>
       </li>
       <li>Check your free disk space. Windows: Settings &gt; System &gt; Storage. Mac: Apple menu &gt; System Settings &gt; General &gt; Storage.
@@ -137,11 +140,16 @@
       <li>Check your processor type. Windows: Task Manager &gt; Performance &gt; CPU, or Settings &gt; System &gt; About. Mac: About This Mac. Look for &#8216;Chip: Apple M1/M2/M3/M4&#8217; versus &#8216;Processor: Intel&#8217;. This determines which Kali image you download, so do not skip it.
     <figure class="nx-figure nx-figure--placeholder">
       <div class="nx-figure-ph-banner"><span class="material-icons" aria-hidden="true">warning</span>PLACEHOLDER &mdash; build the screencap and replace before publishing &rarr; save as <code>images/lab1_0/fig-02-mac-about-this-mac.png</code></div>
-      <img src="https://jfnewsom.github.io/is3513-assets/images/PLACEHOLDER-DELETE-BEFORE-PUBLISH.png" alt="macOS About This Mac" loading="lazy">
+      <img src="https://jfnewsom.github.io/is3513-assets/images/placeholder-duck.png" alt="macOS About This Mac" loading="lazy">
       <figcaption class="nx-figcaption">macOS About This Mac, showing the Chip (Apple M-series vs Intel) and Memory &mdash; the Mac read for steps 1 and 3.</figcaption>
     </figure>
       </li>
       <li>Windows only: confirm virtualization is enabled. Task Manager &gt; Performance &gt; CPU. Look for &#8216;Virtualization: Enabled&#8217; on the right. If it says Disabled, it has to be turned on in your BIOS/UEFI before any hypervisor can run a VM at all. <strong>Search the web for &#8220;enable virtualization&#8221; plus your computer&#8217;s make and model</strong>: the key you press at boot (often F2, F10, Del or Esc) and the name of the setting (VT-x, AMD-V, SVM Mode, Intel Virtualization Technology) both differ by manufacturer, so there is no single instruction that covers everyone.
+    <figure class="nx-figure nx-figure--placeholder">
+      <div class="nx-figure-ph-banner"><span class="material-icons" aria-hidden="true">warning</span>PLACEHOLDER &mdash; build the screencap and replace before publishing &rarr; save as <code>images/lab1_0/fig-01b-win-taskmgr-cpu-virtualization.png</code></div>
+      <img src="https://jfnewsom.github.io/is3513-assets/images/placeholder-duck.png" alt="Windows Task Manager CPU pane showing Virtualization Enabled" loading="lazy">
+      <figcaption class="nx-figcaption">Windows Task Manager &rarr; Performance &rarr; <strong>CPU</strong> &mdash; the <strong>Virtualization</strong> line (here Enabled) sits under the graph on the right. If it reads Disabled, turn it on in your BIOS/UEFI first.</figcaption>
+    </figure>
       </li>
       <li><strong>Take a screenshot of each check.</strong> <strong>Windows:</strong> press Windows&nbsp;+&nbsp;Shift&nbsp;+&nbsp;S and drag a box around the panel. The snip goes to your clipboard, and a notification appears in the bottom-right. Click it, then press Ctrl&nbsp;+&nbsp;S to save the file. If that feels fiddly, press Windows&nbsp;+&nbsp;PrtScn instead: it grabs the whole screen and writes a .png straight into Pictures &gt; Screenshots with nothing further to do.
       </li>
@@ -236,7 +244,7 @@
       <li>Turn on the Navigation Pane. Windows: View &gt; Navigation Pane (tick the checkbox). Mac: View &gt; Sidebar &gt; Navigation.
     <figure class="nx-figure nx-figure--placeholder">
       <div class="nx-figure-ph-banner"><span class="material-icons" aria-hidden="true">warning</span>PLACEHOLDER &mdash; build the screencap and replace before publishing &rarr; save as <code>images/lab1_0/fig-03-navigation-pane-on.png</code></div>
-      <img src="https://jfnewsom.github.io/is3513-assets/images/PLACEHOLDER-DELETE-BEFORE-PUBLISH.png" alt="Word with the Navigation Pane open" loading="lazy">
+      <img src="https://jfnewsom.github.io/is3513-assets/images/placeholder-duck.png" alt="Word with the Navigation Pane open" loading="lazy">
       <figcaption class="nx-figcaption">The sandbox open in desktop Word, maximized, with the Navigation Pane on down the left listing the document&#8217;s sections.</figcaption>
     </figure>
       </li>
@@ -289,14 +297,14 @@
       <li>Pair 1, Captions. Compare the correct caption against the one styled as Heading 2. Watch the Navigation Pane as you scroll past them. Only one of them shows up as a section.
     <figure class="nx-figure nx-figure--placeholder">
       <div class="nx-figure-ph-banner"><span class="material-icons" aria-hidden="true">warning</span>PLACEHOLDER &mdash; build the screencap and replace before publishing &rarr; save as <code>images/lab1_0/fig-04-pair1-caption-vs-heading.png</code></div>
-      <img src="https://jfnewsom.github.io/is3513-assets/images/PLACEHOLDER-DELETE-BEFORE-PUBLISH.png" alt="A correct caption beside a heading-styled one" loading="lazy">
+      <img src="https://jfnewsom.github.io/is3513-assets/images/placeholder-duck.png" alt="A correct caption beside a heading-styled one" loading="lazy">
       <figcaption class="nx-figcaption">Pair 1: the correct caption beside the one wrongly styled Heading 2. The Navigation Pane lists only the Heading-2 version as a section.</figcaption>
     </figure>
       </li>
       <li>Pair 2, The blank heading. Find the blank entry in the Navigation Pane. There is an empty paragraph carrying a heading style, and it is invisible in the document body.
     <figure class="nx-figure nx-figure--placeholder">
       <div class="nx-figure-ph-banner"><span class="material-icons" aria-hidden="true">warning</span>PLACEHOLDER &mdash; build the screencap and replace before publishing &rarr; save as <code>images/lab1_0/fig-05-pair2-blank-heading.png</code></div>
-      <img src="https://jfnewsom.github.io/is3513-assets/images/PLACEHOLDER-DELETE-BEFORE-PUBLISH.png" alt="A blank entry in the Navigation Pane" loading="lazy">
+      <img src="https://jfnewsom.github.io/is3513-assets/images/placeholder-duck.png" alt="A blank entry in the Navigation Pane" loading="lazy">
       <figcaption class="nx-figcaption">Pair 2: the blank entry in the Navigation Pane &mdash; an empty paragraph carrying a heading style, invisible in the body.</figcaption>
     </figure>
       </li>
@@ -305,7 +313,7 @@
       <li>Pair 4, Citations. Same story: one is a field, one is text. Click each one. The real citation highlights gray when you click it; typed text does not.
     <figure class="nx-figure nx-figure--placeholder">
       <div class="nx-figure-ph-banner"><span class="material-icons" aria-hidden="true">warning</span>PLACEHOLDER &mdash; build the screencap and replace before publishing &rarr; save as <code>images/lab1_0/fig-06-field-vs-typed-gray.png</code></div>
-      <img src="https://jfnewsom.github.io/is3513-assets/images/PLACEHOLDER-DELETE-BEFORE-PUBLISH.png" alt="A field shaded gray next to typed text" loading="lazy">
+      <img src="https://jfnewsom.github.io/is3513-assets/images/placeholder-duck.png" alt="A field shaded gray next to typed text" loading="lazy">
       <figcaption class="nx-figcaption">A real field shaded gray when clicked, next to typed text that stays white &mdash; the quickest way to tell a field from text.</figcaption>
     </figure>
       </li>
@@ -346,21 +354,21 @@
       <li>Fix the blank heading. Click in the empty paragraph flagged in Pair 2, then apply Home &gt; Styles &gt; Normal. The blank entry disappears from the Navigation Pane.
     <figure class="nx-figure nx-figure--placeholder">
       <div class="nx-figure-ph-banner"><span class="material-icons" aria-hidden="true">warning</span>PLACEHOLDER &mdash; build the screencap and replace before publishing &rarr; save as <code>images/lab1_0/fig-08-apply-normal-style.png</code></div>
-      <img src="https://jfnewsom.github.io/is3513-assets/images/PLACEHOLDER-DELETE-BEFORE-PUBLISH.png" alt="Applying the Normal style" loading="lazy">
+      <img src="https://jfnewsom.github.io/is3513-assets/images/placeholder-duck.png" alt="Applying the Normal style" loading="lazy">
       <figcaption class="nx-figcaption">Home &rarr; Styles &rarr; Normal applied to the blank heading; the blank entry drops out of the Navigation Pane.</figcaption>
     </figure>
       </li>
       <li>Fix the heading-styled caption. Click in the caption line in Pair 1 that is styled Heading 2. Apply Home &gt; Styles &gt; Normal, then References &gt; Insert Caption to make it a real caption.
     <figure class="nx-figure nx-figure--placeholder">
       <div class="nx-figure-ph-banner"><span class="material-icons" aria-hidden="true">warning</span>PLACEHOLDER &mdash; build the screencap and replace before publishing &rarr; save as <code>images/lab1_0/fig-09-insert-caption.png</code></div>
-      <img src="https://jfnewsom.github.io/is3513-assets/images/PLACEHOLDER-DELETE-BEFORE-PUBLISH.png" alt="Insert Caption dialog" loading="lazy">
+      <img src="https://jfnewsom.github.io/is3513-assets/images/placeholder-duck.png" alt="Insert Caption dialog" loading="lazy">
       <figcaption class="nx-figcaption">References &rarr; Insert Caption, used in steps 2 and 4.</figcaption>
     </figure>
       </li>
       <li><strong>Insert one of your hardware screenshots.</strong> Put the cursor on the empty line under the third placeholder in Pair 1, then <strong>Windows:</strong> Insert &gt; Pictures &gt; This Device. <strong>Mac:</strong> Insert &gt; Pictures &gt; Picture from File. Pick any of the four you captured in Checkpoint 1; the memory one is a good choice. This is the same move you will make on every Engagement Packet for the rest of the term.
     <figure class="nx-figure nx-figure--placeholder">
       <div class="nx-figure-ph-banner"><span class="material-icons" aria-hidden="true">warning</span>PLACEHOLDER &mdash; build the screencap and replace before publishing &rarr; save as <code>images/lab1_0/fig-10-insert-picture.png</code></div>
-      <img src="https://jfnewsom.github.io/is3513-assets/images/PLACEHOLDER-DELETE-BEFORE-PUBLISH.png" alt="Insert Pictures from this device" loading="lazy">
+      <img src="https://jfnewsom.github.io/is3513-assets/images/placeholder-duck.png" alt="Insert Pictures from this device" loading="lazy">
       <figcaption class="nx-figcaption">Insert &rarr; Pictures &rarr; This Device, to drop a hardware screenshot into Pair 1 (step 3).</figcaption>
     </figure>
       </li>
@@ -369,14 +377,14 @@
       <li>Replace the typed cross-reference. Delete the hand-typed &#8216;Figure 1&#8217; in Pair 3 and use References &gt; Cross-reference. Set Reference type to Figure, Insert reference to &#8216;Only label and number&#8217;, pick the figure, and Insert.
     <figure class="nx-figure nx-figure--placeholder">
       <div class="nx-figure-ph-banner"><span class="material-icons" aria-hidden="true">warning</span>PLACEHOLDER &mdash; build the screencap and replace before publishing &rarr; save as <code>images/lab1_0/fig-11-cross-reference-dialog.png</code></div>
-      <img src="https://jfnewsom.github.io/is3513-assets/images/PLACEHOLDER-DELETE-BEFORE-PUBLISH.png" alt="Cross-reference dialog" loading="lazy">
+      <img src="https://jfnewsom.github.io/is3513-assets/images/placeholder-duck.png" alt="Cross-reference dialog" loading="lazy">
       <figcaption class="nx-figcaption">References &rarr; Cross-reference: Reference type = Figure, Insert reference to = Only label and number (step 5).</figcaption>
     </figure>
       </li>
       <li>Replace the typed citation. Delete the hand-typed citation in Pair 4. Use References &gt; Insert Citation &gt; Add New Source, fill in the source, and insert it.
     <figure class="nx-figure nx-figure--placeholder">
       <div class="nx-figure-ph-banner"><span class="material-icons" aria-hidden="true">warning</span>PLACEHOLDER &mdash; build the screencap and replace before publishing &rarr; save as <code>images/lab1_0/fig-12-insert-citation-add-source.png</code></div>
-      <img src="https://jfnewsom.github.io/is3513-assets/images/PLACEHOLDER-DELETE-BEFORE-PUBLISH.png" alt="Insert Citation Add New Source dialog" loading="lazy">
+      <img src="https://jfnewsom.github.io/is3513-assets/images/placeholder-duck.png" alt="Insert Citation Add New Source dialog" loading="lazy">
       <figcaption class="nx-figcaption">References &rarr; Insert Citation &rarr; Add New Source (step 6).</figcaption>
     </figure>
       </li>
@@ -423,7 +431,7 @@
       <li>Right-click the Table of Contents and choose Update Field, then Update entire table. Not &#8216;page numbers only&#8217;. That will not pick up sections you added or removed.
     <figure class="nx-figure nx-figure--placeholder">
       <div class="nx-figure-ph-banner"><span class="material-icons" aria-hidden="true">warning</span>PLACEHOLDER &mdash; build the screencap and replace before publishing &rarr; save as <code>images/lab1_0/fig-13-update-toc-entire-table.png</code></div>
-      <img src="https://jfnewsom.github.io/is3513-assets/images/PLACEHOLDER-DELETE-BEFORE-PUBLISH.png" alt="Update entire table dialog" loading="lazy">
+      <img src="https://jfnewsom.github.io/is3513-assets/images/placeholder-duck.png" alt="Update entire table dialog" loading="lazy">
       <figcaption class="nx-figcaption">Right-click the Table of Contents &rarr; Update Field &rarr; Update entire table (step 3).</figcaption>
     </figure>
       </li>
@@ -432,7 +440,7 @@
       <li>Read the Table of Contents. It should match the Navigation Pane exactly.
     <figure class="nx-figure nx-figure--placeholder">
       <div class="nx-figure-ph-banner"><span class="material-icons" aria-hidden="true">warning</span>PLACEHOLDER &mdash; build the screencap and replace before publishing &rarr; save as <code>images/lab1_0/fig-14-toc-matches-nav.png</code></div>
-      <img src="https://jfnewsom.github.io/is3513-assets/images/PLACEHOLDER-DELETE-BEFORE-PUBLISH.png" alt="TOC and Navigation Pane agreeing" loading="lazy">
+      <img src="https://jfnewsom.github.io/is3513-assets/images/placeholder-duck.png" alt="TOC and Navigation Pane agreeing" loading="lazy">
       <figcaption class="nx-figcaption">The verified end state: the Table of Contents and Navigation Pane agree, only real sections listed.</figcaption>
     </figure>
       </li>
@@ -475,7 +483,7 @@
       <li>Add your abc123 to the Author field. Windows: the Author box on the right of the Info pane. Mac: the Summary tab.
     <figure class="nx-figure nx-figure--placeholder">
       <div class="nx-figure-ph-banner"><span class="material-icons" aria-hidden="true">warning</span>PLACEHOLDER &mdash; build the screencap and replace before publishing &rarr; save as <code>images/lab1_0/fig-15-author-property.png</code></div>
-      <img src="https://jfnewsom.github.io/is3513-assets/images/PLACEHOLDER-DELETE-BEFORE-PUBLISH.png" alt="Author document property" loading="lazy">
+      <img src="https://jfnewsom.github.io/is3513-assets/images/placeholder-duck.png" alt="Author document property" loading="lazy">
       <figcaption class="nx-figcaption">File &rarr; Info with your abc123 in the Author field. Shown with <code>dup174</code> &mdash; put your own abc123 in its place.</figcaption>
     </figure>
       </li>
@@ -484,7 +492,7 @@
       <li>Set the abc123 custom property. Windows: File &gt; Info &gt; Properties &gt; Advanced Properties &gt; Custom. Mac: File &gt; Properties &gt; Custom.
     <figure class="nx-figure nx-figure--placeholder">
       <div class="nx-figure-ph-banner"><span class="material-icons" aria-hidden="true">warning</span>PLACEHOLDER &mdash; build the screencap and replace before publishing &rarr; save as <code>images/lab1_0/fig-16-custom-property.png</code></div>
-      <img src="https://jfnewsom.github.io/is3513-assets/images/PLACEHOLDER-DELETE-BEFORE-PUBLISH.png" alt="Custom document property" loading="lazy">
+      <img src="https://jfnewsom.github.io/is3513-assets/images/placeholder-duck.png" alt="Custom document property" loading="lazy">
       <figcaption class="nx-figcaption">Advanced Properties &rarr; Custom tab with the abc123 custom property set. Example <code>dup174</code> &mdash; use your own abc123.</figcaption>
     </figure>
       </li>

@@ -20,6 +20,7 @@ import html as H
 import re
 
 import render_lab as R
+import nx_hero
 
 # Help callouts that move behind a card click (unless "inline": true).
 DIG_REF = ('        <p class="nx-dig-ref"><strong>That&#8217;s a reference!</strong> What you just looked up can be cited as a reference in your work. Cite the page you actually read.</p>\n')
@@ -175,7 +176,8 @@ def build(data):
     # Overview: the intro card, What You Already Have (engagement labs), and
     # the Time Guide behind a card.
     _, intro_sec = R.render_intro(data)
-    ov = module_banner(meta, lab_col) + card_inner(intro_sec)
+    hero = nx_hero.render_hero(meta["heroImage"], rel="../../") if meta.get("heroImage") else ""
+    ov = hero + module_banner(meta, lab_col) + card_inner(intro_sec)
     if is_eng:
         yah = R.render_you_already_have(data)
         if yah:
