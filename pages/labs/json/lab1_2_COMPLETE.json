@@ -5,7 +5,7 @@
     "labType": "foundation",
     "module": "Module 1: Threat Intelligence &amp; Reconnaissance",
     "chapters": [
-      "Chapter 1: Introduction to Security",
+      "Chapter 1: Introduction and Security Trends",
       "Chapter 2: General Security Concepts"
     ],
     "layout": "tabs",
@@ -13,7 +13,7 @@
     "showModuleBanner": true
   },
   "intro": {
-    "overview": "This unit you'll complete NEXUS reconnaissance training by exploring six essential security tools. Each tool serves a specific purpose in the information-gathering phase of security assessments. You'll practice on authorized targets and document your methodology. Next unit, you'll apply these skills against a real client engagement.",
+    "overview": "In this lab you'll complete NEXUS reconnaissance training by exploring six essential security tools. Each tool serves a specific purpose in the information-gathering phase of security assessments. You'll practice on authorized targets and document your methodology. In Engagement Packet 1 you'll apply these skills against a real client engagement.",
     "objectives": [
       "Demonstrate network scanning with nmap (version and script scans)",
       "Perform banner grabbing with netcat",
@@ -32,7 +32,7 @@
     ],
     "clientContext": {
       "client": "Brazos Financial Group",
-      "description": "Dallas-based wealth management firm preparing for an SEC cybersecurity examination. This unit is internal training on reconnaissance and OSINT techniques; in Unit 3 you'll apply these techniques against Brazos's publicly available footprint as the first phase of their assessment.",
+      "description": "Dallas-based wealth management firm preparing for an SEC cybersecurity examination. This lab is internal training on reconnaissance and OSINT techniques; in Engagement Packet 1 you'll apply these techniques against Brazos's publicly available footprint as the first phase of their assessment.",
       "contacts": []
     },
     "callouts": [
@@ -46,14 +46,14 @@
         "type": "tip",
         "title": "Save For EP 1",
         "icon": "folder",
-        "text": "This is Unit 2 of a 3-unit module. Continue saving screenshots to your Module1_Screenshots folder. You'll compile these into your Module 1 Engagement Packet next unit."
+        "text": "This is Lab 1.2, the second of two labs in Module 1. Continue saving screenshots to your Module1_Screenshots folder. You'll compile these into your Module 1 Engagement Packet."
       }
     ],
     "mentorQuote": {
       "character": "Maya Rodriguez",
       "title": "Senior Penetration Tester, NEXUS Security",
       "headshot": "maya-rodriguez.png",
-      "quote": "Reconnaissance is where every engagement begins. Before you touch a target, you need to understand what you're dealing with. These six tools are your foundation. Master them here on authorized targets so you're confident when you face a real client network next unit. Document everything. Your runbook should be detailed enough that another analyst could reproduce your methodology."
+      "quote": "Reconnaissance is where every engagement begins. Before you touch a target, you need to understand what you're dealing with. These six tools are your foundation. Master them here on authorized targets so you're confident when you face a real client network in Engagement Packet 1. Document everything. Your runbook should be detailed enough that another analyst could reproduce your methodology."
     }
   },
   "timeGuide": {
@@ -91,7 +91,7 @@
       "label": "Total Estimated Time",
       "time": "90-120 min"
     },
-    "timesheetNote": "This is Unit 2 of 3. Log these hours as Internal Training on your EP 1 timesheet. Continue saving screenshots to your Module1_Screenshots folder. Screenshots 08 through 14 go directly into your Engagement Packet next unit."
+    "timesheetNote": "This is Lab 1.2, the second of two labs in Module 1. Log these hours as Internal Training on your EP 1 timesheet. Continue saving screenshots to your Module1_Screenshots folder. Screenshots 08 through 14 go directly into your Engagement Packet."
   },
   "checkpoints": [
     {
@@ -559,7 +559,7 @@
         {
           "type": "narrative",
           "whatYoureDoing": "Exploring enum4linux capabilities for SMB/Windows enumeration. Since we don&#8217;t have a live SMB target, you&#8217;ll review the tool&#8217;s help output and understand its purpose.",
-          "whyItMatters": "SMB (Server Message Block) is ubiquitous in Windows networks. Enum4linux extracts usernames, shares, group memberships, and password policies. That is critical information for both attackers and security assessments. You&#8217;ll use this tool against the Brazos Financial container next unit."
+          "whyItMatters": "SMB (Server Message Block) is ubiquitous in Windows networks. Enum4linux extracts usernames, shares, group memberships, and password policies. That is critical information for both attackers and security assessments. You&#8217;ll use this tool against the Brazos Financial container in Engagement Packet 1."
         },
         {
           "start": 1,
@@ -859,12 +859,16 @@
         "label": "Discord"
       },
       {
-        "detail": "Calendly: calendly.com/john-newsom-utsa",
-        "label": "Office Hours"
-      },
-      {
         "detail": "john.newsom@utsa.edu (private matters only)",
         "label": "Email"
+      },
+      {
+        "detail": "Calendly: calendly.com/john-newsom-utsa (Zoom or in person)",
+        "label": "One-on-One"
+      },
+      {
+        "detail": "Tuesdays, 6:00 p.m. CT: utsa.zoom.us/j/96542097913",
+        "label": "Zoom Drop-In"
       }
     ],
     "lateWorkPolicy": "Late work is not accepted. Drop policies exist for emergencies.",

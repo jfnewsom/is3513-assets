@@ -5,7 +5,7 @@
   "labType": "foundation",
   "module": "Module 1: Threat Intelligence &amp; Reconnaissance",
   "chapters": [
-   "Chapter 1: Introduction to Security",
+   "Chapter 1: Introduction and Security Trends",
    "Chapter 2: General Security Concepts"
   ],
   "layout": "tabs",
@@ -27,7 +27,7 @@
   ],
   "clientContext": {
    "client": "Brazos Financial Group",
-   "description": "Dallas-based wealth management firm ($2.8B AUM, 450 employees) facing an SEC cybersecurity examination in six months. Your Module 1 engagement begins with internal training: you'll build the analyst workstation and toolkit you'll use for the Brazos network reconnaissance assessment in Unit 3.",
+   "description": "Dallas-based wealth management firm ($2.8B AUM, 450 employees) facing an SEC cybersecurity examination in six months. Your Module 1 engagement begins with internal training: you'll build the analyst workstation and toolkit you'll use for the Brazos network reconnaissance assessment in Engagement Packet 1.",
    "contacts": []
   },
   "callouts": [
@@ -47,7 +47,7 @@
     "type": "tip",
     "title": "Save For EP 1",
     "icon": "folder",
-    "text": "This is Unit 1 of a 3-unit module. Create a folder called Module1_Screenshots and save EVERY screenshot there. You'll compile these into your Module 1 Engagement Packet in Unit 3."
+    "text": "This is Lab 1.1, the first of two labs in Module 1. Create a folder called Module1_Screenshots and save EVERY screenshot there. You'll compile these into your Module 1 Engagement Packet."
    }
   ],
   "mentorQuote": {
@@ -88,7 +88,7 @@
    "label": "Total Estimated Time",
    "time": "85-140 min"
   },
-  "timesheetNote": "This is Unit 1 of 3. Log these hours as Internal Training on your EP 1 timesheet. Save every screenshot to your Module1_Screenshots folder. You&#8217;ll need them all in Unit 3."
+  "timesheetNote": "This is Lab 1.1, the first of two labs in Module 1. Log these hours as Internal Training on your EP 1 timesheet. Save every screenshot to your Module1_Screenshots folder. You&#8217;ll need them all in Engagement Packet 1."
  },
  "checkpoints": [
   {
@@ -1019,7 +1019,7 @@
     },
     {
      "label": "Documentation Discipline",
-     "text": "Blue teamers live and die by documentation. Building the habit of capturing and naming screenshots in Unit 1 reflects how real SOC analysts maintain evidence chains."
+     "text": "Blue teamers live and die by documentation. Building the habit of capturing and naming screenshots in Lab 1.1 reflects how real SOC analysts maintain evidence chains."
     }
    ]
   },
@@ -1083,12 +1083,16 @@
     "label": "Discord"
    },
    {
-    "detail": "Calendly: calendly.com/john-newsom-utsa",
-    "label": "Office Hours"
-   },
-   {
     "detail": "john.newsom@utsa.edu (private matters only)",
     "label": "Email"
+   },
+   {
+    "detail": "Calendly: calendly.com/john-newsom-utsa (Zoom or in person)",
+    "label": "One-on-One"
+   },
+   {
+    "detail": "Tuesdays, 6:00 p.m. CT: utsa.zoom.us/j/96542097913",
+    "label": "Zoom Drop-In"
    }
   ],
   "lateWorkPolicy": "Late work is not accepted. Drop policies exist for emergencies.",

@@ -13,7 +13,7 @@
     "showModuleBanner": true
   },
   "intro": {
-    "overview": "LoneStar DevOps has an enterprise prospect requiring a third-party security assessment. Their rapid growth has outpaced their security maturity, and with Series B funding on the horizon, they need to know exactly what vulnerabilities exist in their infrastructure, and which ones to fix first. This unit you'll deploy a local simulation of their environment, conduct comprehensive vulnerability discovery, and transform raw findings into a prioritized risk analysis that Amanda Nguyen can take to investors.",
+    "overview": "LoneStar DevOps has an enterprise prospect requiring a third-party security assessment. Their rapid growth has outpaced their security maturity, and with Series B funding on the horizon, they need to know exactly what vulnerabilities exist in their infrastructure, and which ones to fix first. In this lab you'll deploy a local simulation of their environment, conduct comprehensive vulnerability discovery, and transform raw findings into a prioritized risk analysis that Amanda Nguyen can take to investors.",
     "objectives": [
       "Deploy the LoneStar DevOps simulated infrastructure using Docker",
       "Conduct comprehensive port scanning and service enumeration",
@@ -39,12 +39,12 @@
         "type": "tip",
         "title": "Save For EP 5",
         "icon": "folder",
-        "text": "This is <strong>Unit 1 of a 2-unit module</strong>. Create a folder called <code>Module5_Screenshots</code> and save EVERY screenshot there. You&#8217;ll compile these into your Module 5 Engagement Packet next unit."
+        "text": "This is <strong>Lab 5.1</strong>. Create a folder called <code>Module5_Screenshots</code> and save EVERY screenshot there. You&#8217;ll compile these into your Module 5 Engagement Packet."
       },
       {
         "type": "warning",
         "title": "This Lab Is Longer Than Usual",
-        "text": "This Training Lab covers both vulnerability discovery and risk analysis in a single unit. Budget <strong>3 to 3.5 hours</strong> and don&#8217;t start it the night before it&#8217;s due. Checkpoints 1 through 3 are tool-based; Checkpoints 4 and 5 are analysis-based and can be done without your VM running."
+        "text": "This Training Lab covers both vulnerability discovery and risk analysis in a single lab. Budget <strong>3 to 3.5 hours</strong> and don&#8217;t start it the night before it&#8217;s due. Checkpoints 1 through 3 are tool-based; Checkpoints 4 and 5 are analysis-based and can be done without your VM running."
       }
     ],
     "mentorQuote": {
@@ -82,7 +82,7 @@
       "time": "3 to 3.5 hours",
       "note": "Scan times vary. Nmap NSE and WPScan can take 10 to 15 minutes each. Let them run in the background while you document earlier findings."
     },
-    "timesheetNote": "Log this unit as <em>Internal Training: 3 to 3.5 hours (Vulnerability assessment and risk analysis)</em>. This is Unit 1 of a 2-unit module. Your Engagement Packet (EP 5) is due next unit."
+    "timesheetNote": "Log this lab as <em>Internal Training: 3 to 3.5 hours (Vulnerability assessment and risk analysis)</em>. This is Lab 5.1. Your Engagement Packet (EP 5) comes next."
   },
   "checkpoints": [
     {
@@ -604,7 +604,7 @@
           "character": "Amanda Nguyen",
           "title": "CEO & Co-Founder, LoneStar DevOps",
           "headshot": "amanda-nguyen.png",
-          "quote": "I present to Longhorn Ventures in three units. I need to know what could actually hurt us and what the plan is to fix it. Give me something I can hand to investors."
+          "quote": "I present to Longhorn Ventures in three weeks. I need to know what could actually hurt us and what the plan is to fix it. Give me something I can hand to investors."
         },
         {
           "type": "steps",
@@ -629,7 +629,7 @@
           "character": "Sarah Martinez",
           "title": "Lead DevOps Engineer, LoneStar DevOps",
           "headshot": "sarah-martinez.png",
-          "quote": "It&#8217;s just me and Miguel, and we can&#8217;t flip a switch and fix everything overnight. Give me quick wins I can show Amanda next unit, and a realistic plan for the harder stuff."
+          "quote": "It&#8217;s just me and Miguel, and we can&#8217;t flip a switch and fix everything overnight. Give me quick wins I can show Amanda next week, and a realistic plan for the harder stuff."
         },
         {
           "type": "callout",
@@ -763,7 +763,7 @@
         }
       ]
     },
-    "connection": "This lab is the full assessment lifecycle in one pass: discover, score, prioritize, communicate. Red team finds the paths; blue team closes them. The deliverables you build here (the vulnerability inventory, CVSS table, risk matrix, and roadmap) serve both audiences simultaneously. Your Engagement Packet next unit is about presenting that work to a client who needs to act on it."
+    "connection": "This lab is the full assessment lifecycle in one pass: discover, score, prioritize, communicate. Red team finds the paths; blue team closes them. The deliverables you build here (the vulnerability inventory, CVSS table, risk matrix, and roadmap) serve both audiences simultaneously. Your Engagement Packet is about presenting that work to a client who needs to act on it."
   },
   "finalChecklist": {
     "intro": "Verify you have completed the following before taking the Lab 5.1 Quiz:",
@@ -874,15 +874,19 @@
     "channels": [
       {
         "label": "Discord",
-        "detail": "Post in #lab-help for technical issues (fastest response)"
-      },
-      {
-        "label": "Office Hours",
-        "detail": "calendly.com/john-newsom-utsa"
+        "detail": "#module-5-help"
       },
       {
         "label": "Email",
-        "detail": "john.newsom@utsa.edu (for private matters only)"
+        "detail": "john.newsom@utsa.edu (private matters only)"
+      },
+      {
+        "label": "One-on-One",
+        "detail": "Calendly: calendly.com/john-newsom-utsa (Zoom or in person)"
+      },
+      {
+        "label": "Zoom Drop-In",
+        "detail": "Tuesdays, 6:00 p.m. CT: utsa.zoom.us/j/96542097913"
       }
     ],
     "lateWorkPolicy": "Late submissions are not accepted. The course drop policies exist for emergencies. Use them wisely. This lab is eligible to be dropped, but don&#8217;t skip the vulnerability assessment skills it builds.",
@@ -903,7 +907,7 @@
     },
     "whatsNext": {
       "title": "Module 5 Engagement Packet: Risk & Vulnerability Assessment Report",
-      "text": "Next unit you&#8217;ll compile everything from this lab into a professional Engagement Packet for LoneStar DevOps. Amanda needs a report for investors; Sarah needs a roadmap for her team. You already have the building blocks. Unit 2 is about assembling and presenting them."
+      "text": "Next you&#8217;ll compile everything from this lab into a professional Engagement Packet for LoneStar DevOps. Amanda needs a report for investors; Sarah needs a roadmap for her team. You already have the building blocks. Engagement Packet 5 is about assembling and presenting them."
     }
   }
 }
