@@ -120,6 +120,7 @@ LAYOUT = {
     'module':    10,
     'guide':     11,
     'policy':    12,
+    'table':     11,   # built from the guide slide: callouts removed, a table inserted
 }
 
 # ----- Placeholder text in each template slide (used for surgical replacement) -----
@@ -463,6 +464,8 @@ def _apply_title_bg(prs, slide, bg_path):
 SIZE_RULES = {
     'concept': {2.44: 30, 3.07: 18, 3.87: 20},
     'two_col': {2.42: 24, 3.07: 18},
+    # lead and bullets beside a side image: the column is 7.25 in wide, so 20 pt bullets wrap and overflow the card
+    'concept_side': {3.07: 16, 3.87: 16},
 }
 
 
@@ -992,6 +995,63 @@ class DeckBuilder:
         self._write(fn, xml)
         self.slides.append({'xml_file': fn, 'notes': notes, 'png': None, 'is_png_slide': False})
 
+    def add_table_slide(self, kicker, title, subhead, columns, rows, total=None, notes=''):
+        """Table slide, styled like the lab-page Time Guide table.
+        columns: (first_header, second_header). rows: list of (first, second) tuples.
+        total: optional (first, second) closing row in the accent colour.
+        Built from the guide slide: the three callouts (shape ids 10-24) are removed
+        and a native table is placed in the content panel."""
+        if len(columns) != 2:
+            raise ValueError('Table slide takes exactly 2 columns.')
+        if not 1 <= len(rows) <= 8:
+            raise ValueError(f'Table slide takes 1 to 8 rows, got {len(rows)}.')
+        fn = self._duplicate('table')
+        xml = self._read(fn)
+        xml = _replace_text(xml, PH['guide']['kicker'],  kicker)
+        xml = _replace_text(xml, PH['guide']['title'],   title)
+        xml = _replace_text(xml, PH['guide']['subhead'], subhead)
+        # drop the callout shapes (ids 10..24)
+        for sid in range(10, 25):
+            xml = re.sub(r'<p:sp><p:nvSpPr><p:cNvPr id="%d" .*?</p:sp>' % sid, '', xml, count=1, flags=re.S)
+        X, Y, W = 685800, 1938528, 10820095
+        c1 = int(W * 0.46) if max(len(r[0]) for r in rows) > 22 else int(W * 0.30)
+        c2 = W - c1
+        n = len(rows) + (1 if total else 0)
+        hdr_h = 457200
+        row_h = min(594360, int((4005072 - hdr_h) / n))
+
+        def cell(text, color, bold, fill, align='l', bottom='2A2F3E', size=1400, font='Roboto Medium'):
+            b = '1' if bold else '0'
+            fill_xml = f'<a:solidFill><a:srgbClr val="{fill}"/></a:solidFill>' if fill else '<a:noFill/>'
+            border = (f'<a:lnB w="12700"><a:solidFill><a:srgbClr val="{bottom}"/></a:solidFill></a:lnB>'
+                      if bottom else '<a:lnB w="0"><a:noFill/></a:lnB>')
+            return ('<a:tc><a:txBody><a:bodyPr/><a:lstStyle/><a:p><a:pPr algn="%s"/>'
+                    '<a:r><a:rPr lang="en-US" sz="%d" b="%s" dirty="0"><a:solidFill><a:srgbClr val="%s"/></a:solidFill>'
+                    '<a:latin typeface="%s"/></a:rPr><a:t>%s</a:t></a:r></a:p></a:txBody>'
+                    '<a:tcPr marL="190500" marR="190500" marT="91440" marB="91440" anchor="ctr">'
+                    '<a:lnL w="0"><a:noFill/></a:lnL><a:lnR w="0"><a:noFill/></a:lnR><a:lnT w="0"><a:noFill/></a:lnT>%s%s</a:tcPr></a:tc>'
+                    % (align, size, b, color, font, _xml_escape(text), border, fill_xml))
+        trs = [f'<a:tr h="{hdr_h}">' + cell(columns[0], 'FFFFFF', True, '1A1F2E', font='Roboto Black', bottom=None)
+               + cell(columns[1], 'FFFFFF', True, '1A1F2E', font='Roboto Black', bottom=None) + '</a:tr>']
+        for a, b in rows:
+            trs.append(f'<a:tr h="{row_h}">' + cell(a, 'FFFFFF', True, None, font='Roboto Black')
+                       + cell(b, 'B0B8C4', False, None) + '</a:tr>')
+        if total:
+            trs.append(f'<a:tr h="{row_h}">' + cell(total[0], 'FF9F1C', True, '1A1F2E', bottom=None, font='Roboto Black')
+                       + cell(total[1], 'FF9F1C', True, '1A1F2E', bottom=None, font='Roboto Black') + '</a:tr>')
+        tbl = ('<p:graphicFrame><p:nvGraphicFramePr><p:cNvPr id="30" name="Table 29"/><p:cNvGraphicFramePr><a:graphicFrameLocks noGrp="1"/></p:cNvGraphicFramePr><p:nvPr/></p:nvGraphicFramePr>'
+               f'<p:xfrm><a:off x="{X}" y="{Y}"/><a:ext cx="{W}" cy="{hdr_h + row_h * n}"/></p:xfrm>'
+               '<a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/table"><a:tbl><a:tblPr firstRow="1"/>'
+               f'<a:tblGrid><a:gridCol w="{c1}"/><a:gridCol w="{c2}"/></a:tblGrid>' + ''.join(trs) +
+               '</a:tbl></a:graphicData></a:graphic></p:graphicFrame>')
+        # insert before the footer picture so it sits above the panel
+        if '<p:pic>' in xml:
+            xml = xml.replace('<p:pic>', tbl + '<p:pic>', 1)
+        else:
+            xml = xml.replace('</p:spTree>', tbl + '</p:spTree>', 1)
+        self._write(fn, xml)
+        self.slides.append({'xml_file': fn, 'notes': notes, 'png': None, 'is_png_slide': False})
+
     def add_policy_slide(self, kicker, title, subhead, rules_kicker, rules, notes=''):
         """Four numbered rules. rules: list of exactly 4 (title, body) tuples.
         Rule numbers ('1'..'4') stay as-is in the template."""
@@ -1058,6 +1118,8 @@ class DeckBuilder:
                 _apply_title_bg(prs, slide, spec['title_bg'])
             if spec.get('size_kind'):
                 _apply_text_sizes(slide, spec['size_kind'])
+                if spec.get('narrow_text'):
+                    _apply_text_sizes(slide, 'concept_side')
             if spec.get('narrow_text'):
                 # Make room for the side image: narrow the full-width text
                 # boxes (found by geometry, so no dependence on shape names).

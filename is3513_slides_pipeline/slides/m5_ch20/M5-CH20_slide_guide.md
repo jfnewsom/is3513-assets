@@ -124,7 +124,8 @@ A good example of risk management at scale comes from international banking. The
 1. Why would regulators reward strong controls?
 2. What does this example show about the value of controls?
 
-**Source:** https://www.bis.org/bcbs/
+**Source:** https://www.bis.org/publ/bcbs128.htm
+**Source note:** The 8 percent charge and the 0.37 and 45 percent figures come from the textbook. The BIS page does not state them, so they are not independently verified.
 
 ---
 
@@ -225,7 +226,8 @@ Several respected sources define risk management in similar ways. The Software E
 1. When might doing nothing be the right decision?
 2. Why must risk management be continuous?
 
-**Source:** https://www.sei.cmu.edu/
+**Source:** https://www.sei.cmu.edu/library/continuous-risk-management-guidebook/
+**Source note:** The SEI page supports the continuous risk management idea. The ISACA definition is from the textbook and has no link.
 
 ---
 
@@ -391,7 +393,7 @@ A business impact analysis, or B I A, is a document created by working through q
 1. What would a day without e-mail cost a small company?
 2. Why start with the business and not the technology?
 
-**Source:** https://www.ready.gov/business-impact-analysis
+**Source:** https://www.ready.gov/business/planning/impact-analysis
 
 ---
 
@@ -424,7 +426,7 @@ It is important to separate mission-essential functions from other business func
 1. Which functions at your university are mission-essential?
 2. What happens if everything is treated as equally important?
 
-**Source:** https://www.ready.gov/business-impact-analysis
+**Source:** https://www.ready.gov/business/planning/impact-analysis
 
 ---
 
@@ -457,7 +459,7 @@ Part of identifying mission-essential functions is identifying the systems and d
 1. What is a single point of failure in a home network?
 2. Why must management be told about the ones that cannot be fixed?
 
-**Source:** https://csrc.nist.gov/glossary/term/single_point_of_failure
+**Source:** https://security.cms.gov/posts/understanding-and-avoiding-single-points-failure-spof
 
 ---
 
@@ -592,7 +594,7 @@ When an incident occurs, having an incident response methodology is a key risk m
 1. Which part of risk does incident response mainly reduce?
 2. Why rehearse a plan before it is needed?
 
-**Source:** https://csrc.nist.gov/pubs/sp/800/61/r2/final
+**Source:** https://csrc.nist.gov/pubs/sp/800/61/r3/final
 
 ---
 
@@ -758,7 +760,8 @@ The Software Engineering Institute model is a continuous cycle with five activit
 1. Which activity is the easiest to skip, and why is that dangerous?
 2. How does tracking trigger a contingency plan?
 
-**Source:** https://www.sei.cmu.edu/
+**Source:** https://www.sei.cmu.edu/library/continuous-risk-management-guidebook/
+**Source note:** The page does not name the five activities. They are from the textbook and the guidebook itself.
 
 ---
 

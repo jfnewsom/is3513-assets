@@ -291,7 +291,7 @@ One of the more powerful aspects of Linux is the ability to write shell scripts.
 1. Why did S S H replace Telnet?
 2. What task would you automate first?
 
-**Source:** https://www.openssh.com/manual.html
+**Source:** https://www.openssh.org/manual.html
 
 ---
 

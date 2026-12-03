@@ -1111,6 +1111,14 @@
   "automaticZero": "No submission, AI-generated content, fabricated screenshots, shared work, wrong format (PDF), or academic integrity violation."
  },
  "needHelp": {
+  "customCallouts": [
+   {
+    "type": "tip",
+    "icon": "cleaning_services",
+    "title": "Cleanup After Submitting",
+    "text": "After submitting, stop and remove the container so it is not still holding its ports for the next lab:<br><code>docker stop brazos</code><br><code>docker rm brazos</code>"
+   }
+  ],
   "channels": [
    {
     "detail": "#module-1-help",

@@ -998,7 +998,7 @@ Addresses can be manipulated too. A cache can be poisoned, which sends incorrect
 1. What does a victim see when D N S is poisoned?
 2. Why does ARP poisoning put an attacker in the middle?
 
-**Source:** https://www.cisa.gov/news-events/news/understanding-denial-service-attacks
+**Source:** https://www.cisa.gov/tips/ST04-015
 
 ---
 
@@ -1033,7 +1033,7 @@ The most common form of authentication is the user I D and password. It is not i
 1. Why is an offline attack faster than an online one?
 2. What makes a password hold up against a dictionary attack?
 
-**Source:** https://pages.nist.gov/800-63-3/sp800-63b.html
+**Source:** https://pages.nist.gov/800-63-4/sp800-63b.html
 
 ---
 
@@ -1297,6 +1297,6 @@ That is the concept. Now go do it. In Lab 4.1 you will work with Windows passwor
 1. Which password will you expect to crack first, and why?
 2. What will you document so someone else could repeat your work?
 
-**Source:** https://pages.nist.gov/800-63-3/sp800-63b.html
+**Source:** https://pages.nist.gov/800-63-4/sp800-63b.html
 
 ---

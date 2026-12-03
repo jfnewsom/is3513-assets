@@ -225,7 +225,7 @@ Authentication means matching a user to an account using credentials that were s
 1. Which of the four techniques protects a password that is stored on a server?
 2. Which protects it while it crosses the network?
 
-**Source:** https://pages.nist.gov/800-63-3/sp800-63b.html
+**Source:** https://pages.nist.gov/800-63-4/sp800-63b.html
 
 ---
 
@@ -435,7 +435,7 @@ Keys get lost. The holder might forget it, be unavailable, or the hardware might
 1. When is key recovery worth the added risk of escrow?
 2. How would you protect the escrowed copy itself?
 
-**Source:** https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final
+**Source:** https://csrc.nist.gov/glossary/term/key_escrow
 
 ---
 

@@ -802,7 +802,7 @@ These two firewalls do different jobs. A web application firewall is any softwar
 1. Which firewall would stop a SQL injection attempt?
 2. Why do organizations run both?
 
-**Source:** https://owasp.org/www-community/Web_Application_Firewall
+**Source:** https://community.owasp.org/Web_Application_Firewall
 
 ---
 

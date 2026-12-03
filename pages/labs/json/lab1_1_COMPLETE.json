@@ -612,13 +612,15 @@
        "text": "When the installer asks whether to install the GRUB boot loader, choose Yes. On the next screen, select your virtual hard disk (usually /dev/sda) as the boot loader device",
        "command": null,
        "whatThisDoes": {
-        "concept": "GRUB is the boot loader: the small program that starts Kali when the VM powers on. There are two questions, and both matter. Answer No, or skip choosing the disk, and the installer finishes but the VM cannot boot."
+        "concept": "GRUB is the boot loader: the small program that starts Kali when the VM powers on. There are two questions, and both matter. Answer No, or skip choosing the disk, and the installer finishes but the VM cannot boot. Tip: some installers, such as the Kali ARM64 installer on Apple Silicon Macs, install the boot loader automatically and never show this question. If yours doesn't ask, that is normal; continue to the reboot."
        }
       },
       {
        "text": "Reboot when prompted",
        "command": null,
-       "whatThisDoes": null
+       "whatThisDoes": {
+        "concept": "Tip: Kali's desktop can lock the screen or turn it off after a few minutes of inactivity, and you will need your password to get back in. To stop that, open the Applications menu, go to Settings, then Power Manager, and set the display and session lock options to Never. Also turn off the lock screen in Settings, then Screensaver."
+       }
       }
      ]
     },

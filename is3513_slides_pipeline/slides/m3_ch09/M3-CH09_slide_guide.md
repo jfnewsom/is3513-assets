@@ -511,7 +511,7 @@ When a packet is going to a distant system, delivery is by I P address. You usua
 1. What could go wrong if a D N S answer cannot be trusted?
 2. How does a router decide where a packet goes next?
 
-**Source:** https://www.rfc-editor.org/rfc/rfc4033
+**Source:** https://www.rfc-editor.org/rfc/rfc1034 and https://www.rfc-editor.org/rfc/rfc4033
 
 ---
 
@@ -545,7 +545,8 @@ Addresses make sense only when you can move between number systems. Decimal is b
 1. How many bits does one hexadecimal digit represent?
 2. Where in a packet capture would you expect to see hex?
 
-**Source:** https://www.rfc-editor.org/rfc/rfc791
+**Source:** https://www.rfc-editor.org/rfc/rfc4291
+**Source note:** Backs only the use of hexadecimal in IPv6 addresses. The base-10, base-2 and base-16 definitions are general mathematics, not from a standard.
 
 ---
 

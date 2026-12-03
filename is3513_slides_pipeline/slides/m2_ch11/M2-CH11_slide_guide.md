@@ -56,7 +56,7 @@ Here is the map for this deck. First, identity: what accounts are, how a system 
 1. Think of one system you log into daily. What proves who you are, and what limits what you can do?
 2. Where in your own accounts is the line between those two ideas?
 
-**Source:** https://pages.nist.gov/800-63-3/sp800-63b.html
+**Source:** https://pages.nist.gov/800-63-4/sp800-63b.html
 
 ---
 
@@ -160,7 +160,7 @@ A password policy is a decision you make once so you do not argue it every time.
 1. Why might forced password changes every ninety days make passwords weaker?
 2. Which of your own passwords would fail a check against a list of breached passwords?
 
-**Source:** https://pages.nist.gov/800-63-3/sp800-63b.html
+**Source:** https://pages.nist.gov/800-63-4/sp800-63b.html
 
 ---
 
@@ -194,7 +194,7 @@ Authentication has two parts: an identity, and a secret that proves you are its 
 1. Which factor is the easiest for an attacker to obtain remotely?
 2. Why is a changeable factor safer than one you cannot change?
 
-**Source:** https://pages.nist.gov/800-63-3/sp800-63b.html
+**Source:** https://pages.nist.gov/800-63-4/sp800-63b.html
 
 ---
 
@@ -228,7 +228,7 @@ Here is the common mistake. A password followed by a security question feels lik
 1. Is a password plus a code sent by text two factors? Which categories are they?
 2. Which factor combination would you pick for an administrator account, and why?
 
-**Source:** https://pages.nist.gov/800-63-3/sp800-63b.html
+**Source:** https://pages.nist.gov/800-63-4/sp800-63b.html
 
 ---
 
@@ -263,7 +263,7 @@ Biometrics turn a body measurement into numbers. You enroll once, the system sto
 1. Would you want a hospital door lock to favor fewer false accepts or fewer false rejects? Why?
 2. What would you do if your biometric template were stolen?
 
-**Source:** https://pages.nist.gov/800-63-3/sp800-63b.html
+**Source:** https://pages.nist.gov/800-63-4/sp800-63b.html
 
 ---
 
@@ -364,7 +364,7 @@ Single sign-on lets one login carry you across many systems. You prove who you a
 1. Which factors would you require on the one login that unlocks everything else?
 2. What is the worst case if that login is stolen?
 
-**Source:** https://pages.nist.gov/800-63-3/sp800-63c.html
+**Source:** https://pages.nist.gov/800-63-4/sp800-63c.html
 
 ---
 
@@ -398,7 +398,7 @@ Organizations often connect domains through trust relationships, so people from 
 1. Draw three domains with a chain of trust. Which pair never agreed to trust each other?
 2. How would you find out which transitive trusts exist in an environment?
 
-**Source:** https://pages.nist.gov/800-63-3/sp800-63c.html
+**Source:** https://pages.nist.gov/800-63-4/sp800-63c.html
 
 ---
 

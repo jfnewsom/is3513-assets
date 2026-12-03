@@ -264,7 +264,7 @@
           "number": 5,
           "description": "Combined -sV -sC scan showing services, versions, and NSE findings",
           "filename": "05-combined-scan.png",
-          "body": "Take Screenshot 05. Capture the combined scan output (<code>sudo nmap -sV -sC -p- 172.17.0.2</code>) showing open ports, version strings (for example Apache 2.4.x, MySQL 5.7.x, OpenSSH 7.6p1), and any CVE identifiers NSE flagged. The output is long; capture the most significant findings. Multiple images labeled 05a, 05b are fine."
+          "body": "Take Screenshot 05. Capture the top of the combined scan output (<code>sudo nmap -sV -sC -p- 172.17.0.2</code>): the open ports, version strings (for example Apache 2.4.x, MySQL 5.7.x, OpenSSH 7.6p1), and any CVE identifiers NSE flagged. One screenshot is enough &#8212; cap it to the most significant findings rather than scrolling for more. The full raw output goes in your Engagement Packet&#8217;s Appendix as scrubbed text, not as extra screenshots."
         },
         {
           "type": "callout",
@@ -357,7 +357,7 @@
           "steps": [
             {
               "text": "Run WPScan against the WordPress installation:",
-              "command": "wpscan --url http://localhost:8080 --enumerate vp,vt,u"
+              "command": "wpscan --url http://localhost:8080 --enumerate p,t,u"
             },
             {
               "text": "Test MySQL authentication by trying common default credentials in turn: <code>root</code> with password <code>root</code>, then <code>password</code>, then blank (just press Enter). A working default IS your finding: weak database credentials. The <code>-p</code> flag makes MySQL prompt you for each password. The <code>--ssl=0</code> flag is required against this container: without it the client tries an SSL handshake the service is not configured for and you get <code>ERROR 2026 (HY000): TLS/SSL error</code>, which is a connection problem, not a credential result.",
@@ -375,7 +375,7 @@
         {
           "type": "callout",
           "calloutType": "exampleCommands",
-          "code": "# WordPress vulnerability scan\nwpscan --url http://localhost:8080 --enumerate vp,vt,u\n\n# MySQL credential test (try: root/root, root/password, root/[blank])\nmysql -h localhost -P 3306 -u root -p --ssl=0\n\n# Former employee account check\nssh -p 2222 jdavis@localhost"
+          "code": "# WordPress vulnerability scan\nwpscan --url http://localhost:8080 --enumerate p,t,u\n\n# MySQL credential test (try: root/root, root/password, root/[blank])\nmysql -h localhost -P 3306 -u root -p --ssl=0\n\n# Former employee account check\nssh -p 2222 jdavis@localhost"
         },
         {
           "type": "callout",
@@ -389,7 +389,7 @@
           "number": 8,
           "description": "WPScan output with WordPress findings",
           "filename": "08-wpscan-results.png",
-          "body": "Take Screenshot 08. Capture WPScan output showing identified vulnerabilities, plugin or theme findings, version information, or enumerated users. Your VM hostname must be visible in the prompt."
+          "body": "Take Screenshot 08. Capture the top of the WPScan output: the WordPress version detected and the theme/plugin enumeration getting underway. Your VM hostname must be visible in the prompt. If the scan is long, one screenshot of the top is enough; the full raw output goes in your Appendix as scrubbed text, not as extra screenshots."
         },
         {
           "type": "callout",
@@ -421,7 +421,7 @@
           "items": [
             {
               "label": "WPScan asks for an API token",
-              "text": "That &#8220;requesting an API token&#8221; warning is expected and fine. You don&#8217;t need a token for this lab: the enumeration (WordPress version, plugins, themes, users) runs without one. The token only unlocks the vulnerability-database lookups, which this lab doesn&#8217;t require."
+              "text": "If WPScan aborts asking for an API token, that&#8217;s expected: the <code>-enumerate p,t,u</code> command (all plugins, themes, and users) does not need one. Only the vulnerability-specific flags (<code>vp</code>, <code>vt</code>) query WPScan&#8217;s vulnerability database and require a free token from wpscan.com/register. This lab doesn&#8217;t need those, so you should never see the token prompt with the command above; if you do, double check you copied the command correctly."
             },
             {
               "label": "MySQL connection refused",
@@ -871,6 +871,14 @@
     "canvasQuiz": "Take the <strong>Lab 5.1 Quiz</strong> in Canvas. Questions cover the vulnerability findings, CVSS scoring rationale, and risk-matrix decisions you documented. <strong>Keep your screenshots and notes handy while taking the quiz.</strong>"
   },
   "needHelp": {
+    "customCallouts": [
+      {
+        "type": "tip",
+        "icon": "cleaning_services",
+        "title": "Cleanup After Submitting",
+        "text": "After submitting, stop and remove the container so it is not still holding its ports for the next lab:<br><code>docker stop lonestar</code><br><code>docker rm lonestar</code>"
+      }
+    ],
     "channels": [
       {
         "label": "Discord",
