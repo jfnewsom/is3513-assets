@@ -32,14 +32,39 @@ def _one(path, height=TARGET_H):
     return out
 
 
+TARGET_W = 1000               # px, common width when captures are stacked
+
+
+def _stack(files):
+    """Stack captures top to bottom at one common width (wide, short terminal shots)."""
+    tiles = []
+    for f in files:
+        with Image.open(f) as im:
+            h = round(im.height * TARGET_W / im.width)
+        tiles.append(_one(f, height=h))
+    W = max(t.width for t in tiles)
+    H = sum(t.height for t in tiles) + GAP * (len(tiles) - 1)
+    canvas = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+    y = 0
+    for t in tiles:
+        canvas.paste(t, ((W - t.width) // 2, y), t)
+        y += t.height + GAP
+    return canvas
+
+
 def frame(files, out_png):
+    """Side by side, unless the row would be wider than 2.2:1. Wide, short
+    captures are stacked top to bottom instead so they stay readable in the slot."""
     tiles = [_one(f) for f in files]
     W = sum(t.width for t in tiles) + GAP * (len(tiles) - 1)
-    canvas = Image.new('RGBA', (W, tiles[0].height), (0, 0, 0, 0))
-    x = 0
-    for t in tiles:
-        canvas.paste(t, (x, 0), t)
-        x += t.width + GAP
+    if len(tiles) > 1 and W / tiles[0].height > 2.2:
+        canvas = _stack(files)
+    else:
+        canvas = Image.new('RGBA', (W, tiles[0].height), (0, 0, 0, 0))
+        x = 0
+        for t in tiles:
+            canvas.paste(t, (x, 0), t)
+            x += t.width + GAP
     Path(out_png).parent.mkdir(parents=True, exist_ok=True)
     canvas.save(out_png)
     return str(out_png)

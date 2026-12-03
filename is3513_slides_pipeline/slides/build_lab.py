@@ -22,13 +22,14 @@ ART = {
     'M1-L2': {2: 'lab12-02-recon-toolbox', 9: 'lab12-09-version-to-exploit'},
     'M1-L3': {2: 'ep1-02-packet-pipeline', 3: 'ep1-03-client-building',
               4: 'ep1-04-two-part-packet', 7: 'ep1-07-target-container'},
+    'M2-L1': {2: 'lab21-02-crypto-workbench', 5: 'lab21-05-two-keys-one-lock'},
 }
 
 # slide number -> ([screenshot files], alt text). Files live under SHOTS_DIR
 # (override with IS3513_SHOTS_DIR). Several files go side by side in one framed
 # image, so the slide still takes a single side_image.
 SHOTS_DIR = Path(os.environ.get('IS3513_SHOTS_DIR', '/mnt/user-data/uploads/2027-1-Spring/IS3513/Screenshots'))
-L10, L11, L12 = 'Lab 1.0', 'Lab 1.1', 'Lab 1.2'
+L10, L11, L12, L21 = 'Lab 1.0', 'Lab 1.1', 'Lab 1.2', 'Lab 2.1'
 SHOTS = {
     'M1-L0': {
         3: ([f'{L10}/fig-01-win-taskmgr-performance.png.png'],
@@ -65,6 +66,16 @@ SHOTS = {
             'A Kali terminal showing nikto scan output against the training range.'),
         8: ([f'{L12}/fig-06-enum4linux-help.png'],
             'A Kali terminal showing the enum4linux help output and its enumeration options.'),
+    },
+    'M2-L1': {
+        3: ([f'{L21}/fig-01-sha256-hash.png', f'{L21}/fig-02-hash-comparison.png'],
+            'Two Kali terminals: a SHA-256 hash of a file, then the hashes of two files that differ by one character, which come out completely different.'),
+        4: ([f'{L21}/fig-03-symmetric-encrypt.png', f'{L21}/fig-04-symmetric-decrypt.png'],
+            'Two Kali terminals: a file encrypted with AES-256 and shown as unreadable bytes, then decrypted and matched to the original.'),
+        6: ([f'{L21}/fig-05-rsa-keypair.png', f'{L21}/fig-06-rsa-encrypt.png', f'{L21}/fig-07-rsa-decrypt.png'],
+            'Three Kali terminals: generating an RSA keypair, encrypting a message with the public key, and decrypting it with the private key.'),
+        7: ([f'{L21}/fig-08-signature-create.png', f'{L21}/fig-09-signature-verify.png'],
+            'Two Kali terminals: signing a document with a private key, then verifying the signature with the public key.'),
     },
 }
 

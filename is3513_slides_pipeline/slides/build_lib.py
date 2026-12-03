@@ -1003,8 +1003,8 @@ class DeckBuilder:
         and a native table is placed in the content panel."""
         if len(columns) != 2:
             raise ValueError('Table slide takes exactly 2 columns.')
-        if not 1 <= len(rows) <= 8:
-            raise ValueError(f'Table slide takes 1 to 8 rows, got {len(rows)}.')
+        if not 1 <= len(rows) <= 10:
+            raise ValueError(f'Table slide takes 1 to 10 rows, got {len(rows)}.')
         fn = self._duplicate('table')
         xml = self._read(fn)
         xml = _replace_text(xml, PH['guide']['kicker'],  kicker)
