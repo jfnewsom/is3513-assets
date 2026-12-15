@@ -7,7 +7,7 @@
 **Target length:** about 16 to 18 minutes narrated
 **Last updated:** 2026-11-28
 
-**Conventions.** Kicker on every slide is `ch06`. Professor voice, no character or client named, no em-dashes, no command read aloud. Acronyms are spelled with spaces in the Video Script (A E S, T L S) so ElevenLabs reads the letters; the build collapses them on the slide. Text limits at the larger slide size: heading about 48 characters, lead one or two lines, each bullet one line. Slide 4 reuses lab-2-1; slides 9, 17 and 18 are two-column and carry no image.
+**Conventions.** Kicker on every slide is `ch06`. Professor voice, no character or client named, no em-dashes, no command read aloud. Acronyms are spelled with spaces in the Video Script (A E S, T L S) so ElevenLabs reads the letters; the build collapses them on the slide. Text limits at the larger slide size: heading about 48 characters, lead one or two lines, each bullet one line. Slide 4 reuses lab-2-1; slides 9, 17 and 18 are two-column and carry no image. SHA is the one exception to spelled acronyms: it is spoken as a word ("shah") and never spelled (John, 2026-12-03).
 
 ---
 
@@ -181,7 +181,7 @@ Integrity is about answering one question: is this the same thing that was sent?
 - MD5 and SHA-1 are retired. Use SHA-256 or stronger.
 
 ### Video Script
-You will see this in the lab: change a single character and the digest looks completely different. That is the avalanche effect, and it is what makes tampering obvious. Two more properties matter. A hash should be one way, so you cannot work backward from the digest to the message. And it should resist collisions, meaning it should be impractical to find two different inputs with the same digest. Older hashes, M D five and S H A one, have fallen short on collisions, so they are deprecated for security purposes. The lab says it plainly: use S H A two fifty six or stronger.
+You will see this in the lab: change a single character and the digest looks completely different. That is the avalanche effect, and it is what makes tampering obvious. Two more properties matter. A hash should be one way, so you cannot work backward from the digest to the message. And it should resist collisions, meaning it should be impractical to find two different inputs with the same digest. Older hashes, M D five and SHA one, have fallen short on collisions, so they are deprecated for security purposes. The lab says it plainly: use SHA two fifty six or stronger.
 
 ### Key Terms
 - Avalanche effect: a tiny change in input produces a very different digest.

@@ -665,7 +665,7 @@
        "whatThisDoes": null
       },
       {
-       "text": "<strong>Replace or delete EVERY item in square brackets.</strong> Not most of them: all of them. The template ships with roughly <strong>84</strong> bracketed slots: some are places your content goes, some are prompts telling you what belongs there, and <strong>both are scaffolding that must be gone before you submit</strong>. Search for the bracket character itself. <strong>Windows:</strong> Ctrl+F. <strong>Mac:</strong> &#8984;F. Type a single <strong>[</strong> and step through every hit. Replace it with your own work, or delete the line entirely if that section does not apply. Then search again and confirm you get zero results. The runbook skeleton and the finding card are where they hide.",
+       "text": "<strong>Replace or delete EVERY duck.</strong> Not most of them: all of them. The template is full of ducks: some are places your content goes, some are prompts telling you what belongs there, and <strong>both are scaffolding that must be gone before you submit</strong>. Search for the duck itself. <strong>Windows:</strong> Ctrl+F. <strong>Mac:</strong> &#8984;F. Type <strong>🦆</strong> and step through every hit. A search cannot find a picture, so also scroll the whole document for duck pictures where screenshots go. Replace it with your own work, or delete the line entirely if that section does not apply. Then search again and confirm you get zero results, and scroll once more for pictures. The runbook skeleton and the finding card are where they hide.",
        "command": null,
        "whatThisDoes": null
       },
@@ -700,8 +700,8 @@
     {
      "type": "callout",
      "calloutType": "warning",
-     "title": "Leftover Brackets Cost You 10%",
-     "body": "<strong>&minus;10%, flat, triggered by a single surviving bracket.</strong> Not per-item: one is the same as forty, because the failure is the same failure: nobody read the document before sending it. A packet that reaches the client still saying <strong>[what this tool/step accomplishes and why]</strong> or <strong>[Title of your highest-severity finding]</strong> is marked accordingly. It is also the most preventable deduction on the list. <strong>Search for [ and confirm zero results before you submit.</strong>"
+     "title": "Leftover Ducks Cost You 10%",
+     "body": "<strong>&minus;10%, flat, triggered by a single surviving duck.</strong> Not per-item: one is the same as forty, because the failure is the same failure: nobody read the document before sending it. A packet that reaches the client still saying <strong>[what this tool/step accomplishes and why]</strong> or <strong>[Title of your highest-severity finding]</strong> is marked accordingly. It is also the most preventable deduction on the list. <strong>Search for 🦆, scroll for duck pictures, and confirm none are left before you submit.</strong>"
     },
     {
      "type": "callout",
@@ -709,7 +709,7 @@
      "items": [
       "Updating &#8216;page numbers only&#8217; instead of the entire table. The page numbers will be right and the section list will describe a document you no longer have.",
       "Running the field update, then editing one more paragraph, then submitting. Make Ctrl+A and F9 the last thing you do before saving, every time.",
-      "Leaving the bracketed prompts inside the finding card. They are the most-submitted piece of scaffolding in this course.",
+      "Leaving the duck prompts inside the finding card. They are the most-submitted piece of scaffolding in this course.",
       "Submitting a PDF because it &#8216;looks more professional&#8217;. It is not accepted and it strips the metadata."
      ]
     },
@@ -725,7 +725,7 @@
     {
      "type": "callout",
      "calloutType": "whatYouShouldHave",
-     "body": "A .docx whose Table of Contents matches its Navigation Pane, whose figures are all captioned and cross-referenced with fields, whose reference list was built by Word from sources you actually cited, with no square brackets left anywhere and your abc123 in the document properties."
+     "body": "A .docx whose Table of Contents matches its Navigation Pane, whose figures are all captioned and cross-referenced with fields, whose reference list was built by Word from sources you actually cited, with no ducks left anywhere and your abc123 in the document properties."
     }
    ]
   }
@@ -949,7 +949,7 @@
   "rubricCallout": "Full grading rubric and per-section level descriptors: <a href=\"../support/Grading_Info.html\">Grading Info</a>",
   "bonus": {
    "title": "Bonus Opportunity (+5%)",
-   "description": "OSINT Wordlist: Research TV show characters to create a custom wordlist. Document your research methodology, sources used, and demonstrate improved crack rates against the character hashes."
+   "description": "OSINT Wordlist: Use the Alamo Corporate Employee Dossiers to build a custom wordlist from what you learn about the staff. Document your research methodology and sources, and demonstrate improved crack rates against the hashes."
   },
   "automaticZero": "No submission, AI-generated content, fabricated screenshots, shared work, wrong format (PDF), or academic integrity violation."
  },

@@ -1003,8 +1003,8 @@ class DeckBuilder:
         and a native table is placed in the content panel."""
         if len(columns) != 2:
             raise ValueError('Table slide takes exactly 2 columns.')
-        if not 1 <= len(rows) <= 10:
-            raise ValueError(f'Table slide takes 1 to 10 rows, got {len(rows)}.')
+        if not 1 <= len(rows) <= 13:
+            raise ValueError(f'Table slide takes 1 to 13 rows, got {len(rows)}.')
         fn = self._duplicate('table')
         xml = self._read(fn)
         xml = _replace_text(xml, PH['guide']['kicker'],  kicker)
@@ -1017,10 +1017,13 @@ class DeckBuilder:
         c1 = int(W * 0.46) if max(len(r[0]) for r in rows) > 22 else int(W * 0.30)
         c2 = W - c1
         n = len(rows) + (1 if total else 0)
-        hdr_h = 457200
+        dense = n > 9          # 10+ rows: smaller type and tighter cells so the table stays inside the card
+        hdr_h = 340000 if dense else 457200
         row_h = min(594360, int((4005072 - hdr_h) / n))
+        sz, mar = (1050, 30000) if dense else (1400, 91440)
 
-        def cell(text, color, bold, fill, align='l', bottom='2A2F3E', size=1400, font='Roboto Medium'):
+        def cell(text, color, bold, fill, align='l', bottom='2A2F3E', size=None, font='Roboto Medium'):
+            size = size or sz
             b = '1' if bold else '0'
             fill_xml = f'<a:solidFill><a:srgbClr val="{fill}"/></a:solidFill>' if fill else '<a:noFill/>'
             border = (f'<a:lnB w="12700"><a:solidFill><a:srgbClr val="{bottom}"/></a:solidFill></a:lnB>'
@@ -1028,9 +1031,9 @@ class DeckBuilder:
             return ('<a:tc><a:txBody><a:bodyPr/><a:lstStyle/><a:p><a:pPr algn="%s"/>'
                     '<a:r><a:rPr lang="en-US" sz="%d" b="%s" dirty="0"><a:solidFill><a:srgbClr val="%s"/></a:solidFill>'
                     '<a:latin typeface="%s"/></a:rPr><a:t>%s</a:t></a:r></a:p></a:txBody>'
-                    '<a:tcPr marL="190500" marR="190500" marT="91440" marB="91440" anchor="ctr">'
+                    '<a:tcPr marL="190500" marR="190500" marT="%d" marB="%d" anchor="ctr">'
                     '<a:lnL w="0"><a:noFill/></a:lnL><a:lnR w="0"><a:noFill/></a:lnR><a:lnT w="0"><a:noFill/></a:lnT>%s%s</a:tcPr></a:tc>'
-                    % (align, size, b, color, font, _xml_escape(text), border, fill_xml))
+                    % (align, size, b, color, font, _xml_escape(text), mar, mar, border, fill_xml))
         trs = [f'<a:tr h="{hdr_h}">' + cell(columns[0], 'FFFFFF', True, '1A1F2E', font='Roboto Black', bottom=None)
                + cell(columns[1], 'FFFFFF', True, '1A1F2E', font='Roboto Black', bottom=None) + '</a:tr>']
         for a, b in rows:

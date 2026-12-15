@@ -160,7 +160,7 @@
         "A <strong style=\"color:#ffffff;\">moderate CVSS on the crown-jewel asset</strong> is <em>higher</em> business risk than the raw number suggests (MySQL default creds on the customer database).",
         "What&#8217;s reachable from the internet, what data an asset holds, and what breaks if it&#8217;s compromised all move business risk up or down independently of CVSS."
       ],
-      "tip": "Priority isn&#8217;t only about risk &#8212; it&#8217;s about what LoneStar can <em>do</em>. When you sequence remediation, weigh remediation complexity and their real constraints: a 2-person DevOps team (Sarah and Miguel), no staging environment, a zero-downtime customer portal, and a 4-week window before the enterprise review. Lead with quick wins (disable the former-employee account, change the default MySQL password, rotate exposed API keys) so Sarah has something to show Amanda next unit."
+      "tip": "Priority isn&#8217;t only about risk &#8212; it&#8217;s about what LoneStar can <em>do</em>. When you sequence remediation, weigh remediation complexity and their real constraints: a 2-person DevOps team (Sarah and Miguel), no staging environment, a zero-downtime customer portal, and a 4-week window before the enterprise review. Lead with quick wins (disable the former-employee account, change the default MySQL password, rotate exposed API keys) so Sarah has something to show Amanda next module."
     },
     {
       "type": "named_section",

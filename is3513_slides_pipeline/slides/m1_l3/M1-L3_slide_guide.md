@@ -7,11 +7,11 @@
 **Target length:** about 10 minutes narrated (the packet's own time guide is 4 to 5 hours of student work)
 **Last updated:** 2026-12-02
 
-**Conventions.** Kicker on every slide is `ep 1`. Professor voice. The client, Brazos Financial Group, and its technology executive Ray Jimenez may be named (ruled 2026-12-02); no mentor or other character is named. No em-dashes. Commands are never read aloud and none appears on a slide: the assignment sheet owns them. Acronyms and IDs are spelled with spaces in the Video Script (S M B, abc one two three) so ElevenLabs reads the letters; on-slide text collapses them. netcat, searchsploit and SMB are not yet in `pronunciation.json`: test them before narration. Raw point values are not on slides (percent weights and counts of deductions are left to the sheet). The title slide's notes are only the opening line. Slide 13 uses the table layout. Sources live only in this guide. Outside links were opened and checked on 12-02.
+**Conventions.** Kicker on every slide is `ep 1`. Professor voice. The client, Brazos Financial Group, and its technology executive Ray Jimenez may be named (ruled 2026-12-02); no mentor or other character is named. No em-dashes. Commands are never read aloud and none appears on a slide: the assignment sheet owns them. Acronyms and IDs are spelled with spaces in the Video Script (S M B, abc one two three) so ElevenLabs reads the letters; on-slide text collapses them. netcat, searchsploit and SMB are not yet in `pronunciation.json`: test them before narration. Raw point values are not on slides (percent weights and counts of deductions are left to the sheet). The title slide's notes are only the opening line. Slide 14 uses the table layout. Sources live only in this guide. Outside links were opened and checked on 12-02.
 
 **Screenshot count.** Module 1 asks for 21 captures in all (01 to 21, per the JSON screenshot table). This packet's are 15 to 21: the Brazos container (15) and one capture per tool against the Brazos target (16 to 21).
 
-**Known open item, not on any slide.** The Clean Up checkpoint callout in the JSON still says leftover brackets cost a flat ten percent. DECISIONS_LOCKED says that deduction was pulled and the callouts are a known open item, and Grading Standard v1.9 says there is no dedicated deduction. The deck says only "replace or delete every item in square brackets" and states no penalty.
+**Duck hunt framing (John, 2026-12-03).** The clean-up checkpoint has its own Go Duck Hunting slide, per John's ruling that EP slides use the whole framing from the 2026-11-29 template work: ducks mark every spot to clear, "replace it if you need it, delete it if you do not", search for the duck until none remain, and delete the instruction box too. Square brackets are retired: the deck says nothing about brackets or a leftover-placeholder penalty, and the template and sheet wording is expected to follow the duck framing.
 
 ---
 
@@ -373,7 +373,42 @@ Checkpoint five is the four document mechanics from Lab 1.0, done for real this 
 
 ---
 
-## Slide 12: Clean Up and Submit
+## Slide 12: Go Duck Hunting
+
+**Layout:** concept
+**Image:** none
+
+### Card content
+- `kicker`: "ep 1"
+- `title`: "Go Duck Hunting"
+- `subhead`: "Clear every duck before you submit"
+- `section_kicker`: "CHECKPOINT 6"
+- `card_heading`: "Every duck is a spot you must clear."
+- `lead`: "Replace it if you need it. Delete it if you do not."
+- (bullets below)
+
+### Bullets
+- Search the document for the duck and take them one at a time.
+- Replace each with your real work, or delete it if it does not apply.
+- Delete the duck hunt box itself, between the table of contents and Part I.
+- When the search finds no more ducks, you are done.
+
+### Video Script
+Checkpoint six starts with a duck hunt. Every duck in your template marks a spot you have to clear before you submit. Replace it if you need it. Delete it if you do not. Search the document for the duck, and take them one at a time. For each one, either replace the duck and the placeholder text or image beside it with your real work, or delete it, like an unused timesheet row or an optional item. The box of instructions between the table of contents and Part one is itself scaffolding, so it has a duck too, and you delete the whole box before you submit. When the search finds no more ducks, you are done. A duck left in a submitted packet means that part was not finished, and a client would read it the same way.
+
+### Key Terms
+- Placeholder: template text or an image meant to be replaced or removed before submission.
+- Scaffolding: material that helped you build the packet and does not belong in the final one.
+
+### Think About This
+1. Which ducks will you replace, and which will you delete?
+2. Why does the instruction box get deleted too?
+
+**Source:** https://jfnewsom.github.io/is3513-assets/pages/labs/Lab1_3_Brazos_Financial_Reconnaissance_Engagement.html
+
+---
+
+## Slide 13: Clean Up and Submit
 
 **Layout:** concept
 **Image:** none (concept image optional; confirm at build)
@@ -381,19 +416,19 @@ Checkpoint five is the four document mechanics from Lab 1.0, done for real this 
 ### Card content
 - `kicker`: "ep 1"
 - `title`: "Clean Up and Submit"
-- `subhead`: "Ten minutes before you hit submit"
+- `subhead`: "Then refresh everything Word computes"
 - `section_kicker`: "CHECKPOINT 6"
 - `card_heading`: "Strip out the scaffolding and refresh the machinery."
-- `lead`: "A packet that goes out with leftover template text tells the client nobody read it before sending."
+- `lead`: "After the duck hunt, make Word refresh what it computes for you."
 
 ### Bullets
 - Refresh every field, then rebuild the whole table of contents.
-- Replace or delete every item in square brackets.
+- Check your abc123 survived in the document properties.
 - Check that the table of contents matches the Navigation Pane.
 - Look at every screenshot at full size.
 
 ### Video Script
-Checkpoint six is the last ten minutes. Refresh every field in the document, then rebuild the entire table of contents, not just the page numbers, because updating only the page numbers leaves a section list that describes a document you no longer have. Read the Navigation Pane top to bottom and compare it with the table of contents. They should agree. Replace or delete every item in square brackets, all of them, not most of them. Click through your figure references to make sure they point at the right picture, and look at every screenshot at full size to make sure it is readable. Every one of these problems is avoidable, and none of them is about security. They are about whether anyone read the document before it went to the client.
+After the duck hunt, refresh every field in the document, then rebuild the entire table of contents, not just the page numbers, because updating only the page numbers leaves a section list that describes a document you no longer have. Read the Navigation Pane top to bottom and compare it with the table of contents. They should agree. Click through your figure references to make sure they point at the right picture, and look at every screenshot at full size to make sure it is readable. Every one of these problems is avoidable, and none of them is about security. They are about whether anyone read the document before it went to the client.
 
 ### Key Terms
 - Field: a piece of content Word computes for you, such as a table of contents or a figure number.
@@ -407,7 +442,7 @@ Checkpoint six is the last ten minutes. Refresh every field in the document, the
 
 ---
 
-## Slide 13: Required Screenshots
+## Slide 14: Required Screenshots
 
 **Layout:** table (styled like the Time Guide table; no total row)
 **Image:** none
@@ -441,7 +476,7 @@ Here is this packet's evidence list. Seven captures, numbered fifteen through tw
 
 ---
 
-## Slide 14: Submitting EP 1
+## Slide 15: Submitting EP 1
 
 **Layout:** guide
 **Image:** none
@@ -471,7 +506,7 @@ Three things before you finish. First, submit a single Word document with Part o
 
 ---
 
-## Slide 15: What's Next
+## Slide 16: What's Next
 
 **Layout:** support
 **Image:** none

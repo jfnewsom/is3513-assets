@@ -7,7 +7,7 @@
 **Target length:** about 7 minutes narrated (the lab's own time guide is 2 to 3 hours of student work)
 **Last updated:** 2026-12-03
 
-**Conventions.** Kicker on every slide is `lab 2.1`. Professor voice, no character or client named, no em-dashes. Commands are never read aloud and none appears on a slide: the assignment sheet owns them. Acronyms are spelled with spaces in the Video Script (S H A, A E S, R S A, M D five) so ElevenLabs reads the letters; on-slide text collapses them. The title slide's notes are only the opening line. Slide 8 uses the table layout. Sources live only in this guide, as a Source line under each slide. Nothing is printed on the slides and nothing goes in the speaker notes. Where an outside page backs the slide the Source is that page, otherwise it is this lab's own page on the course site. The five outside pages were opened and checked on 12-03, and each Source line backs only what that page says. The lab's claim that M D five and S H A one are deprecated is the lab's own, so those slides cite the lab page.
+**Conventions.** Kicker on every slide is `lab 2.1`. Professor voice, no character or client named, no em-dashes. Commands are never read aloud and none appears on a slide: the assignment sheet owns them. Acronyms are spelled with spaces in the Video Script (SHA, A E S, R S A, M D five) so ElevenLabs reads the letters; on-slide text collapses them. The title slide's notes are only the opening line. Slide 8 uses the table layout. Sources live only in this guide, as a Source line under each slide. Nothing is printed on the slides and nothing goes in the speaker notes. Where an outside page backs the slide the Source is that page, otherwise it is this lab's own page on the course site. The five outside pages were opened and checked on 12-03, and each Source line backs only what that page says. The lab's claim that M D five and SHA one are deprecated is the lab's own, so those slides cite the lab page. SHA is the one exception to spelled acronyms: it is spoken as a word ("shah") and never spelled (John, 2026-12-03).
 
 **Screenshot count.** Nine captures (01 to 09), per the lab JSON screenshot table: two for hashing, two for symmetric encryption, three for asymmetric encryption, two for signatures. Module 2 numbering restarts at 01. All nine figures are filed under Screenshots/Lab 2.1.
 
@@ -65,7 +65,7 @@ This lab is the foundation for everything cryptographic in the course. You will 
 
 ---
 
-## Slide 3: Hashing: S H A two fifty six
+## Slide 3: Hashing: SHA two fifty six
 
 **Layout:** concept
 **Image:** REAL SCREENSHOT: fig-01-sha256-hash.png and fig-02-hash-comparison.png side by side
@@ -86,7 +86,7 @@ This lab is the foundation for everything cryptographic in the course. You will 
 - Two screenshots come out of this checkpoint.
 
 ### Video Script
-Checkpoint one is hashing. A hash function reads a file of any size and produces a short fingerprint of fixed length. The same file always gives the same fingerprint, so if the fingerprint changes, the file changed. You will hash a small file, change a single character, and hash it again. Look closely at the two results. They are not slightly different. They are completely different, and that is called the avalanche effect. It is why a hash can catch even the tiniest tampering. Two pitfalls to avoid. A hash is not encryption: it is one way, and you cannot reverse it to get the original data back. And the older algorithms, M D five and S H A one, are deprecated for security purposes, so always use S H A two fifty six or stronger. Type each command exactly as it appears in the assignment sheet, or copy and paste it.
+Checkpoint one is hashing. A hash function reads a file of any size and produces a short fingerprint of fixed length. The same file always gives the same fingerprint, so if the fingerprint changes, the file changed. You will hash a small file, change a single character, and hash it again. Look closely at the two results. They are not slightly different. They are completely different, and that is called the avalanche effect. It is why a hash can catch even the tiniest tampering. Two pitfalls to avoid. A hash is not encryption: it is one way, and you cannot reverse it to get the original data back. And the older algorithms, M D five and SHA one, are deprecated for security purposes, so always use SHA two fifty six or stronger. Type each command exactly as it appears in the assignment sheet, or copy and paste it.
 
 ### Key Terms
 - Hash: a fixed-length fingerprint computed from data.

@@ -23,13 +23,29 @@ ART = {
     'M1-L3': {2: 'ep1-02-packet-pipeline', 3: 'ep1-03-client-building',
               4: 'ep1-04-two-part-packet', 7: 'ep1-07-target-container'},
     'M2-L1': {2: 'lab21-02-crypto-workbench', 5: 'lab21-05-two-keys-one-lock'},
+    'M2-L2': {2: 'lab22-02-key-gate', 4: 'lab22-05-open-vs-locked-key'},
+    'M2-L3': {2: 'lab23-02-expired-certificate', 8: 'lab23-05-sign-and-install'},
+    'M3-L1': {2: 'lab31-02-address-map', 5: 'lab31-05-subnet-split'},
+    'M3-L2': {2: 'lab32-02-packet-microscope', 5: 'lab32-05-filter-lanes'},
+    'M3-L3': {2: 'lab33-02-cloud-capture', 9: 'lab33-05-open-vs-sealed'},
+    'M4-L1': {2: 'lab41-02-hash-vault', 5: 'lab41-05-dictionary-match'},
+    'M4-L2': {2: 'lab42-02-shadow-capsules', 5: 'lab42-05-salt-crystals'},
+    'M4-L3': {2: 'lab43-02-risk-ladder', 10: 'lab43-05-weak-vs-strong'},
+    'M5-L1': {2: 'lab51-02-scan-sweep', 12: 'lab51-05-risk-matrix'},
+    'M5-L2': {2: 'lab52-02-findings-to-report', 13: 'lab52-05-remediation-roadmap'},
 }
 
 # slide number -> ([screenshot files], alt text). Files live under SHOTS_DIR
 # (override with IS3513_SHOTS_DIR). Several files go side by side in one framed
 # image, so the slide still takes a single side_image.
 SHOTS_DIR = Path(os.environ.get('IS3513_SHOTS_DIR', '/mnt/user-data/uploads/2027-1-Spring/IS3513/Screenshots'))
-L10, L11, L12, L21 = 'Lab 1.0', 'Lab 1.1', 'Lab 1.2', 'Lab 2.1'
+L10, L11, L12, L21, L22, L23 = 'Lab 1.0', 'Lab 1.1', 'Lab 1.2', 'Lab 2.1', 'Lab 2.2', 'Lab 2.3'
+L31 = 'Lab 3.1'
+L32 = 'Lab 3.2'
+L33 = 'Lab 3.3'
+L41 = 'Lab 4.1'
+L42 = 'Lab 4.2'
+L51 = 'Lab 5.1'
 SHOTS = {
     'M1-L0': {
         3: ([f'{L10}/fig-01-win-taskmgr-performance.png.png'],
@@ -76,6 +92,90 @@ SHOTS = {
             'Three Kali terminals: generating an RSA keypair, encrypting a message with the public key, and decrypting it with the private key.'),
         7: ([f'{L21}/fig-08-signature-create.png', f'{L21}/fig-09-signature-verify.png'],
             'Two Kali terminals: signing a document with a private key, then verifying the signature with the public key.'),
+    },
+    'M2-L2': {
+        3: ([f'{L22}/fig-01-keygen-rsa.png', f'{L22}/fig-02-keygen-ed25519.png'],
+            'Two Kali terminals: generating an RSA keypair with its randomart image, then an ED25519 keypair and a comparison of the two public key sizes.'),
+        5: ([f'{L22}/fig-03-permission-open.png', f'{L22}/fig-04-permission-fixed.png'],
+            'Two Kali terminals: another account reading a world-readable private key, then permission denied after the key is restored to owner-only access.'),
+        6: ([f'{L22}/fig-05-authorized-keys.png', f'{L22}/fig-06-ssh-keyauth.png', f'{L22}/fig-07-ssh-config.png'],
+            'Three Kali terminals: the authorized keys file, a successful key-based SSH login, and an SSH config alias login.'),
+        7: ([f'{L22}/fig-08-mfa-login.png'],
+            'A Kali terminal showing an SSH login that asked for the key passphrase and then the account password.'),
+    },
+    'M2-L3': {
+        7: ([f'{L23}/fig-01-initial-error.png', f'{L23}/fig-02-cert-expired.png'],
+            'Two captures: the browser certificate viewer showing a validity period in the past, and a Kali terminal listing the expired certificate dates.'),
+        9: ([f'{L23}/fig-03-csr-generation.png', f'{L23}/fig-04-cert-signing.png', f'{L23}/fig-05-cert-installation.png'],
+            'Three Kali terminals: generating a certificate signing request, signing it with the certificate authority, and installing the new certificate.'),
+        10: ([f'{L23}/fig-06-apache-restart.png', f'{L23}/fig-07-cert-valid.png', f'{L23}/fig-08-browser-success.png'],
+            'Three captures: restarting the web server and container, the new certificate dates in the terminal, and the new dates in the browser certificate viewer.'),
+    },
+    'M3-L1': {
+        7: ([f'{L31}/fig-02-mxtoolbox.png'],
+            'The MX Toolbox subnet calculator showing the network address, broadcast address and usable host range for a CIDR block.'),
+        8: ([f'{L31}/fig-01-kali-network-config.png'],
+            'A Kali terminal showing the network interface, IP address, routing table, DNS configuration and ARP cache.'),
+    },
+    'M3-L2': {
+        3: ([f'{L32}/fig-01-wireshark-interfaces.png'],
+            'The Wireshark welcome screen listing capture interfaces with activity graphs.'),
+        4: ([f'{L32}/fig-02-dns-filter.png'],
+            'Wireshark with a DNS display filter applied, showing only DNS packets.'),
+        6: ([f'{L32}/fig-03-tcp-filter.png', f'{L32}/fig-04-udp-filter.png'],
+            'Wireshark with the TCP filter applied, then with the UDP filter applied.'),
+        7: ([f'{L32}/fig-05-http-filter.png', f'{L32}/fig-06-tls-filter.png'],
+            'Wireshark with the HTTP filter applied, then with the TLS filter applied.'),
+        8: ([f'{L32}/fig-07-icmp-filter.png'],
+            'Wireshark with the ICMP filter applied, showing ping packets.'),
+        9: ([f'{L32}/fig-08-tcp-stream.png'],
+            'The Follow TCP Stream window showing a color-coded conversation.'),
+        10: ([f'{L32}/fig-09-endpoints.png', f'{L32}/fig-10-io-graph.png'],
+            'The Endpoints statistics window sorted by packets, and an IO Graph with two lines.'),
+        11: ([f'{L32}/fig-11-flow-graph.png'],
+            'A Wireshark flow graph showing TCP packets between hosts.'),
+        12: ([f'{L32}/fig-12-credential-finding.png'],
+            'A followed TCP stream from the training capture showing the security finding.'),
+    },
+    'M3-L3': {
+        8: ([f'{L33}/fig-01-azure-ssh-connection.png'],
+            'A Kali terminal showing a successful SSH login to the cloud server and its welcome banner.'),
+        10: ([f'{L33}/fig-02-certificate-warning.png', f'{L33}/fig-03-curl-header-comparison.png'],
+            'The browser certificate warning, and a terminal comparing HTTP and HTTPS response headers.'),
+        12: ([f'{L33}/fig-05-protocol-hierarchy.png'],
+            'The Wireshark Protocol Hierarchy window showing SSH, HTTP and TLS traffic.'),
+        13: ([f'{L33}/fig-06-endpoints.png', f'{L33}/fig-08-io-graph.png'],
+            'The Wireshark Endpoints window, and an IO Graph of the live capture.'),
+        14: ([f'{L33}/fig-09-flow-graph.png'],
+            'A Wireshark flow graph of the live capture.'),
+    },
+    'M4-L1': {
+        3: ([f'{L41}/fig-01-hash-file-contents.png'],
+            'A Kali terminal showing the contents of the hash file, eight entries in pwdump format.'),
+        4: ([f'{L41}/fig-03-rockyou-wordlist-count.png'],
+            'A Kali terminal showing the line count of the rockyou wordlist.'),
+        6: ([f'{L41}/fig-04-john-attack.png'],
+            'A Kali terminal showing John the Ripper running a wordlist attack against the hash file.'),
+        7: ([f'{L41}/fig-05-hashcat-attack.png'],
+            'A Kali terminal showing Hashcat extracting hashes and running a dictionary attack with its speed line.'),
+    },
+    'M4-L2': {
+        3: ([f'{L42}/fig-01-alamo-hash-format.png'],
+            'A Kali terminal showing the plant hash file, each line in the SHA-512 crypt format with a visible salt.'),
+    },
+    'M5-L1': {
+        3: ([f'{L51}/fig-01-docker-containers.png'],
+            'A Kali terminal showing docker ps and the supervisor status with all four services running.'),
+        4: ([f'{L51}/fig-02-service-connectivity.png'],
+            'A terminal showing a successful request to the WordPress portal.'),
+        5: ([f'{L51}/fig-03-host-discovery.png'],
+            'A terminal showing Nmap host discovery finding the container on the Docker network.'),
+        6: ([f'{L51}/fig-04-combined-scan.png'],
+            'A terminal showing the combined Nmap version and script scan output.'),
+        7: ([f'{L51}/fig-05-vuln-scripts.png'],
+            'A terminal showing Nmap vulnerability script results.'),
+        8: ([f'{L51}/fig-06-wpscan-results.png'],
+            'A terminal showing the top of the WPScan output.'),
     },
 }
 

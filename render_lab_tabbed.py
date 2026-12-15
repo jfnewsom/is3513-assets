@@ -166,6 +166,71 @@ def checkpoint_panel(cp):
     return hdr, R.card(body, GREEN)
 
 
+
+# --- Hours callout and Watch First link (Fall 2026 eval follow-up, 2026-12-15) ---
+import json as _json
+import os as _os
+
+_REC_CACHE = None
+
+
+def _recording_row(meta):
+    """The recordings.json row for this lab, matched on its short label."""
+    global _REC_CACHE
+    if _REC_CACHE is None:
+        path = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)),
+                             "pages", "support", "json", "support_pages", "recordings.json")
+        with open(path) as f:
+            _REC_CACHE = _json.load(f)
+    mod, unit = (str(meta.get("labId", "")).split("_") + ["0"])[:2]
+    label = f"EP {mod}" if meta.get("labType") == "engagement" else f"Lab {mod}.{unit}"
+    for m in _REC_CACHE.get("modules", []):
+        for row in m.get("rows", []):
+            if row.get("labLabel") == label:
+                return label, row
+    return label, None
+
+
+def hours_callout(data):
+    """Top-of-sheet box: is this work billable, and what goes where. Lab 1.0
+    sits outside the three-part module model, so it gets none."""
+    meta = data["meta"]
+    if meta.get("labId") == "1_0":
+        return ""
+    if meta.get("labType") == "engagement":
+        ctx = (data.get("intro") or {}).get("clientContext") or {}
+        client = ctx.get("client") or "your client"
+        body = (
+            f'        <p>This is client work, so these hours are <strong>billable</strong> to {client}. '
+            f'Log every hour on your timesheet in Part I of your Engagement Packet.</p>\n'
+            f'        <p>Your findings from this work go into the client deliverable (Part II). '
+            f'The work from your Training Labs stays internal (Part I).</p>\n'
+        )
+        return R.callout("nx-orange", "schedule", "Client Billable", body)
+    body = (
+        '        <p>This Training Lab is internal training, so these hours are <strong>not billable</strong> '
+        'to a client. Log them on your timesheet anyway. Your timesheet shows you were working, and the '
+        'Engagement Packet needs hours from every unit.</p>\n'
+        '        <p>Nothing you find here goes into the client deliverable. Keep your screenshots and notes, '
+        'because you will reuse them in your Runbook in Part I of the Engagement Packet.</p>\n'
+    )
+    return R.callout("nx-green", "schedule", "Internal Training: Not Billable", body)
+
+
+def watch_first(meta):
+    """Top-of-sheet link to this lab's walkthrough recording. recordings.json
+    stays the single source: edit a URL there and re-render."""
+    label, row = _recording_row(meta)
+    url = (row or {}).get("lab_walkthrough_url")
+    if not url:
+        return ""
+    body = (
+        f'        <p><a href="{url}" target="_blank" rel="noopener">Watch the {label} walkthrough video'
+        f'<span class="nx-sr-only"> (opens in a new tab)</span></a> before you start.</p>\n'
+    )
+    return R.callout("nx-cyan", "smart_display", "Watch First", body)
+
+
 def build(data):
     meta = data["meta"]
     kw, num, full = R.lab_names(meta)
@@ -177,7 +242,7 @@ def build(data):
     # the Time Guide behind a card.
     _, intro_sec = R.render_intro(data)
     hero = nx_hero.render_hero(meta["heroImage"], rel="../../") if meta.get("heroImage") else ""
-    ov = hero + module_banner(meta, lab_col) + card_inner(intro_sec)
+    ov = hero + hours_callout(data) + watch_first(meta) + module_banner(meta, lab_col) + card_inner(intro_sec)
     if is_eng:
         yah = R.render_you_already_have(data)
         if yah:
