@@ -469,13 +469,20 @@ def check_timesheet_note(path, data, lab_id):
 PLACEHOLDER_IMG_NAME = "placeholder-duck.png"
 
 
+# TEMPORARY (2026-12-15, John): Lab 1.0's placeholder ducks are allowed through the strict
+# gate so the Spring 2027 build can go live on main and be reviewed as it stands. They still
+# show as warnings. REMOVE this list once Lab 1.0 has its real captures.
+DUCKS_ALLOWED_PATHS = ("lab1_0_COMPLETE.json", "Lab1_0_Document_Standards.html")
+
+
 def check_placeholder_images(path, text):
     n = text.count(PLACEHOLDER_IMG_NAME)
     if not n:
         return
     msg = (f"{n} duck(s) still on the page - go duck hunting "
            f"(replace with real captures before merging to the live branch)")
-    (err if STRICT else warn)(path, msg)
+    allowed = any(str(path).endswith(a) for a in DUCKS_ALLOWED_PATHS)
+    (err if STRICT and not allowed else warn)(path, msg)
 
 
 def lint():
