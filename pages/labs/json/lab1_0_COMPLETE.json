@@ -4,7 +4,9 @@
   "title": "Document Standards",
   "labType": "foundation",
   "module": "Module 1: Threat Intelligence &amp; Reconnaissance",
-  "chapters": []
+  "chapters": [],
+  "layout": "tabs",
+  "heroImage": {"src": "art/web/lab-1-0.webp", "alt": "A junior analyst at a desk with a laptop showing a shield, a rubber stamp, and a large blank document held above the desk by dotted guide lines."}
  },
  "intro": {
   "overview": "Welcome to NEXUS Security Consulting. Before you touch a client engagement, you need to be able to produce a document that holds together. Every Engagement Packet you submit this term is graded partly on mechanics: whether your Table of Contents is accurate, whether your figures are numbered and referenced, whether your sources are cited. Those points were the single largest avoidable loss last term, and none of them had anything to do with security knowledge. This lab teaches the mechanics once, on a sandbox document you cannot break in any way that matters, and then tests them on a quiz you can take as many times as you like.",
@@ -31,7 +33,7 @@
     "type": "warning",
     "icon": "warning",
     "title": "The Easiest 100 You Will Get: Take It",
-    "text": "Lab 1.0 is one of ten Foundation Labs and you do get one drop. Do not spend it here. The quiz allows unlimited attempts and every wrong answer returns an explanation, so there is no version of this where you cannot reach 100. Everything on it reappears on five Engagement Packets, where the points are not free."
+    "text": "Lab 1.0 is one of ten Training Labs and you do get one drop. Do not spend it here. The quiz allows unlimited attempts and every wrong answer returns an explanation, so there is no version of this where you cannot reach 100. Everything on it reappears on five Engagement Packets, where the points are not free."
    },
    {
     "type": "tip",
@@ -92,7 +94,7 @@
     {
      "type": "narrative",
      "whatYoureDoing": "Checking four things about the computer you intend to use this term: how much memory it has, how much free disk it has, what kind of processor it has, and whether virtualization is switched on.",
-     "whyItMatters": "Lab 1.1 asks you to build a Kali Linux virtual machine, and every lab after it runs inside that VM. If your machine cannot host one, you need to know in week 1 while there is still time to do something about it, not the night Lab 1.1 is due. This takes five minutes and it is the only part of this lab that is about hardware."
+     "whyItMatters": "Lab 1.1 asks you to build a Kali Linux virtual machine, and almost every lab after it runs inside that VM. If your machine cannot host one, you need to know in week 1 while there is still time to do something about it, not the night Lab 1.1 is due. This takes five minutes and it is the only part of this lab that is about hardware."
     },
     {
      "type": "steps",
@@ -101,7 +103,13 @@
       {
        "text": "Check your memory. Windows: Task Manager &gt; Performance &gt; Memory. Mac: Apple menu &gt; About This Mac.",
        "command": null,
-       "whatThisDoes": null
+       "whatThisDoes": null,
+       "image": {
+        "src": "images/placeholder-duck.png",
+        "plannedSrc": "images/lab1_0/fig-01-win-taskmgr-performance.png",
+        "alt": "Windows Task Manager Performance Memory pane",
+        "caption": "Windows Task Manager &rarr; Performance &rarr; Memory &mdash; where step 1 reads your installed RAM."
+       }
       },
       {
        "text": "Check your free disk space. Windows: Settings &gt; System &gt; Storage. Mac: Apple menu &gt; System Settings &gt; General &gt; Storage.",
@@ -111,12 +119,24 @@
       {
        "text": "Check your processor type. Windows: Task Manager &gt; Performance &gt; CPU, or Settings &gt; System &gt; About. Mac: About This Mac. Look for &#8216;Chip: Apple M1/M2/M3/M4&#8217; versus &#8216;Processor: Intel&#8217;. This determines which Kali image you download, so do not skip it.",
        "command": null,
-       "whatThisDoes": null
+       "whatThisDoes": null,
+       "image": {
+        "src": "images/placeholder-duck.png",
+        "plannedSrc": "images/lab1_0/fig-02-mac-about-this-mac.png",
+        "alt": "macOS About This Mac",
+        "caption": "macOS About This Mac, showing the Chip (Apple M-series vs Intel) and Memory &mdash; the Mac read for steps 1 and 3."
+       }
       },
       {
-       "text": "Windows only: confirm virtualization is enabled. Task Manager &gt; Performance &gt; CPU. Look for &#8216;Virtualization: Enabled&#8217; on the right. If it says Disabled, it has to be turned on in your BIOS/UEFI before VirtualBox can run a VM at all. <strong>Search the web for &#8220;enable virtualization&#8221; plus your computer&#8217;s make and model</strong>: the key you press at boot (often F2, F10, Del or Esc) and the name of the setting (VT-x, AMD-V, SVM Mode, Intel Virtualization Technology) both differ by manufacturer, so there is no single instruction that covers everyone.",
+       "text": "Windows only: confirm virtualization is enabled. Task Manager &gt; Performance &gt; CPU. Look for &#8216;Virtualization: Enabled&#8217; on the right. If it says Disabled, it has to be turned on in your BIOS/UEFI before any hypervisor can run a VM at all. <strong>Search the web for &#8220;enable virtualization&#8221; plus your computer&#8217;s make and model</strong>: the key you press at boot (often F2, F10, Del or Esc) and the name of the setting (VT-x, AMD-V, SVM Mode, Intel Virtualization Technology) both differ by manufacturer, so there is no single instruction that covers everyone.",
        "command": null,
-       "whatThisDoes": null
+       "whatThisDoes": null,
+       "image": {
+        "src": "images/placeholder-duck.png",
+        "plannedSrc": "images/lab1_0/fig-01b-win-taskmgr-cpu-virtualization.png",
+        "alt": "Windows Task Manager CPU pane showing Virtualization Enabled",
+        "caption": "Windows Task Manager &rarr; Performance &rarr; <strong>CPU</strong> &mdash; the <strong>Virtualization</strong> line (here Enabled) sits under the graph on the right. If it reads Disabled, turn it on in your BIOS/UEFI first."
+       }
       },
       {
        "text": "<strong>Take a screenshot of each check.</strong> <strong>Windows:</strong> press Windows&nbsp;+&nbsp;Shift&nbsp;+&nbsp;S and drag a box around the panel. The snip goes to your clipboard, and a notification appears in the bottom-right. Click it, then press Ctrl&nbsp;+&nbsp;S to save the file. If that feels fiddly, press Windows&nbsp;+&nbsp;PrtScn instead: it grabs the whole screen and writes a .png straight into Pictures &gt; Screenshots with nothing further to do.",
@@ -193,8 +213,8 @@
     {
      "type": "callout",
      "calloutType": "tip",
-     "title": "Use What You Want: the Instructions Are VirtualBox",
-     "body": "Every instruction, screenshot and troubleshooting step in this course is written for <strong>VirtualBox</strong>. It is free, it needs no account, and it works on every platform we use. It is not the prettiest option (Parallels is better on a Mac and VMware Workstation is better on Windows), but one costs money and the other wants you to sign up, and you should not have to pay for anything to take this class. VirtualBox is not elegant. It works.<br><br>If you would rather use a different hypervisor, go ahead. What is graded is the outcome (a working Kali VM named kali-&lt;your abc123&gt; and the evidence you are asked to capture), not which software produced it. But be clear about the trade: the instructions will not match your screen, and I cannot troubleshoot it with you. It is not possible to maintain every combination of hardware, operating system and hypervisor that exists. Choose your own tool and you are supporting your own setup."
+     "title": "Use the Hypervisor That Fits Your Computer",
+     "body": "This course doesn&#8217;t pick your hypervisor for you. In Lab 1.1 you describe your computer to the AI assistant you use, it recommends the best fit from a list of options (most are free), and then it tailors the setup steps to the one you choose. What is graded is the outcome: a working Kali VM that meets the Lab 1.1 requirements, named &lt;your abc123&gt;, and the evidence you are asked to capture."
     }
    ]
   },
@@ -218,7 +238,7 @@
      "start": 1,
      "steps": [
       {
-       "text": "Download the sandbox document: IS3513_Lab1.0_Sandbox.docx. Save it somewhere you can find it again.",
+       "text": "<a href=\"https://jfnewsom.github.io/is3513-assets/templates/IS3513_Lab1.0_Sandbox.docx\">Download the sandbox document</a>: IS3513_Lab1.0_Sandbox.docx. Save it somewhere you can find it again.",
        "command": null,
        "whatThisDoes": null
       },
@@ -235,7 +255,13 @@
       {
        "text": "Turn on the Navigation Pane. Windows: View &gt; Navigation Pane (tick the checkbox). Mac: View &gt; Sidebar &gt; Navigation.",
        "command": null,
-       "whatThisDoes": null
+       "whatThisDoes": null,
+       "image": {
+        "src": "images/placeholder-duck.png",
+        "plannedSrc": "images/lab1_0/fig-03-navigation-pane-on.png",
+        "alt": "Word with the Navigation Pane open",
+        "caption": "The sandbox open in desktop Word, maximized, with the Navigation Pane on down the left listing the document&#8217;s sections."
+       }
       },
       {
        "text": "Leave it open for the whole lab.",
@@ -281,12 +307,24 @@
       {
        "text": "Pair 1, Captions. Compare the correct caption against the one styled as Heading 2. Watch the Navigation Pane as you scroll past them. Only one of them shows up as a section.",
        "command": null,
-       "whatThisDoes": null
+       "whatThisDoes": null,
+       "image": {
+        "src": "images/placeholder-duck.png",
+        "plannedSrc": "images/lab1_0/fig-04-pair1-caption-vs-heading.png",
+        "alt": "A correct caption beside a heading-styled one",
+        "caption": "Pair 1: the correct caption beside the one wrongly styled Heading 2. The Navigation Pane lists only the Heading-2 version as a section."
+       }
       },
       {
        "text": "Pair 2, The blank heading. Find the blank entry in the Navigation Pane. There is an empty paragraph carrying a heading style, and it is invisible in the document body.",
        "command": null,
-       "whatThisDoes": null
+       "whatThisDoes": null,
+       "image": {
+        "src": "images/placeholder-duck.png",
+        "plannedSrc": "images/lab1_0/fig-05-pair2-blank-heading.png",
+        "alt": "A blank entry in the Navigation Pane",
+        "caption": "Pair 2: the blank entry in the Navigation Pane &mdash; an empty paragraph carrying a heading style, invisible in the body."
+       }
       },
       {
        "text": "Pair 3, Cross-references. One says Figure 1 because Word computed it. The other says Figure 1 because somebody typed it. They look identical right now.",
@@ -296,7 +334,13 @@
       {
        "text": "Pair 4, Citations. Same story: one is a field, one is text. Click each one. The real citation highlights gray when you click it; typed text does not.",
        "command": null,
-       "whatThisDoes": null
+       "whatThisDoes": null,
+       "image": {
+        "src": "images/placeholder-duck.png",
+        "plannedSrc": "images/lab1_0/fig-06-field-vs-typed-gray.png",
+        "alt": "A field shaded gray next to typed text",
+        "caption": "A real field shaded gray when clicked, next to typed text that stays white &mdash; the quickest way to tell a field from text."
+       }
       }
      ]
     },
@@ -328,17 +372,35 @@
       {
        "text": "Fix the blank heading. Click in the empty paragraph flagged in Pair 2, then apply Home &gt; Styles &gt; Normal. The blank entry disappears from the Navigation Pane.",
        "command": null,
-       "whatThisDoes": null
+       "whatThisDoes": null,
+       "image": {
+        "src": "images/placeholder-duck.png",
+        "plannedSrc": "images/lab1_0/fig-08-apply-normal-style.png",
+        "alt": "Applying the Normal style",
+        "caption": "Home &rarr; Styles &rarr; Normal applied to the blank heading; the blank entry drops out of the Navigation Pane."
+       }
       },
       {
        "text": "Fix the heading-styled caption. Click in the caption line in Pair 1 that is styled Heading 2. Apply Home &gt; Styles &gt; Normal, then References &gt; Insert Caption to make it a real caption.",
        "command": null,
-       "whatThisDoes": null
+       "whatThisDoes": null,
+       "image": {
+        "src": "images/placeholder-duck.png",
+        "plannedSrc": "images/lab1_0/fig-09-insert-caption.png",
+        "alt": "Insert Caption dialog",
+        "caption": "References &rarr; Insert Caption, used in steps 2 and 4."
+       }
       },
       {
        "text": "<strong>Insert one of your hardware screenshots.</strong> Put the cursor on the empty line under the third placeholder in Pair 1, then <strong>Windows:</strong> Insert &gt; Pictures &gt; This Device. <strong>Mac:</strong> Insert &gt; Pictures &gt; Picture from File. Pick any of the four you captured in Checkpoint 1; the memory one is a good choice. This is the same move you will make on every Engagement Packet for the rest of the term.",
        "command": null,
-       "whatThisDoes": null
+       "whatThisDoes": null,
+       "image": {
+        "src": "images/placeholder-duck.png",
+        "plannedSrc": "images/lab1_0/fig-10-insert-picture.png",
+        "alt": "Insert Pictures from this device",
+        "caption": "Insert &rarr; Pictures &rarr; This Device, to drop a hardware screenshot into Pair 1 (step 3)."
+       }
       },
       {
        "text": "Caption the image you just inserted. Click on the line <em>below</em> it (on its own line, not at the end of the image&#8217;s paragraph), then References &gt; Insert Caption. Accept the <strong>Figure</strong> label and type a short description after the number. Do not type the word &#8216;Figure&#8217; yourself; the dialog supplies it, and that is the whole point: Word owns the number, so it renumbers when things move.",
@@ -348,12 +410,24 @@
       {
        "text": "Replace the typed cross-reference. Delete the hand-typed &#8216;Figure 1&#8217; in Pair 3 and use References &gt; Cross-reference. Set Reference type to Figure, Insert reference to &#8216;Only label and number&#8217;, pick the figure, and Insert.",
        "command": null,
-       "whatThisDoes": null
+       "whatThisDoes": null,
+       "image": {
+        "src": "images/placeholder-duck.png",
+        "plannedSrc": "images/lab1_0/fig-11-cross-reference-dialog.png",
+        "alt": "Cross-reference dialog",
+        "caption": "References &rarr; Cross-reference: Reference type = Figure, Insert reference to = Only label and number (step 5)."
+       }
       },
       {
        "text": "Replace the typed citation. Delete the hand-typed citation in Pair 4. Use References &gt; Insert Citation &gt; Add New Source, fill in the source, and insert it.",
        "command": null,
-       "whatThisDoes": null
+       "whatThisDoes": null,
+       "image": {
+        "src": "images/placeholder-duck.png",
+        "plannedSrc": "images/lab1_0/fig-12-insert-citation-add-source.png",
+        "alt": "Insert Citation Add New Source dialog",
+        "caption": "References &rarr; Insert Citation &rarr; Add New Source (step 6)."
+       }
       }
      ]
     },
@@ -399,7 +473,13 @@
       {
        "text": "Right-click the Table of Contents and choose Update Field, then Update entire table. Not &#8216;page numbers only&#8217;. That will not pick up sections you added or removed.",
        "command": null,
-       "whatThisDoes": null
+       "whatThisDoes": null,
+       "image": {
+        "src": "images/placeholder-duck.png",
+        "plannedSrc": "images/lab1_0/fig-13-update-toc-entire-table.png",
+        "alt": "Update entire table dialog",
+        "caption": "Right-click the Table of Contents &rarr; Update Field &rarr; Update entire table (step 3)."
+       }
       },
       {
        "text": "Read the Navigation Pane top to bottom. No blank entries. No captions. No dates or hour counts.",
@@ -409,7 +489,13 @@
       {
        "text": "Read the Table of Contents. It should match the Navigation Pane exactly.",
        "command": null,
-       "whatThisDoes": null
+       "whatThisDoes": null,
+       "image": {
+        "src": "images/placeholder-duck.png",
+        "plannedSrc": "images/lab1_0/fig-14-toc-matches-nav.png",
+        "alt": "TOC and Navigation Pane agreeing",
+        "caption": "The verified end state: the Table of Contents and Navigation Pane agree, only real sections listed."
+       }
       },
       {
        "text": "Add a figure above your first captioned figure and update fields again. Watch the caption numbers and the cross-reference renumber themselves. That is what you bought by doing it properly.",
@@ -437,7 +523,7 @@
     {
      "type": "narrative",
      "whatYoureDoing": "Setting the two document properties that identify a Word file as yours, and practising it here where it does not count.",
-     "whyItMatters": "Your work in this course is identified by your abc123, not by your filename. Later on it also has to match the kali-abc123 hostname visible in your screenshots. Together they are how a document is tied to the machine that produced its evidence. Set it here once so the habit is already in place."
+     "whyItMatters": "Your work in this course is identified by your abc123, not by your filename. Later on it also has to match the abc123 hostname visible in your screenshots. Together they are how a document is tied to the machine that produced its evidence. Set it here once so the habit is already in place."
     },
     {
      "type": "steps",
@@ -451,7 +537,13 @@
       {
        "text": "Add your abc123 to the Author field. Windows: the Author box on the right of the Info pane. Mac: the Summary tab.",
        "command": null,
-       "whatThisDoes": null
+       "whatThisDoes": null,
+       "image": {
+        "src": "images/placeholder-duck.png",
+        "plannedSrc": "images/lab1_0/fig-15-author-property.png",
+        "alt": "Author document property",
+        "caption": "File &rarr; Info with your abc123 in the Author field. Shown with <code>dup174</code> &mdash; put your own abc123 in its place."
+       }
       },
       {
        "text": "Word appends your abc123 to the existing author rather than replacing it. That is expected. Leave it.",
@@ -461,7 +553,13 @@
       {
        "text": "Set the abc123 custom property. Windows: File &gt; Info &gt; Properties &gt; Advanced Properties &gt; Custom. Mac: File &gt; Properties &gt; Custom.",
        "command": null,
-       "whatThisDoes": null
+       "whatThisDoes": null,
+       "image": {
+        "src": "images/placeholder-duck.png",
+        "plannedSrc": "images/lab1_0/fig-16-custom-property.png",
+        "alt": "Custom document property",
+        "caption": "Advanced Properties &rarr; Custom tab with the abc123 custom property set. Example <code>dup174</code> &mdash; use your own abc123."
+       }
       },
       {
        "text": "Save the file.",
@@ -551,7 +649,7 @@
     },
     {
      "label": "Chain of Custody",
-     "text": "Tying a document to the host that produced its evidence (abc123 in the properties, kali-abc123 in the screenshots) is the same discipline that makes incident evidence defensible."
+     "text": "Tying a document to the host that produced its evidence (abc123 in the properties, abc123 in the screenshots) is the same discipline that makes incident evidence defensible."
     },
     {
      "label": "Auditable Sourcing",
@@ -602,12 +700,16 @@
     "label": "Discord"
    },
    {
-    "detail": "Calendly: calendly.com/john-newsom-utsa",
-    "label": "Office Hours"
-   },
-   {
     "detail": "john.newsom@utsa.edu (private matters only)",
     "label": "Email"
+   },
+   {
+    "detail": "Calendly: calendly.com/john-newsom-utsa (Zoom or in person)",
+    "label": "One-on-One"
+   },
+   {
+    "detail": "Tuesdays, 6:00 p.m. CT: utsa.zoom.us/j/96542097913",
+    "label": "Zoom Drop-In"
    }
   ],
   "lateWorkPolicy": "Late work is not accepted. Drop policies exist for emergencies.",

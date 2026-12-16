@@ -5,12 +5,15 @@
   "labType": "engagement",
   "module": "Module 1: Threat Intelligence &amp; Reconnaissance",
   "chapters": [
-   "Chapter 1: Introduction to Security",
+   "Chapter 1: Introduction and Security Trends",
    "Chapter 2: General Security Concepts"
-  ]
+  ],
+  "layout": "tabs",
+  "heroImage": {"src": "art/web/ep-1.webp", "alt": "A multi-story office building with a radio mast and glowing paths linking its entrances, with two analysts and a clipboard in front."},
+  "showModuleBanner": true
  },
  "intro": {
-  "overview": "Congratulations. You’ve completed NEXUS reconnaissance training and you’re cleared for client work. Brazos Financial Group needs an external attack surface assessment. This unit you’ll conduct a full reconnaissance engagement against their simulated infrastructure, then compile your Engagement Packet: <strong>Part I (Internal Packet)</strong> containing your timesheet, runbook, and analyst reflection, plus <strong>Part II (Client Deliverable)</strong> containing the report Ray Jimenez will read. Both parts go in one Word document.",
+  "overview": "Congratulations. You\u2019ve completed NEXUS reconnaissance training and you\u2019re cleared for client work. Brazos Financial Group needs an external attack surface assessment. In this packet you\u2019ll conduct a full reconnaissance engagement against their simulated infrastructure, then compile your Engagement Packet: <strong>Part I (Internal Packet)</strong> containing your timesheet, runbook, and analyst reflection, plus <strong>Part II (Client Deliverable)</strong> containing the report Ray Jimenez will read. Both parts go in one Word document.",
   "mentorQuote": {
    "character": "Maya Rodriguez",
    "title": "Senior Penetration Tester, NEXUS Security",
@@ -40,10 +43,15 @@
     "pinTop": true
    },
    {
+    "type": "tip",
+    "title": "The Module 1 Redo, and What Earns It",
+    "text": "This is the only Engagement Packet in the course you can revise and resubmit. There is no second attempt on EP 2 through EP 5. It exists because Module 1 is where you learn what this rubric actually wants, and it is far cheaper to learn that on a packet you can fix.<br><br>So if you want real feedback on real work before the four packets that count, this is the one time to get it. Turn in your best attempt, I will tell you exactly where it stands and what to do about it, and then you get to do something with that.<br><br><strong>The redo is earned by a complete packet, not by a file.</strong> Everything in the &#8220;Required to qualify for the resubmission&#8221; list at the bottom of this page has to be there, written in your own words, from your own evidence. If sections are still carrying the template&#8217;s ducks when you submit, that is not a complete packet and it does not qualify. Turning in a shell to hold your place will get you the grade that shell earns, and the redo will not open for it.<br><br>If you skip EP 1, you skip the redo with it. No submission means no feedback and no second attempt. That makes EP 2 a packet you write without ever having seen how this rubric grades your work, with no chance to fix it afterward. If EP 2 is the first packet you turn in, it had better be perfect.<br><br>Feedback is only worth something when there is work to give feedback on. I cannot tell you how to improve a section you have not written. Do the work, turn it in on time, and I will give you a road map.<br><br><strong>The redo is due Wednesday, February 24, at 11:59 p.m. Central.</strong>"
+   },
+   {
     "type": "warning",
     "title": "Minimum Requirements",
     "icon": "warning",
-    "body": "Every capture this module’s labs call for is required. Take them where the lab asks for them, not as a batch at the end. Each one missing costs 2.5 points. Minimum 10 references in APA format, each cited at least once in the body. All three report sections (A, B, C) must be present."
+    "body": "Include at least 20 qualifying screenshots from this module&#8217;s labs: readable, your abc123 visible, each one inline next to the text that references it. Twenty earns full screenshot credit; each one short of 20 costs 2.5 points. Take them as you work, where the lab asks for them, not as a batch at the end. Minimum 10 references in APA format, each cited at least once in the body. All three report sections (A, B, C) must be present."
    },
    {
     "type": "warning",
@@ -64,30 +72,30 @@
   }
  },
  "youAlreadyHave": {
-  "intro": "This is NOT starting from scratch. You&#8217;ve been building this report for 3 units. If you followed the Unit 1-2 instructions, most of your report is already written.",
+  "intro": "This is NOT starting from scratch. You&#8217;ve been building this report for three assignments. If you followed the instructions in Labs 1.1 and 1.2, most of your report is already written.",
   "sections": [
    {
-    "title": "From Unit 1 (Lab 1.1: Kali Environment Setup)",
+    "title": "From Lab 1.1: Kali Environment Setup",
     "items": [
-     "Screenshots 01-04: Environment setup documentation",
+     "Screenshots 01-07: Environment setup documentation",
      "VM configuration, Docker installation verification",
      "Timesheet hours: Internal training (environment setup)"
     ]
    },
    {
-    "title": "From Unit 2 (Lab 1.2: Reconnaissance Tool Exploration)",
+    "title": "From Lab 1.2: Reconnaissance Tool Exploration",
     "items": [
-     "Screenshots 07-13: Tool exploration documentation",
+     "Screenshots 08-14: Tool exploration documentation",
      "nmap, netcat, dirb, nikto, enum4linux, searchsploit methodology",
      "Research notes on tool capabilities and flags",
      "Timesheet hours: Internal training (tool certification)"
     ]
    },
    {
-    "title": "NEW This Unit",
+    "title": "NEW in This Packet",
     "badge": "NEW",
     "items": [
-     "Brazos container deployment (CP1) + reconnaissance against Brazos (CP2)",
+     "Brazos container deployment (CP2) + reconnaissance against Brazos (CP3)",
      "Part I (Internal): Timesheet, Runbook, Analyst Reflection",
      "Part II (Client Deliverable): Cover, Executive Summary, Methodology, Findings, Risk, Recommendations, Appendix",
      "CVE research for discovered versions"
@@ -99,7 +107,7 @@
     "type": "tip",
     "icon": "lightbulb",
     "title": "You&#8217;re Already 60-70% Done",
-    "text": "This unit is about compilation and analysis, not starting over. Your Lab 1.1 and 1.2 work feeds directly into Part I (Runbook + Timesheet) of your Engagement Packet. The new work this unit is the Brazos engagement itself plus the Part II Client Deliverable for Ray. CP3 is packaging, not writing from scratch."
+    "text": "This packet is about compilation and analysis, not starting over. Your Lab 1.1 and 1.2 work feeds directly into Part I (Runbook + Timesheet) of your Engagement Packet. The new work in this packet is the Brazos engagement itself plus the Part II Client Deliverable for Ray. CP4 is packaging, not writing from scratch."
    }
   ]
  },
@@ -110,7 +118,7 @@
     "time": "5 min"
    },
    {
-    "task": "Read instructions and review Unit 1-2 materials",
+    "task": "Read instructions and review the Lab 1.1 and 1.2 materials",
     "time": "15 min"
    },
    {
@@ -142,7 +150,7 @@
    "label": "Total Estimated Time",
    "time": "4-5 hours"
   },
-  "timesheetNote": "Report compilation takes the most time. Don&#8217;t rush the Executive Summary. Ray Jimenez will read it first, and it sets the tone for your entire report."
+  "timesheetNote": "This is Engagement Packet 1. Your timesheet covers all three assignments: log Labs 1.1 and 1.2 as internal training and EP 1 as client-billable to Brazos Financial Group. Give an internal-training subtotal, a client-billable subtotal, and a grand total. Report compilation takes the most time. Don&#8217;t rush the Executive Summary. Ray Jimenez will read it first, and it sets the tone for your entire report."
  },
  "checkpoints": [
   {
@@ -179,7 +187,12 @@
        "whatThisDoes": null
       },
       {
-       "text": "Set the abc123 custom property. <strong>Windows:</strong> File &gt; Info &gt; Properties &gt; Advanced Properties &gt; Custom. <strong>Mac:</strong> File &gt; Properties&#8230; &gt; Custom. It has to match the kali-abc123 hostname visible in your screenshots. Together they are how this packet is tied to the machine that produced its evidence.",
+       "text": "Set the abc123 custom property. <strong>Windows:</strong> File &gt; Info &gt; Properties &gt; Advanced Properties &gt; Custom. <strong>Mac:</strong> File &gt; Properties&#8230; &gt; Custom. It has to match the abc123 hostname visible in your screenshots. Together they are how this packet is tied to the machine that produced its evidence.",
+       "command": null,
+       "whatThisDoes": null
+      },
+      {
+       "text": "<strong>Fill in the cover page by hand.</strong> Type your name in the <strong>Analyst / Student</strong> cell and your abc123 in the <strong>abc123 (VM ID)</strong> cell. Nothing on the cover fills itself in from the document properties.",
        "command": null,
        "whatThisDoes": null
       },
@@ -195,6 +208,19 @@
      "calloutType": "tip",
      "title": "Four Mechanics, Every Time",
      "body": "Word owns your numbering, not you. Caption every figure with References &gt; Insert Caption. Point at a figure with References &gt; Cross-reference, set to &#8216;Only label and number&#8217;. Add every source with References &gt; Insert Citation &gt; Add New Source. Tick <strong>Show All Bibliography Fields</strong> first or you cannot enter a URL. Build the reference list with References &gt; Bibliography; the style is already set to APA. Never type a figure number or a reference by hand: it looks identical and it is wrong the moment anything moves. Lab 1.0 walks all four if you need the refresher."
+    },
+    {
+     "type": "aiAssist",
+     "prompts": [
+      {
+       "label": "Explain it",
+       "text": "I'm a student in an undergraduate information security course that uses Principles of Computer Security by Conklin and White (Chapters 1 and 2 so far). In this assignment I play a junior analyst at a fictional security consulting firm. I run an external reconnaissance engagement against a fictional client, Brazos Financial Group, whose systems are simulated by a Docker container on my own Kali Linux VM, reached at localhost. That container is my only authorized target. I use nmap, netcat, dirb, nikto, enum4linux and searchsploit, then write an Engagement Packet in Microsoft Word: an internal part (timesheet, runbook, analyst reflection) and a client report (executive summary, methodology, findings, risk analysis, recommendations). Keep it short and simple, and explain any term you use. At the end, list the sources your answer is based on, with a link to each and a few words on what that page covers, so I can read them myself and use them as references. Use official documentation, vendor pages, standards or published articles. Only list a page you're sure exists and actually covers what you used it for. If you aren't sure of a page's exact address, name the site and tell me what to search for there instead of guessing a link. Microsoft Support page addresses end in a long ID code that can't be guessed, so for those give me the article's exact title instead of a link. Don't do my assignment for me, and don't write any part of my report. Explain what heading styles are in Microsoft Word, and how the Navigation Pane and an automatic Table of Contents both depend on them. When you're done, ask me one question to check that I understood."
+      },
+      {
+       "label": "Go deeper",
+       "text": "I'm a student in an undergraduate information security course that uses Principles of Computer Security by Conklin and White (Chapters 1 and 2 so far). In this assignment I play a junior analyst at a fictional security consulting firm. I run an external reconnaissance engagement against a fictional client, Brazos Financial Group, whose systems are simulated by a Docker container on my own Kali Linux VM, reached at localhost. That container is my only authorized target. I use nmap, netcat, dirb, nikto, enum4linux and searchsploit, then write an Engagement Packet in Microsoft Word: an internal part (timesheet, runbook, analyst reflection) and a client report (executive summary, methodology, findings, risk analysis, recommendations). Keep it short and simple, and explain any term you use. At the end, list the sources your answer is based on, with a link to each and a few words on what that page covers, so I can read them myself and use them as references. Use official documentation, vendor pages, standards or published articles. Only list a page you're sure exists and actually covers what you used it for. If you aren't sure of a page's exact address, name the site and tell me what to search for there instead of guessing a link. Microsoft Support page addresses end in a long ID code that can't be guessed, so for those give me the article's exact title instead of a link. Don't do my assignment for me, and don't write any part of my report. Explain what document metadata is (for example the author, edit history and comments a Word file can carry), what an attacker can learn from metadata in documents a company publishes, and how a defender cleans a file before sharing it."
+      }
+     ]
     },
     {
      "type": "callout",
@@ -251,7 +277,7 @@
      "type": "callout",
      "icon": "photo_camera",
      "title": "Screenshot",
-     "text": "Capture docker ps showing Brazos container running. Save as 14-brazos-container.png",
+     "text": "Capture docker ps showing Brazos container running. Save as 15-brazos-container.png",
      "calloutType": "screenshot"
     },
     {
@@ -264,6 +290,23 @@
       "Pull fails: Check network connectivity and Docker Hub status"
      ],
      "calloutType": "commonPitfalls"
+    },
+    {
+     "type": "aiAssist",
+     "prompts": [
+      {
+       "label": "Explain it",
+       "text": "I'm a student in an undergraduate information security course that uses Principles of Computer Security by Conklin and White (Chapters 1 and 2 so far). In this assignment I play a junior analyst at a fictional security consulting firm. I run an external reconnaissance engagement against a fictional client, Brazos Financial Group, whose systems are simulated by a Docker container on my own Kali Linux VM, reached at localhost. That container is my only authorized target. I use nmap, netcat, dirb, nikto, enum4linux and searchsploit, then write an Engagement Packet in Microsoft Word: an internal part (timesheet, runbook, analyst reflection) and a client report (executive summary, methodology, findings, risk analysis, recommendations). Keep it short and simple, and explain any term you use. At the end, list the sources your answer is based on, with a link to each and a few words on what that page covers, so I can read them myself and use them as references. Use official documentation, vendor pages, standards or published articles. Only list a page you're sure exists and actually covers what you used it for. If you aren't sure of a page's exact address, name the site and tell me what to search for there instead of guessing a link. Microsoft Support page addresses end in a long ID code that can't be guessed, so for those give me the article's exact title instead of a link. Don't do my assignment for me, and don't write any part of my report. Explain what the -p option in docker run does, what it means to publish a container's port on my VM, and why a container that simulates a company's servers would publish ports like 22, 80, 443 and 445. When you're done, ask me one question to check that I understood."
+      },
+      {
+       "label": "Go deeper",
+       "text": "I'm a student in an undergraduate information security course that uses Principles of Computer Security by Conklin and White (Chapters 1 and 2 so far). In this assignment I play a junior analyst at a fictional security consulting firm. I run an external reconnaissance engagement against a fictional client, Brazos Financial Group, whose systems are simulated by a Docker container on my own Kali Linux VM, reached at localhost. That container is my only authorized target. I use nmap, netcat, dirb, nikto, enum4linux and searchsploit, then write an Engagement Packet in Microsoft Word: an internal part (timesheet, runbook, analyst reflection) and a client report (executive summary, methodology, findings, risk analysis, recommendations). Keep it short and simple, and explain any term you use. At the end, list the sources your answer is based on, with a link to each and a few words on what that page covers, so I can read them myself and use them as references. Use official documentation, vendor pages, standards or published articles. Only list a page you're sure exists and actually covers what you used it for. If you aren't sure of a page's exact address, name the site and tell me what to search for there instead of guessing a link. Microsoft Support page addresses end in a long ID code that can't be guessed, so for those give me the article's exact title instead of a link. Don't do my assignment for me, and don't write any part of my report. Explain what scope and rules of engagement mean in a penetration test, and what can go wrong, legally and technically, when a tester goes outside them."
+      },
+      {
+       "label": "Decode my error",
+       "text": "I'm a student in an undergraduate information security course that uses Principles of Computer Security by Conklin and White (Chapters 1 and 2 so far). In this assignment I play a junior analyst at a fictional security consulting firm. I run an external reconnaissance engagement against a fictional client, Brazos Financial Group, whose systems are simulated by a Docker container on my own Kali Linux VM, reached at localhost. That container is my only authorized target. I use nmap, netcat, dirb, nikto, enum4linux and searchsploit, then write an Engagement Packet in Microsoft Word: an internal part (timesheet, runbook, analyst reflection) and a client report (executive summary, methodology, findings, risk analysis, recommendations). Keep it short and simple, and explain any term you use. At the end, list the sources your answer is based on, with a link to each and a few words on what that page covers, so I can read them myself and use them as references. Use official documentation, vendor pages, standards or published articles. Only list a page you're sure exists and actually covers what you used it for. If you aren't sure of a page's exact address, name the site and tell me what to search for there instead of guessing a link. Microsoft Support page addresses end in a long ID code that can't be guessed, so for those give me the article's exact title instead of a link. Don't do my assignment for me, and don't write any part of my report. Here is an error message I got when I started the Brazos container:\n\n[paste the whole error message here]\n\nExplain in plain words what it means and which part of the message matters most. Then give the one or two causes that most often produce this exact message (not causes of errors that only look similar), and for each one, what I can check to confirm it. I'll fix it myself."
+      }
+     ]
     },
     {
      "type": "callout",
@@ -353,42 +396,42 @@
      "type": "callout",
      "icon": "photo_camera",
      "title": "Screenshot",
-     "text": "Capture your full nmap scan against the Brazos target. The command and the complete results table must both be visible, showing open ports with service names and version strings. Save as 15-brazos-nmap-full.png",
+     "text": "Capture your full nmap scan against the Brazos target. The command and the complete results table must both be visible, showing open ports with service names and version strings. Save as 16-brazos-nmap-full.png",
      "calloutType": "screenshot"
     },
     {
      "type": "callout",
      "icon": "photo_camera",
      "title": "Screenshot",
-     "text": "Capture a netcat connection to one of the ports nmap found. The banner the service returns must be readable in the output, not just the connection line. Save as 16-brazos-netcat-banner.png",
+     "text": "Capture a netcat connection to one of the ports nmap found. The banner the service returns must be readable in the output, not just the connection line. Save as 17-brazos-netcat-banner.png",
      "calloutType": "screenshot"
     },
     {
      "type": "callout",
      "icon": "photo_camera",
      "title": "Screenshot",
-     "text": "Capture your dirb run against the web service. The discovered directories and their response codes must be visible in the results. Save as 17-brazos-dirb.png",
+     "text": "Capture your dirb run against the web service. The discovered directories and their response codes must be visible in the results. Save as 18-brazos-dirb.png",
      "calloutType": "screenshot"
     },
     {
      "type": "callout",
      "icon": "photo_camera",
      "title": "Screenshot",
-     "text": "Capture your nikto scan. The findings list must be visible, including the server header and any items nikto flags. Save as 18-brazos-nikto.png",
+     "text": "Capture your nikto scan. The findings list must be visible, including the server header and any items nikto flags. Save as 19-brazos-nikto.png",
      "calloutType": "screenshot"
     },
     {
      "type": "callout",
      "icon": "photo_camera",
      "title": "Screenshot",
-     "text": "Capture your enum4linux run. The SMB enumeration output must be visible, showing whatever the target discloses about shares, users, or workgroup. Save as 19-brazos-enum4linux.png",
+     "text": "Capture your enum4linux run. The SMB enumeration output must be visible, showing whatever the target discloses about shares, users, or workgroup. Save as 20-brazos-enum4linux.png",
      "calloutType": "screenshot"
     },
     {
      "type": "callout",
      "icon": "photo_camera",
      "title": "Screenshot",
-     "text": "Capture a searchsploit query for one of the service versions you identified. Both the version you searched and the results returned must be visible. Save as 20-brazos-searchsploit.png",
+     "text": "Capture a searchsploit query for one of the service versions you identified. Both the version you searched and the results returned must be visible. Save as 21-brazos-searchsploit.png",
      "calloutType": "screenshot"
     },
     {
@@ -401,6 +444,29 @@
       "Only documenting vulnerabilities: Services and versions matter too; document everything"
      ],
      "calloutType": "commonPitfalls"
+    },
+    {
+     "type": "aiAssist",
+     "prompts": [
+      {
+       "label": "Explain it",
+       "text": "I'm a student in an undergraduate information security course that uses Principles of Computer Security by Conklin and White (Chapters 1 and 2 so far). In this assignment I play a junior analyst at a fictional security consulting firm. I run an external reconnaissance engagement against a fictional client, Brazos Financial Group, whose systems are simulated by a Docker container on my own Kali Linux VM, reached at localhost. That container is my only authorized target. I use nmap, netcat, dirb, nikto, enum4linux and searchsploit, then write an Engagement Packet in Microsoft Word: an internal part (timesheet, runbook, analyst reflection) and a client report (executive summary, methodology, findings, risk analysis, recommendations). Keep it short and simple, and explain any term you use. At the end, list the sources your answer is based on, with a link to each and a few words on what that page covers, so I can read them myself and use them as references. Use official documentation, vendor pages, standards or published articles. Only list a page you're sure exists and actually covers what you used it for. If you aren't sure of a page's exact address, name the site and tell me what to search for there instead of guessing a link. Microsoft Support page addresses end in a long ID code that can't be guessed, so for those give me the article's exact title instead of a link. Don't do my assignment for me, and don't write any part of my report. Explain how nmap's -sV, -sC and -A options differ, and what each one adds to a scan. When you're done, ask me one question to check that I understood."
+      },
+      {
+       "label": "Go deeper",
+       "text": "I'm a student in an undergraduate information security course that uses Principles of Computer Security by Conklin and White (Chapters 1 and 2 so far). In this assignment I play a junior analyst at a fictional security consulting firm. I run an external reconnaissance engagement against a fictional client, Brazos Financial Group, whose systems are simulated by a Docker container on my own Kali Linux VM, reached at localhost. That container is my only authorized target. I use nmap, netcat, dirb, nikto, enum4linux and searchsploit, then write an Engagement Packet in Microsoft Word: an internal part (timesheet, runbook, analyst reflection) and a client report (executive summary, methodology, findings, risk analysis, recommendations). Keep it short and simple, and explain any term you use. At the end, list the sources your answer is based on, with a link to each and a few words on what that page covers, so I can read them myself and use them as references. Use official documentation, vendor pages, standards or published articles. Only list a page you're sure exists and actually covers what you used it for. If you aren't sure of a page's exact address, name the site and tell me what to search for there instead of guessing a link. Microsoft Support page addresses end in a long ID code that can't be guessed, so for those give me the article's exact title instead of a link. Don't do my assignment for me, and don't write any part of my report. Explain how a security analyst turns raw scan output into findings: how to decide whether an open port or an old version number is actually a problem, and how to judge how severe it is. If you suggest something to try, keep it to the Brazos container on my own VM."
+      },
+      {
+       "label": "Decode my error",
+       "text": "I'm a student in an undergraduate information security course that uses Principles of Computer Security by Conklin and White (Chapters 1 and 2 so far). In this assignment I play a junior analyst at a fictional security consulting firm. I run an external reconnaissance engagement against a fictional client, Brazos Financial Group, whose systems are simulated by a Docker container on my own Kali Linux VM, reached at localhost. That container is my only authorized target. I use nmap, netcat, dirb, nikto, enum4linux and searchsploit, then write an Engagement Packet in Microsoft Word: an internal part (timesheet, runbook, analyst reflection) and a client report (executive summary, methodology, findings, risk analysis, recommendations). Keep it short and simple, and explain any term you use. At the end, list the sources your answer is based on, with a link to each and a few words on what that page covers, so I can read them myself and use them as references. Use official documentation, vendor pages, standards or published articles. Only list a page you're sure exists and actually covers what you used it for. If you aren't sure of a page's exact address, name the site and tell me what to search for there instead of guessing a link. Microsoft Support page addresses end in a long ID code that can't be guessed, so for those give me the article's exact title instead of a link. Don't do my assignment for me, and don't write any part of my report. Here is an error message I got from my nmap scan of the Brazos container:\n\n[paste the whole error message here]\n\nExplain in plain words what it means and which part of the message matters most. Then give the one or two causes that most often produce this exact message (not causes of errors that only look similar), and for each one, what I can check to confirm it. I'll fix it myself."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "calloutType": "tip",
+     "title": "If You Find Sensitive Data",
+     "text": "Prove you could reach it; don&#8217;t take it. Unless the client has authorized it in writing, document that the files exist, where they live, how you got to them and what they are. A directory listing (<code>ls -la</code>) showing names, sizes and timestamps is usually enough evidence. Copying sensitive data off a client&#8217;s system means NEXUS is now holding data it was never supposed to have. Exposed sensitive data is a finding, and on a real engagement it usually gets a same-day call to the client. If you show any file contents as evidence, redact the sensitive details. If you already downloaded something, say so in your Methodology and Runbook, note that you deleted your copies, and delete them."
     },
     {
      "type": "callout",
@@ -423,7 +489,7 @@
    "content": [
     {
      "type": "narrative",
-     "whatYoureDoing": "Assembling your complete Engagement Packet: combining Unit 1-2 documentation with this unit’s findings into a professional deliverable with two parts: Part I (Internal Packet) and Part II (Client Deliverable).",
+     "whatYoureDoing": "Assembling your complete Engagement Packet: combining your Lab 1.1 and 1.2 documentation with this packet\u2019s findings into a professional deliverable with two parts: Part I (Internal Packet) and Part II (Client Deliverable).",
      "whyItMatters": "Professional security consultants deliver organized, comprehensive reports. The Engagement Packet demonstrates your ability to document work, communicate findings, and provide actionable recommendations."
     },
     {
@@ -439,11 +505,11 @@
      "sections": [
       {
        "label": "Part I: Internal Packet (40% of grade)",
-       "description": "Timesheet (5%): hours across all three units, split Internal Training vs. Client Billable. Runbook (20%): man-page-style entries for each tool used: name, switches used and why, how you used it on Brazos, what came back. Analyst Reflection (15%): honest answers to: what you took from this, expectations vs. reality, how it changed your thinking, how it applies to the field, what will serve you in the future. If you used AI, describe where and how you validated; if not, write N/A."
+       "description": "Timesheet (5%): hours across all three assignments, split Internal Training vs. Client Billable. Runbook (20%): man-page-style entries for each tool used: name, switches used and why, how you used it on Brazos, what came back. Analyst Reflection (15%): honest answers to: what you took from this, expectations vs. reality, how it changed your thinking, how it applies to the field, what will serve you in the future. If you used AI, describe where and how you validated; if not, write N/A."
       },
       {
        "label": "Part II: Client Deliverable (60% of grade)",
-       "description": "Cover Page, Table of Contents, and Appendix are mechanical requirements (graded via deductions, not additive). Executive Summary (12%): one page MAX but fleshed out: risk posture, findings by severity, top 2-3 recommendations with business framing. The “money page” for Ray. Methodology (7%): client-facing narrative of your approach. Findings (22%): numbered, severity-ordered, with evidence and impact. Risk Analysis (11%): business context layered on findings. Recommendations (8%): prioritized (Monday vs. next quarter)."
+       "description": "Cover Page, Table of Contents, and Appendix are mechanical requirements (graded via deductions, not additive). Executive Summary (12%): one page MAX but fleshed out: risk posture, findings by severity, top 2-3 recommendations with business framing. The \u201cmoney page\u201d for Ray. Methodology (7%): client-facing narrative of your approach. Findings (22%): numbered, severity-ordered, with evidence and impact. Risk Analysis (11%): business context layered on findings. Recommendations (8%): prioritized (Monday vs. next quarter)."
       }
      ]
     },
@@ -451,8 +517,8 @@
      "type": "includeList",
      "title": "Include in Part I (Internal Packet)",
      "items": [
-      "<strong>A. Timesheet (5%)</strong><ul><li>Hours per unit: Lab 1.1 (internal training), Lab 1.2 (internal training), Lab 1.3 (client billable to Brazos Financial)</li><li>Date, specific activity name, and hours per line entry (no &#8220;did lab&#8221; entries)</li><li>Internal vs. client-billable split clearly indicated</li><li>Justification narrative for any unusual entries (very high or very low hours on a task)</li><li>Total hours at the bottom</li></ul>",
-      "<strong>B. Runbook (20%)</strong><ul><li>One man-page-style entry per tool used across Labs 1.1, 1.2, and 1.3 (nmap, dirb, nikto, gobuster, whatweb, etc.)</li><li>For each tool: name and purpose, switches used (with one-line explanations), switches not used but worth knowing</li><li>How you used the tool on the Brazos engagement (the actual command you ran)</li><li>What output came back (with screenshot reference)</li><li>What you did with the result (how it fed into your Findings)</li><li>Bar: a colleague picking this up in 3 months should be able to reproduce your engagement</li></ul>",
+      "<strong>A. Timesheet (5%)</strong><ul><li>Hours per lab: Lab 1.1 (internal training), Lab 1.2 (internal training), EP 1 (client billable to Brazos Financial)</li><li>Date, specific activity name, and hours per line entry (no &#8220;did lab&#8221; entries)</li><li>Internal vs. client-billable split clearly indicated</li><li>Justification narrative for any unusual entries (very high or very low hours on a task)</li><li>Total hours at the bottom</li></ul>",
+      "<strong>B. Runbook (20%)</strong><ul><li>One man-page-style entry per tool used across Lab 1.1, Lab 1.2 and EP 1 (nmap, netcat, dirb, nikto, enum4linux and searchsploit)</li><li>For each tool: name and purpose, switches used (with one-line explanations), switches not used but worth knowing</li><li>How you used the tool on the Brazos engagement (the actual command you ran)</li><li>What output came back (with screenshot reference)</li><li>What you did with the result (how it fed into your Findings)</li><li>Bar: a colleague picking this up in 3 months should be able to reproduce your engagement</li></ul>",
       "<strong>C. Analyst Reflection (15%)</strong><ul><li><strong>Timesheet Self-Audit.</strong> Was there a task or section that took disproportionately long? Describe what made it slow (unfamiliar tool, unclear instructions, troubleshooting an error) and what you&#8217;d do differently next time. Then total your hours: if Maya Rodriguez reviewed your timesheet alongside this deliverable, what conclusion would she draw about your efficiency?</li><li><strong>Professional Reflection.</strong> What worked on this engagement? What didn&#8217;t? If you ran this reconnaissance engagement against Brazos again next semester with what you know now, what would you do differently? Be specific: &#8220;I&#8217;d communicate findings earlier&#8221; is more useful than &#8220;I&#8217;d be more organized.&#8221;</li><li><strong>AI Methodology Reflection.</strong> Where AI helped you on this engagement, and how you validated what it told you. Strong answers describe specific moments of help and the verification step that followed (e.g., &#8220;I asked Claude to explain a service banner; I confirmed against the vendor documentation before writing my finding.&#8221;). &#8220;I didn&#8217;t use AI on this engagement (N/A)&#8221; is acceptable if true, but don&#8217;t claim N/A if your runbook is full of AI-generated explanations.</li><li>No word floor. No required structure. Honest reflection earns credit; filler doesn&#8217;t.</li></ul>"
      ]
     },
@@ -493,8 +559,56 @@
      "type": "callout",
      "icon": "menu_book",
      "title": "Runbook Format: Like a Man Page",
-     "body": "Per-tool entry, structured: <strong>Name</strong> (tool and basic purpose). <strong>Description</strong> (what it does, when you’d reach for it). <strong>Switches used</strong> (each flag you used on Brazos with a one-line explanation). <strong>Switches for future use</strong> (flags you didn’t use this time but should know). <strong>How you used it</strong> (your actual command against Brazos). <strong>What came back</strong> (the output, with screenshot reference). <strong>What you did with it</strong> (how the result fed into your findings). Bar: a colleague picking this up in 3 months should be able to reproduce your engagement.",
+     "body": "Per-tool entry, structured: <strong>Name</strong> (tool and basic purpose). <strong>Description</strong> (what it does, when you\u2019d reach for it). <strong>Switches used</strong> (each flag you used on Brazos with a one-line explanation). <strong>Switches for future use</strong> (flags you didn\u2019t use this time but should know). <strong>How you used it</strong> (your actual command against Brazos). <strong>What came back</strong> (the output, with screenshot reference). <strong>What you did with it</strong> (how the result fed into your findings). Bar: a colleague picking this up in 3 months should be able to reproduce your engagement.",
      "calloutType": "tip"
+    },
+    {
+     "part": "Adding a Runbook Entry",
+     "start": 1,
+     "type": "steps",
+     "steps": [
+      {
+       "text": "<strong>Find the entry box.</strong> In Part I, under <em>B. Internal Runbook</em>, the template has one runbook entry: a box (a one-cell table) that starts with <code>[TOOL OR STEP NAME]</code> and holds Purpose, Options / flags used, Exact command as run, Sample output excerpt, Next steps / interpretation, and Pitfalls observed. Under the box is a line that says <code>[Screenshot here ...]</code>. One box is one entry. You do not add rows to it; you repeat the whole box.",
+       "command": null,
+       "whatThisDoes": null
+      },
+      {
+       "text": "<strong>Fill in your first entry.</strong> Replace the <code>🦆 TOOL OR STEP NAME 🦆</code> line with the tool (for example, nmap). Replace every duck prompt in the box with your own text. Paste the exact command and the lines of output that matter straight from your terminal, not from the lab page.",
+       "command": null,
+       "whatThisDoes": null
+      },
+      {
+       "text": "<strong>Put its screenshot under it.</strong> Click the <code>🦆 Screenshot here 🦆</code> line, delete it and the duck picture above it, and use Insert &gt; Pictures to add the capture of that command and its output. Click the line below the picture and caption it with References &gt; Insert Caption.",
+       "command": null,
+       "whatThisDoes": null
+      },
+      {
+       "text": "<strong>Copy the whole box.</strong> Click anywhere inside the box, then select the entire table. Windows: Table Layout tab (labeled Layout) &gt; Select &gt; Select Table. Mac: Table menu &gt; Select &gt; Table. On either, you can also hover over the box and click the small four-arrow handle at its top-left corner. Then copy (Ctrl+C on Windows, &#8984;C on Mac).",
+       "command": null,
+       "whatThisDoes": null
+      },
+      {
+       "text": "<strong>Paste it below the last entry.</strong> Click the empty line under the caption you just added and paste (Ctrl+V or &#8984;V). Keep at least one ordinary line between two boxes: if two boxes touch, Word joins them into one table. Paste the screenshot duck too, or just insert the next picture under the new box.",
+       "command": null,
+       "whatThisDoes": null
+      },
+      {
+       "text": "<strong>Repeat for every tool.</strong> One entry per tool you used across the module&#8217;s labs. If one tool did genuinely different jobs (host discovery, then version detection), you may split it into one entry per step, each with its own box and screenshot.",
+       "command": null,
+       "whatThisDoes": null
+      },
+      {
+       "text": "<strong>Clean up.</strong> Every copied box carries its ducks with it. Before you submit, make sure none of them is left in any entry.",
+       "command": null,
+       "whatThisDoes": null
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "calloutType": "tip",
+     "title": "Where Each Screenshot Goes",
+     "body": "Screenshots go inline, inside the .docx, next to the text that references them. Lab 1.1 and 1.2 work goes in the Runbook, under the entry for the tool that produced it. EP 1 Brazos work goes in Part II, with the finding, methodology step or appendix item it supports. If a runbook entry needs a client screenshot, point to it by figure number with a cross-reference instead of pasting it twice. A screenshot uploaded as a separate file, attached in Canvas or posted as a Canvas comment is not in the packet and does not count."
     },
     {
      "type": "callout",
@@ -507,8 +621,33 @@
      "type": "callout",
      "icon": "error",
      "title": "Minimum 10 References",
-     "text": "Man pages count! Tool documentation, CVE entries, and NIST guidelines are all valid references. Your textbook does NOT count. It points you to sources, it is not a source. See the Citations page. Use APA format.",
+     "text": "Man pages count! Tool documentation, CVE entries, and NIST guidelines are all valid references. Your textbook does NOT count. It points you to sources, it is not a source. Each one has to be cited at least once in your text; a source that appears only in your reference list doesn&#8217;t count. See the Citations page. Use APA format.",
      "calloutType": "required"
+    },
+    {
+     "type": "aiAssist",
+     "prompts": [
+      {
+       "label": "Explain it",
+       "text": "I'm a student in an undergraduate information security course that uses Principles of Computer Security by Conklin and White (Chapters 1 and 2 so far). In this assignment I play a junior analyst at a fictional security consulting firm. I run an external reconnaissance engagement against a fictional client, Brazos Financial Group, whose systems are simulated by a Docker container on my own Kali Linux VM, reached at localhost. That container is my only authorized target. I use nmap, netcat, dirb, nikto, enum4linux and searchsploit, then write an Engagement Packet in Microsoft Word: an internal part (timesheet, runbook, analyst reflection) and a client report (executive summary, methodology, findings, risk analysis, recommendations). Keep it short and simple, and explain any term you use. At the end, list the sources your answer is based on, with a link to each and a few words on what that page covers, so I can read them myself and use them as references. Use official documentation, vendor pages, standards or published articles. Only list a page you're sure exists and actually covers what you used it for. If you aren't sure of a page's exact address, name the site and tell me what to search for there instead of guessing a link. Microsoft Support page addresses end in a long ID code that can't be guessed, so for those give me the article's exact title instead of a link. Don't do my assignment for me, and don't write any part of my report. Explain what likelihood and impact mean in a security risk analysis, and how they combine into a risk rating for a finding. When you're done, ask me one question to check that I understood."
+      },
+      {
+       "label": "Go deeper",
+       "text": "I'm a student in an undergraduate information security course that uses Principles of Computer Security by Conklin and White (Chapters 1 and 2 so far). In this assignment I play a junior analyst at a fictional security consulting firm. I run an external reconnaissance engagement against a fictional client, Brazos Financial Group, whose systems are simulated by a Docker container on my own Kali Linux VM, reached at localhost. That container is my only authorized target. I use nmap, netcat, dirb, nikto, enum4linux and searchsploit, then write an Engagement Packet in Microsoft Word: an internal part (timesheet, runbook, analyst reflection) and a client report (executive summary, methodology, findings, risk analysis, recommendations). Keep it short and simple, and explain any term you use. At the end, list the sources your answer is based on, with a link to each and a few words on what that page covers, so I can read them myself and use them as references. Use official documentation, vendor pages, standards or published articles. Only list a page you're sure exists and actually covers what you used it for. If you aren't sure of a page's exact address, name the site and tell me what to search for there instead of guessing a link. Microsoft Support page addresses end in a long ID code that can't be guessed, so for those give me the article's exact title instead of a link. Don't do my assignment for me, and don't write any part of my report. Explain why security reports separate an executive summary for business leaders from the technical findings, and what a non-technical executive needs to see to decide what to fix first when the budget only covers some of it."
+      },
+      {
+       "label": "Review my draft: Executive Summary",
+       "text": "I'm a student in an undergraduate information security course that uses Principles of Computer Security by Conklin and White (Chapters 1 and 2 so far). In this assignment I play a junior analyst at a fictional security consulting firm. I run an external reconnaissance engagement against a fictional client, Brazos Financial Group, whose systems are simulated by a Docker container on my own Kali Linux VM, reached at localhost. That container is my only authorized target. I use nmap, netcat, dirb, nikto, enum4linux and searchsploit, then write an Engagement Packet in Microsoft Word: an internal part (timesheet, runbook, analyst reflection) and a client report (executive summary, methodology, findings, risk analysis, recommendations). Keep it short and simple, and explain any term you use. At the end, list the sources your answer is based on, with a link to each and a few words on what that page covers, so I can read them myself and use them as references. Use official documentation, vendor pages, standards or published articles. Only list a page you're sure exists and actually covers what you used it for. If you aren't sure of a page's exact address, name the site and tell me what to search for there instead of guessing a link. Microsoft Support page addresses end in a long ID code that can't be guessed, so for those give me the article's exact title instead of a link. Don't do my assignment for me, and don't write any part of my report. Here is my draft of the Executive Summary for my client report:\n\n[paste your section here]\n\nReview it against this checklist from my assignment: one page at most; the overall risk posture in one or two sentences; a count of findings by severity; the top two or three recommendations, framed in business terms; readable by a non-technical executive, with no first person, no command output and no jargon an executive wouldn't know; every line tied to business risk or financial exposure. For each item, tell me whether my draft does it, and what is missing or weak. Don't rewrite my draft or give me replacement sentences; I'll make the changes myself."
+      },
+      {
+       "label": "Review my draft: one finding",
+       "text": "I'm a student in an undergraduate information security course that uses Principles of Computer Security by Conklin and White (Chapters 1 and 2 so far). In this assignment I play a junior analyst at a fictional security consulting firm. I run an external reconnaissance engagement against a fictional client, Brazos Financial Group, whose systems are simulated by a Docker container on my own Kali Linux VM, reached at localhost. That container is my only authorized target. I use nmap, netcat, dirb, nikto, enum4linux and searchsploit, then write an Engagement Packet in Microsoft Word: an internal part (timesheet, runbook, analyst reflection) and a client report (executive summary, methodology, findings, risk analysis, recommendations). Keep it short and simple, and explain any term you use. At the end, list the sources your answer is based on, with a link to each and a few words on what that page covers, so I can read them myself and use them as references. Use official documentation, vendor pages, standards or published articles. Only list a page you're sure exists and actually covers what you used it for. If you aren't sure of a page's exact address, name the site and tell me what to search for there instead of guessing a link. Microsoft Support page addresses end in a long ID code that can't be guessed, so for those give me the article's exact title instead of a link. Don't do my assignment for me, and don't write any part of my report. Here is my draft of one finding from my client report:\n\n[paste your section here]\n\nReview it against this checklist from my assignment: numbered; a descriptive title; a severity rating (Critical, High, Medium, Low or Informational); the affected host or service; a description, with the specific CVE or vulnerability identifier where one applies; evidence, pointing to a screenshot or tool output; the impact in business terms; and a one-line recommendation. For each item, tell me whether my draft does it, and what is missing or weak. Don't rewrite my draft or give me replacement sentences; I'll make the changes myself."
+      },
+      {
+       "label": "Review my draft: runbook entry",
+       "text": "I'm a student in an undergraduate information security course that uses Principles of Computer Security by Conklin and White (Chapters 1 and 2 so far). In this assignment I play a junior analyst at a fictional security consulting firm. I run an external reconnaissance engagement against a fictional client, Brazos Financial Group, whose systems are simulated by a Docker container on my own Kali Linux VM, reached at localhost. That container is my only authorized target. I use nmap, netcat, dirb, nikto, enum4linux and searchsploit, then write an Engagement Packet in Microsoft Word: an internal part (timesheet, runbook, analyst reflection) and a client report (executive summary, methodology, findings, risk analysis, recommendations). Keep it short and simple, and explain any term you use. At the end, list the sources your answer is based on, with a link to each and a few words on what that page covers, so I can read them myself and use them as references. Use official documentation, vendor pages, standards or published articles. Only list a page you're sure exists and actually covers what you used it for. If you aren't sure of a page's exact address, name the site and tell me what to search for there instead of guessing a link. Microsoft Support page addresses end in a long ID code that can't be guessed, so for those give me the article's exact title instead of a link. Don't do my assignment for me, and don't write any part of my report. Here is my draft of one runbook entry from my internal packet:\n\n[paste your section here]\n\nReview it against this checklist from my assignment: the tool's name and purpose; the switches I used, each with a one-line explanation; switches I didn't use but should know; the exact command I ran; what output came back, with a screenshot reference; what I did with the result; and whether a colleague could reproduce my work from it three months from now. For each item, tell me whether my draft does it, and what is missing or weak. Don't rewrite my draft or give me replacement sentences; I'll make the changes myself."
+      }
+     ]
     },
     {
      "type": "callout",
@@ -521,7 +660,7 @@
      "type": "callout",
      "calloutType": "textbookReference",
      "title": "Textbook Reference",
-     "body": "Chapter 1 and Chapter 2 both emphasize that security work is only complete when it’s documented. Your Engagement Packet is the professional artifact that transforms raw reconnaissance data into actionable intelligence. Part I (Timesheet + Runbook + Analyst Reflection) justifies your time and enables reproducibility. Part II (the Client Deliverable) communicates risk to a non-technical audience."
+     "body": "Chapter 1 and Chapter 2 both emphasize that security work is only complete when it\u2019s documented. Your Engagement Packet is the professional artifact that transforms raw reconnaissance data into actionable intelligence. Part I (Timesheet + Runbook + Analyst Reflection) justifies your time and enables reproducibility. Part II (the Client Deliverable) communicates risk to a non-technical audience."
     },
     {
      "type": "callout",
@@ -530,7 +669,7 @@
      "items": [
       {
        "label": "Starting from scratch",
-       "text": "Your report is 60 to 70% complete from Units 1 and 2. Import your existing screenshots and documentation. Don&#8217;t rewrite what you already have."
+       "text": "Your report is 60 to 70% complete from Labs 1.1 and 1.2. Import your existing screenshots and documentation. Don&#8217;t rewrite what you already have."
       },
       {
        "label": "PDF submission",
@@ -624,6 +763,19 @@
      "body": "Press Alt+F9 on Windows, or Option+F9 on Mac, to toggle field codes on and off. The document will show you the machinery behind every caption, cross-reference and citation at once: the fastest way to audit a whole packet. Press it again to go back."
     },
     {
+     "type": "aiAssist",
+     "prompts": [
+      {
+       "label": "Explain it",
+       "text": "I'm a student in an undergraduate information security course that uses Principles of Computer Security by Conklin and White (Chapters 1 and 2 so far). In this assignment I play a junior analyst at a fictional security consulting firm. I run an external reconnaissance engagement against a fictional client, Brazos Financial Group, whose systems are simulated by a Docker container on my own Kali Linux VM, reached at localhost. That container is my only authorized target. I use nmap, netcat, dirb, nikto, enum4linux and searchsploit, then write an Engagement Packet in Microsoft Word: an internal part (timesheet, runbook, analyst reflection) and a client report (executive summary, methodology, findings, risk analysis, recommendations). Keep it short and simple, and explain any term you use. At the end, list the sources your answer is based on, with a link to each and a few words on what that page covers, so I can read them myself and use them as references. Use official documentation, vendor pages, standards or published articles. Only list a page you're sure exists and actually covers what you used it for. If you aren't sure of a page's exact address, name the site and tell me what to search for there instead of guessing a link. Microsoft Support page addresses end in a long ID code that can't be guessed, so for those give me the article's exact title instead of a link. Don't do my assignment for me, and don't write any part of my report. Explain what a field is in Microsoft Word (captions, cross-references, citations and the Table of Contents are all fields), and why a field keeps its number right when the document changes while a number I typed by hand doesn't. When you're done, ask me one question to check that I understood."
+      },
+      {
+       "label": "Decode my error",
+       "text": "I'm a student in an undergraduate information security course that uses Principles of Computer Security by Conklin and White (Chapters 1 and 2 so far). In this assignment I play a junior analyst at a fictional security consulting firm. I run an external reconnaissance engagement against a fictional client, Brazos Financial Group, whose systems are simulated by a Docker container on my own Kali Linux VM, reached at localhost. That container is my only authorized target. I use nmap, netcat, dirb, nikto, enum4linux and searchsploit, then write an Engagement Packet in Microsoft Word: an internal part (timesheet, runbook, analyst reflection) and a client report (executive summary, methodology, findings, risk analysis, recommendations). Keep it short and simple, and explain any term you use. At the end, list the sources your answer is based on, with a link to each and a few words on what that page covers, so I can read them myself and use them as references. Use official documentation, vendor pages, standards or published articles. Only list a page you're sure exists and actually covers what you used it for. If you aren't sure of a page's exact address, name the site and tell me what to search for there instead of guessing a link. Microsoft Support page addresses end in a long ID code that can't be guessed, so for those give me the article's exact title instead of a link. Don't do my assignment for me, and don't write any part of my report. Here is an error message I got in my Word document, where a cross-reference to a figure should be:\n\n[paste the whole error message here]\n\nExplain in plain words what it means and which part of the message matters most. Then give the one or two causes that most often produce this exact message (not causes of errors that only look similar), and for each one, what I can check to confirm it. I'll fix it myself."
+      }
+     ]
+    },
+    {
      "type": "callout",
      "calloutType": "whatYouShouldHave",
      "body": "Every figure captioned with Insert Caption, every mention of a figure inserted as a cross-reference, every source entered through Insert Citation and cited in the body, and a reference list Word built for you. All of it shading gray when you click it."
@@ -674,17 +826,17 @@
        "whatThisDoes": null
       },
       {
-       "text": "<strong>Replace or delete EVERY item in square brackets.</strong> Not most of them: all of them. The template ships with roughly <strong>84</strong> bracketed slots: some are places your content goes, some are prompts telling you what belongs there, and <strong>both are scaffolding that must be gone before you submit</strong>. Search for the bracket character itself. <strong>Windows:</strong> Ctrl+F. <strong>Mac:</strong> &#8984;F. Type a single <strong>[</strong> and step through every hit. Replace it with your own work, or delete the line entirely if that section does not apply. Then search again and confirm you get zero results. The runbook skeleton and the finding card are where they hide.",
+       "text": "<strong>Replace or delete EVERY duck.</strong> Not most of them: all of them. The template is full of ducks: some are places your content goes, some are prompts telling you what belongs there, and <strong>both are scaffolding that must be gone before you submit</strong>. Search for the duck itself. <strong>Windows:</strong> Ctrl+F. <strong>Mac:</strong> &#8984;F. Type <strong>🦆</strong> and step through every hit. A search cannot find a picture, so also scroll the whole document for duck pictures where screenshots go. Replace it with your own work, or delete the line entirely if that section does not apply. Then search again and confirm you get zero results, and scroll once more for pictures. The runbook skeleton and the finding card are where they hide.",
        "command": null,
        "whatThisDoes": null
       },
       {
-       "text": "<strong>Check your document properties survived.</strong> <strong>Windows:</strong> File &gt; Info. <strong>Mac:</strong> File &gt; Properties&#8230;. Your abc123 in the Author field and in the abc123 custom property, matching the kali-abc123 hostname visible in your screenshots.",
+       "text": "<strong>Check your document properties survived.</strong> <strong>Windows:</strong> File &gt; Info. <strong>Mac:</strong> File &gt; Properties&#8230;. Your abc123 in the Author field and in the abc123 custom property, matching the abc123 hostname visible in your screenshots.",
        "command": null,
        "whatThisDoes": null
       },
       {
-       "text": "<strong>Look at every screenshot at full size.</strong> Legible, cropped to what matters, kali-abc123 visible in the prompt. A screenshot nobody can read is evidence of nothing.",
+       "text": "<strong>Look at every screenshot at full size.</strong> Legible, cropped to what matters, abc123 visible in the prompt. A screenshot nobody can read is evidence of nothing.",
        "command": null,
        "whatThisDoes": null
       },
@@ -692,14 +844,25 @@
        "text": "<strong>Save as .docx and submit that.</strong> Word format only, not PDF, not Pages, not Google Docs. The file&#8217;s metadata is part of how submissions are verified, and exporting to another format destroys it.",
        "command": null,
        "whatThisDoes": null
+      },
+      {
+       "text": "<strong>Open what you submitted.</strong> Right after you upload, open your submission in Canvas and click the file to preview it. Make sure it&#8217;s your finished Engagement Packet for this lab, not the assignment sheet, not the blank template, and not a previous lab&#8217;s packet. Canvas&#8217;s preview sometimes shows Table of Contents page numbers that don&#8217;t match your file. That is the preview, not your document, and packets are graded in Word.",
+       "command": null,
+       "whatThisDoes": null
       }
      ]
     },
     {
      "type": "callout",
+     "calloutType": "required",
+     "title": "Check the File You Submitted",
+     "body": "Open your submission in Canvas before the due date and confirm it&#8217;s the right file: your finished Engagement Packet for this lab. If you upload the wrong file (the assignment sheet, the blank template, or a previous lab&#8217;s packet), that is what gets graded. You won&#8217;t be given a chance to fix it after the due date."
+    },
+    {
+     "type": "callout",
      "calloutType": "warning",
-     "title": "Leftover Brackets Cost You 10%",
-     "body": "<strong>&minus;10%, flat, triggered by a single surviving bracket.</strong> Not per-item: one is the same as forty, because the failure is the same failure: nobody read the document before sending it. A packet that reaches the client still saying <strong>[what this tool/step accomplishes and why]</strong> or <strong>[Title of your highest-severity finding]</strong> is marked accordingly. It is also the most preventable deduction on the list. <strong>Search for [ and confirm zero results before you submit.</strong>"
+     "title": "Leftover Ducks Cost You 10%",
+     "body": "<strong>&minus;10%, flat, triggered by a single surviving duck.</strong> Not per-item: one is the same as forty, because the failure is the same failure: nobody read the document before sending it. A packet that reaches the client still saying <strong>[what this tool/step accomplishes and why]</strong> or <strong>[Title of your highest-severity finding]</strong> is marked accordingly. It is also the most preventable deduction on the list. <strong>Search for 🦆, scroll for duck pictures, and confirm none are left before you submit.</strong>"
     },
     {
      "type": "callout",
@@ -707,14 +870,27 @@
      "items": [
       "Updating &#8216;page numbers only&#8217; instead of the entire table. The page numbers will be right and the section list will describe a document you no longer have.",
       "Running the field update, then editing one more paragraph, then submitting. Make Ctrl+A and F9 the last thing you do before saving, every time.",
-      "Leaving the bracketed prompts inside the finding card. They are the most-submitted piece of scaffolding in this course.",
+      "Leaving the duck prompts inside the finding card. They are the most-submitted piece of scaffolding in this course.",
       "Submitting a PDF because it &#8216;looks more professional&#8217;. It is not accepted and it strips the metadata."
+     ]
+    },
+    {
+     "type": "aiAssist",
+     "prompts": [
+      {
+       "label": "Go deeper",
+       "text": "I'm a student in an undergraduate information security course that uses Principles of Computer Security by Conklin and White (Chapters 1 and 2 so far). In this assignment I play a junior analyst at a fictional security consulting firm. I run an external reconnaissance engagement against a fictional client, Brazos Financial Group, whose systems are simulated by a Docker container on my own Kali Linux VM, reached at localhost. That container is my only authorized target. I use nmap, netcat, dirb, nikto, enum4linux and searchsploit, then write an Engagement Packet in Microsoft Word: an internal part (timesheet, runbook, analyst reflection) and a client report (executive summary, methodology, findings, risk analysis, recommendations). Keep it short and simple, and explain any term you use. At the end, list the sources your answer is based on, with a link to each and a few words on what that page covers, so I can read them myself and use them as references. Use official documentation, vendor pages, standards or published articles. Only list a page you're sure exists and actually covers what you used it for. If you aren't sure of a page's exact address, name the site and tell me what to search for there instead of guessing a link. Microsoft Support page addresses end in a long ID code that can't be guessed, so for those give me the article's exact title instead of a link. Don't do my assignment for me, and don't write any part of my report. Explain why consulting firms check a report for leftover template text, out-of-date numbering and hidden metadata before it goes to a client, and what a careless deliverable tells a client about the security work behind it."
+      },
+      {
+       "label": "Decode my error",
+       "text": "I'm a student in an undergraduate information security course that uses Principles of Computer Security by Conklin and White (Chapters 1 and 2 so far). In this assignment I play a junior analyst at a fictional security consulting firm. I run an external reconnaissance engagement against a fictional client, Brazos Financial Group, whose systems are simulated by a Docker container on my own Kali Linux VM, reached at localhost. That container is my only authorized target. I use nmap, netcat, dirb, nikto, enum4linux and searchsploit, then write an Engagement Packet in Microsoft Word: an internal part (timesheet, runbook, analyst reflection) and a client report (executive summary, methodology, findings, risk analysis, recommendations). Keep it short and simple, and explain any term you use. At the end, list the sources your answer is based on, with a link to each and a few words on what that page covers, so I can read them myself and use them as references. Use official documentation, vendor pages, standards or published articles. Only list a page you're sure exists and actually covers what you used it for. If you aren't sure of a page's exact address, name the site and tell me what to search for there instead of guessing a link. Microsoft Support page addresses end in a long ID code that can't be guessed, so for those give me the article's exact title instead of a link. Don't do my assignment for me, and don't write any part of my report. Here is an error message I got in my Word document's Table of Contents after I updated it:\n\n[paste the whole error message here]\n\nExplain in plain words what it means and which part of the message matters most. Then give the one or two causes that most often produce this exact message (not causes of errors that only look similar), and for each one, what I can check to confirm it. I'll fix it myself."
+      }
      ]
     },
     {
      "type": "callout",
      "calloutType": "whatYouShouldHave",
-     "body": "A .docx whose Table of Contents matches its Navigation Pane, whose figures are all captioned and cross-referenced with fields, whose reference list was built by Word from sources you actually cited, with no square brackets left anywhere and your abc123 in the document properties."
+     "body": "A .docx whose Table of Contents matches its Navigation Pane, whose figures are all captioned and cross-referenced with fields, whose reference list was built by Word from sources you actually cited, with no ducks left anywhere and your abc123 in the document properties."
     }
    ]
   }
@@ -743,125 +919,126 @@
  "finalChecklist": {
   "screenshotTable": [
    {
-    "filename": "01-vm-settings.png",
-    "description": "Capture your VM settings window showing the VM name (kali-&lt;your abc123&gt;), RAM allocation, and processor count"
+    "filename": "01-hypervisor-recommendation.png",
+    "description": "Capture your AI conversation showing the prompt with your computer&#8217;s specs and the AI&#8217;s recommendation (taken before your VM exists, so it is the exception to the abc123 rule). Place it in your Runbook, in the entry for your VM setup"
    },
    {
-    "filename": "02-kali-desktop.png",
+    "filename": "02-vm-settings.png",
+    "description": "Capture your VM settings window showing the VM name (&lt;your abc123&gt;), RAM allocation, and processor count"
+   },
+   {
+    "filename": "03-kali-desktop.png",
     "description": "Capture the Kali desktop after login, with the terminal open showing your hostname"
    },
    {
-    "filename": "03-docker-version.png",
+    "filename": "04-docker-version.png",
     "description": "Capture docker --version and the hello-world output"
    },
    {
-    "filename": "04-system-verification.png",
-    "description": "Capture a terminal showing output from the verification commands. Your hostname must be visible"
+    "filename": "05-system-verification.png",
+    "description": "Capture the Part A output: hostname and uname -a, with your hostname visible in the prompt"
    },
    {
-    "filename": "07-nmap-version.png",
+    "filename": "06-network-connectivity.png",
+    "description": "Capture the Part B output: ip addr and the ping results showing all 3 packets received"
+   },
+   {
+    "filename": "07-tool-verification.png",
+    "description": "Capture the Part C and Part D output: the Nmap, Wireshark and John the Ripper version checks, docker --version, and the empty docker ps table"
+   },
+   {
+    "filename": "08-nmap-version.png",
     "description": "Capture nmap -sV results"
    },
    {
-    "filename": "08-nmap-scripts.png",
+    "filename": "09-nmap-scripts.png",
     "description": "Capture nmap -sC results"
    },
    {
-    "filename": "09-netcat-banner.png",
+    "filename": "10-netcat-banner.png",
     "description": "Capture netcat connection showing SSH banner"
    },
    {
-    "filename": "10-dirb-results.png",
+    "filename": "11-dirb-results.png",
     "description": "Capture dirb output showing discovered directories"
    },
    {
-    "filename": "11-nikto-results.png",
+    "filename": "12-nikto-results.png",
     "description": "Capture nikto output showing findings"
    },
    {
-    "filename": "12-enum4linux-help.png",
+    "filename": "13-enum4linux-help.png",
     "description": "Capture enum4linux help output"
    },
    {
-    "filename": "13-searchsploit-apache.png",
+    "filename": "14-searchsploit-apache.png",
     "description": "Capture searchsploit results for Apache"
    },
    {
-    "filename": "14-brazos-container.png",
+    "filename": "15-brazos-container.png",
     "description": "Capture docker ps showing Brazos container running"
    },
    {
-    "filename": "15-brazos-nmap-full.png",
+    "filename": "16-brazos-nmap-full.png",
     "description": "Capture your full nmap scan against the Brazos target. The command and the complete results table must both be visible, showing open ports with service names and version strings"
    },
    {
-    "filename": "16-brazos-netcat-banner.png",
+    "filename": "17-brazos-netcat-banner.png",
     "description": "Capture a netcat connection to one of the ports nmap found. The banner the service returns must be readable in the output, not just the connection line"
    },
    {
-    "filename": "17-brazos-dirb.png",
+    "filename": "18-brazos-dirb.png",
     "description": "Capture your dirb run against the web service. The discovered directories and their response codes must be visible in the results"
    },
    {
-    "filename": "18-brazos-nikto.png",
+    "filename": "19-brazos-nikto.png",
     "description": "Capture your nikto scan. The findings list must be visible, including the server header and any items nikto flags"
    },
    {
-    "filename": "19-brazos-enum4linux.png",
+    "filename": "20-brazos-enum4linux.png",
     "description": "Capture your enum4linux run. The SMB enumeration output must be visible, showing whatever the target discloses about shares, users, or workgroup"
    },
    {
-    "filename": "20-brazos-searchsploit.png",
+    "filename": "21-brazos-searchsploit.png",
     "description": "Capture a searchsploit query for one of the service versions you identified. Both the version you searched and the results returned must be visible"
    }
   ],
   "sections": [
    {
-    "title": "Document Requirements",
+    "title": "Required to qualify for the resubmission",
     "items": [
      "Submitted as .docx (not PDF)",
      "Title page with your name and date",
-     "Auto-generated Table of Contents",
-     "Professional formatting throughout"
+     "Table of Contents present",
+     "Cover page",
+     "Timesheet filled in with your own hours",
+     "Runbook with an entry for each tool you ran",
+     "Analyst Reflection with every prompt answered",
+     "Executive Summary, written",
+     "Methodology, written",
+     "Findings, with at least one finding written out in full",
+     "Risk Analysis, populated",
+     "Recommendations, written",
+     "Appendix present, with your own output in it",
+     "No section left carrying a duck from the template (a &#129414; in the text or a duck picture)"
     ]
    },
    {
-    "title": "Part I (Internal Packet)",
+    "title": "What you are graded on",
     "items": [
-     "Timesheet: hours logged across all 3 units, split Internal Training / Client Billable",
-     "Runbook: man-page style entry for each tool (name, switches, usage, results)",
-     "Analyst Reflection: honest answers to the reflection prompts (no word floor)"
-    ]
-   },
-   {
-    "title": "Part II (Client Deliverable)",
-    "items": [
-     "Cover Page + auto-generated Table of Contents",
-     "Executive Summary: one page maximum, fleshed out for non-technical audience",
-     "Methodology, Findings, Risk Analysis, Recommendations all present",
-     "Appendix with raw outputs, additional screenshots, and minimum 10 references (APA format)"
-    ]
-   },
-   {
-    "title": "Screenshots",
-    "items": [
-     "Captures from Labs 1.1 and 1.2 are carried into this packet, not just the Unit 3 ones",
-     "Every capture in the list above is present, and any extra captures you took are in the Appendix",
-     "Hostname (kali-&lt;your abc123&gt;) visible in every terminal screenshot",
-     "Screenshots are clear and readable"
-    ]
-   },
-   {
-    "title": "Quality Check",
-    "items": [
-     "Executive Summary readable by non-technical audience",
+     "Executive Summary one page maximum, readable by a non-technical audience",
+     "Minimum 10 references in APA format, each cited in the body where it is used",
+     "At least 20 qualifying screenshots, each inline next to the text that references it, none uploaded separately in Canvas",
+     "Your abc123 visible in every screenshot (terminal prompt, or the full Kali VM window&#8217;s title bar)",
+     "Captures from Labs 1.1 and 1.2 are in the Runbook, next to the entries for the tools that produced them",
+     "Runbook entries at man-page depth: switches, usage, results, pitfalls",
      "Recommendations are actionable and prioritized (Monday vs. next quarter)",
-     "Professional tone throughout",
+     "Professional tone and formatting throughout",
      "TOC and bibliography updated (Ctrl+A then F9 in Word)"
     ]
    }
   ],
-  "canvasSubmission": "Upload your .docx file to the Lab 1.3 assignment in Canvas. No quiz for this lab; your report is the deliverable.",
+  "canvasSubmission": "Upload your .docx file to the Module 1 Engagement Packet assignment in Canvas. No quiz for this lab; your report is the deliverable.",
   "deadlineTip": {
    "title": "Deadline Tip",
    "text": "Submit <strong>at least 10 minutes before the deadline</strong>, even if it&#8217;s not perfect. Submissions are unlimited. You can keep uploading better versions until time runs out. A <strong>70 beats a zero</strong> every time."
@@ -892,7 +1069,7 @@
   "penalties": [
    {
     "penalty": "-2.5%",
-    "condition": "Per silently-absent required capture: missing, illegible, duplicated, or with VM hostname (kali-&lt;your abc123&gt;) not visible. Every numbered capture callout in Module 1 is individually required. A documented failure you captured and explained is not docked."
+    "condition": "Per qualifying screenshot short of 20. A qualifying screenshot is readable, comes from this module&#8217;s labs, shows your abc123 (in the terminal prompt, or in the title bar of the full Kali VM window), and sits inline in the .docx next to the text that references it. Twenty qualifying screenshots earns full screenshot credit. More than 20 earns nothing extra unless a screenshot is your evidence for a stretch goal. Duplicates count once. A documented failure you captured and explained counts."
    },
    {
     "penalty": "-5%",
@@ -928,18 +1105,30 @@
   "automaticZero": "No submission, AI-generated content, fabricated screenshots, shared work, wrong format (PDF), or academic integrity violation."
  },
  "needHelp": {
+  "customCallouts": [
+   {
+    "type": "tip",
+    "icon": "cleaning_services",
+    "title": "Cleanup After Submitting",
+    "text": "After submitting, stop and remove the container so it is not still holding its ports for the next lab:<br><code>docker stop brazos</code><br><code>docker rm brazos</code>"
+   }
+  ],
   "channels": [
    {
-    "detail": "#lab-help",
+    "detail": "#module-1-help",
     "label": "Discord"
-   },
-   {
-    "detail": "Calendly: calendly.com/john-newsom-utsa",
-    "label": "Office Hours"
    },
    {
     "detail": "john.newsom@utsa.edu (private matters only)",
     "label": "Email"
+   },
+   {
+    "detail": "Calendly: calendly.com/john-newsom-utsa (Zoom or in person)",
+    "label": "One-on-One"
+   },
+   {
+    "detail": "Tuesdays, 6:00 p.m. CT: utsa.zoom.us/j/96542097913",
+    "label": "Zoom Drop-In"
    }
   ],
   "lateWorkPolicy": "Late work is not accepted. Drop policies exist for emergencies.",

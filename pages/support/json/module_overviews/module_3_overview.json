@@ -1,8 +1,13 @@
 {
   "type": "module_overview",
+  "layout": "tabs",
   "module": 3,
   "title": "Networks, Cloud &amp; Defense",
   "accentColor": "#7B68EE",
+  "heroImage": {
+    "src": "art/web/pg-module-3.webp",
+    "alt": "A small city under a cloud platform, with a brick firewall along one side and sensor towers by the road."
+  },
   "units": "3 Labs",
   "chapters": "9, 13 & 18",
   "client": "Gulf Coast Healthcare",
@@ -31,9 +36,9 @@
       "badgeColor": "#00D26A"
     },
     {
-      "unitLabel": "LAB 3.3",
+      "unitLabel": "EP 3",
       "type": "engagement",
-      "labTitle": "Lab 3.3: Network Analysis Engagement (Azure Live Capture)",
+      "labTitle": "Module 3 Engagement Packet: Network Analysis Engagement (Azure Live Capture)",
       "labDesc": "Client engagement. Connect from Kali to the Gulf Coast patient portal in Azure, capture live traffic, and document tiered findings.",
       "badgeLabel": "Client Billable",
       "badgeColor": "#00BCD4"
@@ -75,5 +80,9 @@
     9,
     13,
     18
-  ]
+  ],
+  "engagementFraming": {
+    "label": "One Engagement, Three Graded Parts",
+    "body": "Module 3 is a single engagement for Gulf Coast Healthcare, delivered in three parts that are each graded on their own: Lab 3.1, Lab 3.2, and EP 3. Lab 3.1 and Lab 3.2 are your Training Labs, where you do the hands-on work and capture your screenshots. EP 3 is your Engagement Packet, where you compile that same evidence into one client report. Your lab screenshots are not only for the lab grade. They are what your EP is built from, so capture them carefully as you go."
+  }
 }

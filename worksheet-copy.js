@@ -143,6 +143,9 @@
     var src = document.querySelector('.nx-page');
     if (!src) return null;
     var clone = src.cloneNode(true);
+    // Tabbed worksheet: copy every tab, without the Back/Next buttons.
+    clone.querySelectorAll('[hidden]').forEach(function (n) { n.removeAttribute('hidden'); });
+    clone.querySelectorAll('.nx-tb-botnav').forEach(function (n) { n.parentNode.removeChild(n); });
     if (mode === 'rich') transformForRich(clone);
     else transformForPlain(clone);
     return clone;

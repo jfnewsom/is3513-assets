@@ -1,11 +1,39 @@
 {
   "type": "support_page",
+  "layout": "tabs",
   "title": "GenAI Policy – IS3513",
   "htmlTitle": "GenAI Policy – IS3513",
   "accentColor": "#7B68EE",
   "headerKeyword": "genai",
   "headerSecondary": "policy",
   "headerSubtitle": "Academic Integrity & AI Use",
+  "heroImage": {
+    "src": "art/web/pg-genai-policy.webp",
+    "alt": "An analyst writing in a notebook at a desk while a friendly robot beside them points at the page."
+  },
+  "tabs": [
+    {
+      "name": "Overview",
+      "sections": [
+        0,
+        3
+      ]
+    },
+    {
+      "name": "Examples",
+      "sections": [
+        4,
+        6
+      ]
+    },
+    {
+      "name": "Packets",
+      "sections": [
+        7,
+        9
+      ]
+    }
+  ],
   "sections": [
     {
       "type": "callout_bar",

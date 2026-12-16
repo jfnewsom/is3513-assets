@@ -1,11 +1,53 @@
 {
   "type": "support_page",
+  "layout": "tabs",
   "title": "Scoring Guide &#8211; IS3513",
   "htmlTitle": "Scoring Your Findings &#8211; IS3513",
   "accentColor": "#7B68EE",
   "headerKeyword": "scoring",
   "headerSecondary": "your findings",
   "headerSubtitle": "CVSS, the Risk Matrix, and Why the Two Don&#8217;t Always Agree",
+  "heroImage": {
+    "src": "art/web/pg-scoring-guide.webp",
+    "alt": "A color-graded risk grid running from green to orange with a marker pin on one cell, beside a scoring dial and a calculator."
+  },
+  "tabs": [
+    {
+      "name": "Overview",
+      "sections": [
+        0,
+        2
+      ]
+    },
+    {
+      "name": "CVSS",
+      "sections": [
+        3,
+        6
+      ]
+    },
+    {
+      "name": "Risk Matrix",
+      "sections": [
+        7,
+        8
+      ]
+    },
+    {
+      "name": "Priority",
+      "sections": [
+        9,
+        11
+      ]
+    },
+    {
+      "name": "Reference",
+      "sections": [
+        12,
+        14
+      ]
+    }
+  ],
   "sections": [
     {
       "type": "intro",
@@ -33,7 +75,7 @@
       "color": "#7B68EE",
       "label": "Part 1 &#183; CVSS 3.1 &#8212; Scoring the Vulnerability Itself",
       "paragraphs": [
-        "Score every finding with the official FIRST CVSS 3.1 calculator: <a href=\"https://www.first.org/cvss/calculator/3.1\" target=\"_blank\" style=\"color:#7B68EE;\">first.org/cvss/calculator/3.1</a>. There are two ways to get a score. <strong style=\"color:#ffffff;\">If the CVE already has one</strong> &#8212; most of your WordPress, Apache, PHP, and dependency findings will &#8212; look it up on the <a href=\"https://nvd.nist.gov\" target=\"_blank\" style=\"color:#7B68EE\">NVD</a> and read its published 3.1 vector, but still understand why each metric was set that way, because you&#8217;ll defend it to the client. {w('If there is no single CVE')} &#8212; default credentials, a former employee&#8217;s account left active, a misconfiguration &#8212; you walk the calculator yourself from the vulnerability&#8217;s real characteristics."
+        "Score every finding with the official FIRST CVSS 3.1 calculator: <a href=\"https://www.first.org/cvss/calculator/3.1\" target=\"_blank\" style=\"color:#7B68EE;\">first.org/cvss/calculator/3.1</a>. There are two ways to get a score. <strong style=\"color:#ffffff;\">If the CVE already has one</strong> &#8212; most of your WordPress, Apache, PHP, and dependency findings will &#8212; look it up on the <a href=\"https://nvd.nist.gov\" target=\"_blank\" style=\"color:#7B68EE\">NVD</a> and read its published 3.1 vector, but still understand why each metric was set that way, because you&#8217;ll defend it to the client. <strong style=\"color:#ffffff;\">If there is no single CVE</strong> &#8212; default credentials, a former employee&#8217;s account left active, a misconfiguration &#8212; you walk the calculator yourself from the vulnerability&#8217;s real characteristics."
       ],
       "tip": "Pitfall: a lot of older CVE entries show a CVSS <strong>2.0</strong> score, which doesn&#8217;t line up with 3.1. Always score on the 3.1 calculator so the whole class is comparable."
     },
@@ -118,7 +160,7 @@
         "A <strong style=\"color:#ffffff;\">moderate CVSS on the crown-jewel asset</strong> is <em>higher</em> business risk than the raw number suggests (MySQL default creds on the customer database).",
         "What&#8217;s reachable from the internet, what data an asset holds, and what breaks if it&#8217;s compromised all move business risk up or down independently of CVSS."
       ],
-      "tip": "Priority isn&#8217;t only about risk &#8212; it&#8217;s about what LoneStar can <em>do</em>. When you sequence remediation, weigh remediation complexity and their real constraints: a 2-person DevOps team (Sarah and Miguel), no staging environment, a zero-downtime customer portal, and a 4-week window before the enterprise review. Lead with quick wins (disable the former-employee account, change the default MySQL password, rotate exposed API keys) so Sarah has something to show Amanda next unit."
+      "tip": "Priority isn&#8217;t only about risk &#8212; it&#8217;s about what LoneStar can <em>do</em>. When you sequence remediation, weigh remediation complexity and their real constraints: a 2-person DevOps team (Sarah and Miguel), no staging environment, a zero-downtime customer portal, and a 4-week window before the enterprise review. Lead with quick wins (disable the former-employee account, change the default MySQL password, rotate exposed API keys) so Sarah has something to show Amanda next module."
     },
     {
       "type": "named_section",
@@ -140,7 +182,7 @@
       "colorRgb": "0, 210, 106",
       "label": "The bar:",
       "icon": "verified",
-      "html": "A report where every finding has a defensible CVSS vector, a differentiated likelihood-and-impact reasoned through LoneStar&#8217;s business, and a priority order that reflects business risk rather than raw CVSS &#8212; that&#8217;s the actual job of a security consultant. That&#8217;s what Lab 5.2 is testing."
+      "html": "A report where every finding has a defensible CVSS vector, a differentiated likelihood-and-impact reasoned through LoneStar&#8217;s business, and a priority order that reflects business risk rather than raw CVSS &#8212; that&#8217;s the actual job of a security consultant. That&#8217;s what EP 5 is testing."
     },
     {
       "type": "named_section",

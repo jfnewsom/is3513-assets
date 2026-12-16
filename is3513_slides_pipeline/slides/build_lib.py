@@ -60,6 +60,24 @@ LAYOUT TO TEMPLATE SOURCE MAPPING (v6 template, 12 source slides)
 
 When the template gains new layouts, add the slide source index to LAYOUT
 and write a new add_*_slide method.
+
+
+GENERATED ART (NEXUS isometric style)
+-------------------------------------
+    from build_lib import DeckBuilder, art
+
+    deck.add_title_slide(..., hero_image=art('lab-1-1'),
+                         hero_alt='A laptop with a virtual machine inside it.')
+    deck.add_concept_slide(..., side_image=art('m1-u1'),
+                           side_alt='Three pillars holding up a shield.')
+
+  art(id) looks for <id>.png in $IS3513_ART_DIR, then <repo>/art/, then
+  <repo>/art/batch1/. Returns None when the file is missing, so a deck still
+  builds before its art exists (the slide just has no image).
+  Images are shrunk to 1000 px (long side) before they go in the deck.
+  hero_image: title slide, lower left, balancing the NEXUS logo on the right.
+  side_image: concept slide, right column inside the card; the lead and
+  bullets narrow to make a plain column (the card heading stays full width).
 """
 import os
 import re
@@ -69,7 +87,7 @@ import sys
 from pathlib import Path
 
 from pptx import Presentation
-from pptx.util import Inches
+from pptx.util import Inches, Emu
 
 # ----- Paths -----
 LIB_DIR = Path(__file__).resolve().parent
@@ -102,6 +120,7 @@ LAYOUT = {
     'module':    10,
     'guide':     11,
     'policy':    12,
+    'table':     11,   # built from the guide slide: callouts removed, a table inserted
 }
 
 # ----- Placeholder text in each template slide (used for surgical replacement) -----
@@ -295,10 +314,201 @@ PNG_X = Inches(0.75)
 PNG_Y = Inches(2.20)
 PNG_W = Inches(11.83)
 
+# ----- Generated art placement (NEXUS isometric style) -----
+# Slide is 13.333 x 7.5 in. All boxes are (x, y, w, h) in inches. The image is
+# scaled to fit inside its box, never stretched or cropped.
+#
+# Title slide (white background): lower left, under the yellow subhead band,
+# left of the centered attribution line and clear of the NEXUS logo (right)
+# and the UTSA logo (bottom center). Balances the NEXUS logo.
+HERO_BOX = (0.40, 4.45, 3.55, 2.45)
+# v8 title slide: full-bleed background (ppt/IS3513_Title_Bg.jpg) above a white
+# footer strip that keeps the UTSA logo. The title band moves to the top and
+# the NEXUS logo is dropped (the shield in the art carries the brand).
+TITLE_BG_DEFAULT = REPO_ROOT / 'ppt' / 'IS3513_Title_Bg.jpg'
+TITLE_BG_ALT = 'Purple shield with a star between a red network on the left and a blue network on the right'
+UT_LOGO_REV = REPO_ROOT / 'ppt' / 'IS3513_UT_Logo_Rev.png'   # reversed (white) UT San Antonio logo
+TITLE_SHIELD_CENTER = 0.469      # shield's vertical centre in IS3513_Title_Bg.jpg, fraction of its height
+TITLE_FOOT = 0.09               # footer strip height, fraction of slide
+TITLE_ATTRIBUTION = 'PROF. JOHN NEWSOM'   # no semester, so decks can be reused without re-rendering
+# Concept slide (dark card): right column inside the card. Text boxes that sit
+# at x=0.75 with the full 11.83 in width are narrowed so they end before it.
+SIDE_BOX = (8.30, 3.07, 4.28, 3.65)   # starts level with the lead paragraph
+SIDE_TEXT_RIGHT = 8.00          # lead and bullets end here when a side image is used
+SIDE_LEAD_TOP = 3.07            # template top of the lead text box
+SIDE_BULLETS_TOP = 3.87         # template top of the bullets text box
+SIDE_BULLETS_DROP = 0.20        # bullets move down this much: the narrowed lead can wrap to a third line
+SIDE_TEXT_MATCH_X = 0.75        # text boxes starting here are the ones narrowed
+SIDE_TEXT_MATCH_W = 11.83
+ART_MAX_PX = 1000               # long side of the copy that goes into a deck
+
+# Where art() looks for <id>.png (first hit wins)
+ART_DIRS = [
+    Path(os.environ['IS3513_ART_DIR']) if os.environ.get('IS3513_ART_DIR') else None,
+    REPO_ROOT.parent / 'art',
+    REPO_ROOT.parent / 'art' / 'batch1',
+]
+
+
+def art(art_id, fallback=None):
+    """Return the path of generated art <art_id>.png, or `fallback` (default
+    None) when it does not exist yet. A None result means "no image": the slide
+    still builds, so a deck can be built before its art is made."""
+    for d in ART_DIRS:
+        if d is None:
+            continue
+        p = Path(d) / f'{art_id}.png'
+        if p.exists():
+            return str(p)
+    if fallback is None:
+        print(f'  note: art "{art_id}" not found; slide built without an image.')
+    return fallback
+
+
+def _shrink(src, dest_dir, max_px=ART_MAX_PX):
+    """Write a copy of `src` no larger than max_px on its long side (alpha
+    kept) into dest_dir and return the copy's path. Full-size art is ~1.3 MB
+    per image and made 28-slide decks too big to copy around; 1000 px looks the
+    same on a slide. The original is never touched."""
+    from PIL import Image
+    src = Path(src)
+    dest_dir = Path(dest_dir)
+    dest_dir.mkdir(parents=True, exist_ok=True)
+    dest = dest_dir / f'{src.stem}_{max_px}.png'
+    if dest.exists() and dest.stat().st_mtime >= src.stat().st_mtime:
+        return str(dest)
+    im = Image.open(src).convert('RGBA')
+    # Trim empty transparent margins so the picture fits its box tightly.
+    bbox = im.getchannel('A').point(lambda a: 255 if a > 8 else 0).getbbox()
+    if bbox:
+        im = im.crop(bbox)
+    scale = max_px / max(im.size)
+    if scale < 1:
+        im = im.resize((round(im.width * scale), round(im.height * scale)), Image.LANCZOS)
+    im.save(dest, optimize=True)
+    return str(dest)
+
+
+def _fit(img_path, box, align='center'):
+    """Return (x, y, w, h) in EMU: the image scaled to fit inside `box`
+    (inches), vertically centered, horizontally left/center/right aligned."""
+    from PIL import Image
+    bx, by, bw, bh = box
+    iw, ih = Image.open(img_path).size
+    s = min(bw / iw, bh / ih)
+    w, h = iw * s, ih * s
+    x = {'left': bx, 'center': bx + (bw - w) / 2, 'right': bx + bw - w}[align]
+    y = by + (bh - h) / 2
+    return Inches(x), Inches(y), Inches(w), Inches(h)
+
 
 # =============================================================================
 # Helpers
 # =============================================================================
+
+def _apply_title_bg(prs, slide, bg_path):
+    """v8 title layout: full-bleed art with the shield centred below the banner, title band
+    moved to the top on one line, attribution in white, NEXUS logo removed.
+    Shapes are found by the template's names (title slide = template slide 1)."""
+    from pptx.util import Pt
+    from pptx.enum.text import PP_ALIGN
+    from pptx.dml.color import RGBColor
+    from PIL import Image
+    W, H = prs.slide_width, prs.slide_height
+    by = {s.name: s for s in slide.shapes}
+    with Image.open(bg_path) as im:
+        iw, ih = im.size
+    scaled_h = int(W * ih / iw)
+    # Centre the shield between the bottom of the yellow banner and the bottom
+    # of the slide. The art runs to the slide bottom (the logo may overlap it);
+    # the space above it is the black slide background.
+    banner_bottom = int(H * (0.05 + 0.12 + 0.065))
+    target_center = (banner_bottom + H) / 2
+    top = int(target_center - TITLE_SHIELD_CENTER * scaled_h)
+    pic = slide.shapes.add_picture(str(bg_path), 0, top, W, scaled_h)
+    pic.name = 'Title background'
+    pic._element.nvPicPr.cNvPr.set('descr', TITLE_BG_ALT)
+    if top + scaled_h > H:                      # trim what runs past the bottom
+        pic.crop_bottom = (top + scaled_h - H) / scaled_h
+        pic.height = H - top
+    tree = slide.shapes._spTree                 # behind everything but the white slide rectangle
+    tree.remove(pic._element)
+    tree.insert(3, pic._element)
+    x0, y0 = int(W * 0.03), int(H * 0.05)
+    block_w, band_h, sub_h = int(W * 0.16), int(H * 0.12), int(H * 0.065)
+    full_w = int(W * 0.94)
+    def place(shape, l, t, w, h):
+        shape.left, shape.top, shape.width, shape.height = l, t, w, h
+    place(by['Rectangle 2'], x0, y0, block_w, band_h)
+    place(by['Rectangle 3'], x0 + block_w, y0, full_w - block_w, band_h)
+    place(by['Rectangle 4'], x0, y0 + band_h, full_w, sub_h)
+    by['Rectangle 5'].left, by['Rectangle 5'].top, by['Rectangle 5'].height = x0, y0 + band_h, sub_h
+    for name, pt in (('Rectangle 2', 40), ('Rectangle 3', 36)):
+        for para in by[name].text_frame.paragraphs:
+            for r in para.runs:
+                r.font.size = Pt(pt)
+    attr = by['TextBox 6']
+    place(attr, x0, int(H * 0.935), int(W * 0.30), int(H * 0.04))     # bottom left, level with the logo
+    for para in attr.text_frame.paragraphs:
+        para.alignment = PP_ALIGN.LEFT
+        for r in para.runs:
+            r.font.color.rgb = RGBColor(255, 255, 255)
+            r.font.size = Pt(14)
+    logo = by.get('Picture 7')                  # NEXUS logo
+    if logo is not None:
+        logo._element.getparent().remove(logo._element)
+
+
+# v8 text sizes (pt) by template shape top (in) and left (in). The v7 sizes were
+# too small to read on a recorded video; these are the larger set.
+SIZE_RULES = {
+    'concept': {2.44: 30, 3.07: 18, 3.87: 20},
+    'two_col': {2.42: 24, 3.07: 18},
+    # lead and bullets beside a side image: the column is 7.25 in wide, so 20 pt bullets wrap and overflow the card
+    'concept_side': {3.07: 16, 3.87: 16},
+}
+
+
+def _apply_text_sizes(slide, kind):
+    from pptx.util import Pt
+    rules = SIZE_RULES[kind]
+    for shp in slide.shapes:
+        if not shp.has_text_frame or not shp.text_frame.text.strip():
+            continue
+        top = round(shp.top / 914400, 2)
+        pt = None
+        for t, size in rules.items():
+            if abs(top - t) < 0.03:
+                pt = size
+        if pt is None:
+            continue
+        for para in shp.text_frame.paragraphs:
+            for r in para.runs:
+                r.font.size = Pt(pt)
+
+
+def _apply_footer(prs, slide):
+    """v8 footer on every slide: black background, reversed UT San Antonio logo.
+    The slide's full-size 'Rectangle 1' is the background; the old dark logo is
+    the picture sitting in the bottom strip."""
+    from pptx.dml.color import RGBColor
+    W, H = prs.slide_width, prs.slide_height
+    for shp in list(slide.shapes):
+        if shp.name == 'Rectangle 1' and shp.width >= W * 0.99 and shp.height >= H * 0.99:
+            shp.fill.solid()
+            shp.fill.fore_color.rgb = RGBColor(0, 0, 0)
+        elif shp.shape_type == 13 and shp.top > H * 0.9:      # old footer logo
+            shp._element.getparent().remove(shp._element)
+    if UT_LOGO_REV.exists():
+        from PIL import Image
+        with Image.open(UT_LOGO_REV) as im:
+            iw, ih = im.size
+        h = int(H * 0.044)
+        w = int(h * iw / ih)
+        pic = slide.shapes.add_picture(str(UT_LOGO_REV), int((W - w) / 2), int(H * 0.955 - h / 2), w, h)
+        pic.name = 'UT San Antonio logo'
+        pic._element.nvPicPr.cNvPr.set('descr', 'UT San Antonio')
+
 
 def _xml_escape(s):
     return s.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
@@ -436,13 +646,39 @@ class DeckBuilder:
         self.work.mkdir(parents=True)
 
         # Unpack the template
-        self._run([sys.executable, str(UNPACK), str(self.template), str(self.work / 'unpacked')])
+        self._unpack(self.template, self.work / 'unpacked')
         self.unpacked = self.work / 'unpacked'
         self.slides_dir = self.unpacked / 'ppt' / 'slides'
 
         # Track new slides and pending PNG inserts / notes
         # Each slide entry: {'xml_file': 'slide36.xml', 'notes': '<text>', 'png': <png path or None>}
         self.slides = []
+
+    # ----- unpack / pack -----
+    # The pptx skill used to ship office/unpack.py and office/pack.py. Newer
+    # versions of the skill do not, so fall back to plain zip handling. A .pptx
+    # is a zip; [Content_Types].xml must be the first entry when repacking.
+    def _unpack(self, pptx, dest):
+        if UNPACK.exists():
+            self._run([sys.executable, str(UNPACK), str(pptx), str(dest)])
+            return
+        import zipfile
+        with zipfile.ZipFile(pptx) as z:
+            z.extractall(dest)
+
+    def _pack(self, src_dir, out_pptx):
+        if PACK.exists():
+            self._run([sys.executable, str(PACK), str(src_dir), str(out_pptx),
+                       '--original', str(self.template)])
+            return
+        import zipfile
+        src_dir = Path(src_dir)
+        files = [p for p in src_dir.rglob('*') if p.is_file()]
+        files.sort(key=lambda p: (p.relative_to(src_dir).as_posix() != '[Content_Types].xml',
+                                  p.relative_to(src_dir).as_posix()))
+        with zipfile.ZipFile(out_pptx, 'w', zipfile.ZIP_DEFLATED) as z:
+            for p in files:
+                z.write(p, p.relative_to(src_dir).as_posix())
 
     # ----- subprocess helper -----
     def _run(self, cmd):
@@ -455,7 +691,7 @@ class DeckBuilder:
     def _duplicate(self, layout_key):
         source_slide = f'slide{LAYOUT[layout_key]}.xml'
         out = self._run([sys.executable, str(ADD_SLIDE), str(self.unpacked), source_slide])
-        m = re.search(r'Created (slide\d+\.xml)', out)
+        m = re.search(r'Created (?:ppt/slides/)?(slide\d+\.xml)', out)
         if not m:
             raise RuntimeError(f'Could not parse add_slide output:\n{out}')
         return m.group(1)
@@ -466,14 +702,41 @@ class DeckBuilder:
     def _write(self, slide_filename, xml):
         (self.slides_dir / slide_filename).write_text(xml)
 
+    def _image_spec(self, path, alt, box, align):
+        """Shrink `path` to a deck-size copy and return a one-item list of
+        (file, x, y, w, h, alt) in EMU for save() to place; [] when no image."""
+        if not path:
+            return []
+        if not Path(path).exists():
+            raise FileNotFoundError(f'Image not found: {path}')
+        if not alt:
+            print(f'  warning: {Path(path).name} has no alt text; add side_alt=/hero_alt=.')
+        small = _shrink(path, self.work / 'art_small')
+        x, y, w, h = _fit(small, box, align)
+        return [(small, x, y, w, h, alt)]
+
     # =========================================================================
     # Slide builders (one per layout)
     # =========================================================================
 
-    def add_title_slide(self, course_id, course_name, subtitle, attribution=None, notes=''):
-        """Title slide. course_id (large block) + course_name + subtitle + attribution line."""
+    def add_title_slide(self, course_id, course_name, subtitle, attribution=None, notes='',
+                        hero_image=None, hero_alt='', bg_image='default'):
+        """Title slide. course_id (large block) + course_name + subtitle + attribution line.
+
+        hero_image (path, optional): generated opener art, placed lower left
+        (HERO_BOX). Pass art('<id>'); None means no image. hero_alt is the
+        alt text a screen reader announces.
+        """
+        # bg_image: 'default' = the v8 full-bleed title art; a path = other art;
+        # None = the old white v7 layout (hero_image applies only there).
+        if bg_image == 'default':
+            bg_image = TITLE_BG_DEFAULT if (TITLE_BG_DEFAULT.exists() and not hero_image) else None
+        if bg_image and not Path(bg_image).exists():
+            raise FileNotFoundError(f'Title background not found: {bg_image}')
+        if bg_image and hero_image:
+            raise ValueError('bg_image and hero_image cannot be combined.')
         if attribution is None:
-            attribution = PH['title']['attribution']
+            attribution = TITLE_ATTRIBUTION if bg_image else PH['title']['attribution']
         fn = self._duplicate('title')
         xml = self._read(fn)
         # Note: course_id placeholder is 'IS3513'; if course_id matches, the replacement
@@ -483,10 +746,13 @@ class DeckBuilder:
         xml = _replace_text(xml, PH['title']['subtitle'],    subtitle)
         xml = _replace_text(xml, PH['title']['attribution'], attribution)
         self._write(fn, xml)
-        self.slides.append({'xml_file': fn, 'notes': notes, 'png': None, 'is_png_slide': False})
+        self.slides.append({'xml_file': fn, 'notes': notes, 'png': None, 'is_png_slide': False,
+                            'title_bg': str(bg_image) if bg_image else None,
+                            'images': self._image_spec(hero_image, hero_alt, HERO_BOX, 'left')})
 
     def add_concept_slide(self, kicker, title, subhead, section_kicker,
-                          card_heading, lead, bullets, extra_bullet=None, notes=''):
+                          card_heading, lead, bullets, extra_bullet=None, notes='',
+                          side_image=None, side_alt=''):
         """Concept slide: header keyword + title + yellow subhead + card with
         kicker/heading/lead and 4 bullets.
 
@@ -497,10 +763,19 @@ class DeckBuilder:
         into the bullet text-body after the standard 4. Use this sparingly and
         only when none of the 5 items can be cut without losing meaning. The
         per-deck script should comment on why the exception applies.
+
+        side_image (path, optional): generated art in a right-hand column
+        inside the card (SIDE_BOX), beside the lead and bullets. Those two text
+        boxes narrow to make a plain column (the card heading stays full
+        width), so keep the lead and bullets a little tighter, and do not use
+        side_image together with extra_bullet (five bullets will not fit). Pass art('<id>'); None means no image and the slide
+        keeps its full width. side_alt is the alt text.
         """
         if len(bullets) > 4:
             raise ValueError(f'Concept slide accepts up to 4 standard bullets, got {len(bullets)}. '
                              f'For a 5th item, use extra_bullet=...')
+        if side_image and extra_bullet:
+            raise ValueError('side_image and extra_bullet cannot be combined: five bullets do not fit the narrowed column.')
         bullets = list(bullets) + [''] * (4 - len(bullets))
 
         fn = self._duplicate('concept')
@@ -520,7 +795,9 @@ class DeckBuilder:
         for ph, bullet in zip(PH['concept']['bullets'], bullets):
             xml = _replace_text(xml, ph, bullet)
         self._write(fn, xml)
-        self.slides.append({'xml_file': fn, 'notes': notes, 'png': None, 'is_png_slide': False})
+        images = self._image_spec(side_image, side_alt, SIDE_BOX, 'right')
+        self.slides.append({'xml_file': fn, 'notes': notes, 'png': None, 'is_png_slide': False,
+                            'images': images, 'narrow_text': bool(images), 'size_kind': 'concept'})
 
     def add_two_column_slide(self, kicker, title, subhead,
                               left_kicker, left_heading, left_bullets,
@@ -545,7 +822,7 @@ class DeckBuilder:
         for ph, b in zip(PH['two_col']['right_bullets'], right_bullets):
             xml = _replace_text(xml, ph, b)
         self._write(fn, xml)
-        self.slides.append({'xml_file': fn, 'notes': notes, 'png': None, 'is_png_slide': False})
+        self.slides.append({'xml_file': fn, 'notes': notes, 'png': None, 'is_png_slide': False, 'size_kind': 'two_col'})
 
     def add_intro_slide(self, kicker, title, subhead, role_kicker, name,
                         tagline, facts, pullquote, notes=''):
@@ -718,6 +995,66 @@ class DeckBuilder:
         self._write(fn, xml)
         self.slides.append({'xml_file': fn, 'notes': notes, 'png': None, 'is_png_slide': False})
 
+    def add_table_slide(self, kicker, title, subhead, columns, rows, total=None, notes=''):
+        """Table slide, styled like the lab-page Time Guide table.
+        columns: (first_header, second_header). rows: list of (first, second) tuples.
+        total: optional (first, second) closing row in the accent colour.
+        Built from the guide slide: the three callouts (shape ids 10-24) are removed
+        and a native table is placed in the content panel."""
+        if len(columns) != 2:
+            raise ValueError('Table slide takes exactly 2 columns.')
+        if not 1 <= len(rows) <= 13:
+            raise ValueError(f'Table slide takes 1 to 13 rows, got {len(rows)}.')
+        fn = self._duplicate('table')
+        xml = self._read(fn)
+        xml = _replace_text(xml, PH['guide']['kicker'],  kicker)
+        xml = _replace_text(xml, PH['guide']['title'],   title)
+        xml = _replace_text(xml, PH['guide']['subhead'], subhead)
+        # drop the callout shapes (ids 10..24)
+        for sid in range(10, 25):
+            xml = re.sub(r'<p:sp><p:nvSpPr><p:cNvPr id="%d" .*?</p:sp>' % sid, '', xml, count=1, flags=re.S)
+        X, Y, W = 685800, 1938528, 10820095
+        c1 = int(W * 0.46) if max(len(r[0]) for r in rows) > 22 else int(W * 0.30)
+        c2 = W - c1
+        n = len(rows) + (1 if total else 0)
+        dense = n > 9          # 10+ rows: smaller type and tighter cells so the table stays inside the card
+        hdr_h = 340000 if dense else 457200
+        row_h = min(594360, int((4005072 - hdr_h) / n))
+        sz, mar = (1050, 30000) if dense else (1400, 91440)
+
+        def cell(text, color, bold, fill, align='l', bottom='2A2F3E', size=None, font='Roboto Medium'):
+            size = size or sz
+            b = '1' if bold else '0'
+            fill_xml = f'<a:solidFill><a:srgbClr val="{fill}"/></a:solidFill>' if fill else '<a:noFill/>'
+            border = (f'<a:lnB w="12700"><a:solidFill><a:srgbClr val="{bottom}"/></a:solidFill></a:lnB>'
+                      if bottom else '<a:lnB w="0"><a:noFill/></a:lnB>')
+            return ('<a:tc><a:txBody><a:bodyPr/><a:lstStyle/><a:p><a:pPr algn="%s"/>'
+                    '<a:r><a:rPr lang="en-US" sz="%d" b="%s" dirty="0"><a:solidFill><a:srgbClr val="%s"/></a:solidFill>'
+                    '<a:latin typeface="%s"/></a:rPr><a:t>%s</a:t></a:r></a:p></a:txBody>'
+                    '<a:tcPr marL="190500" marR="190500" marT="%d" marB="%d" anchor="ctr">'
+                    '<a:lnL w="0"><a:noFill/></a:lnL><a:lnR w="0"><a:noFill/></a:lnR><a:lnT w="0"><a:noFill/></a:lnT>%s%s</a:tcPr></a:tc>'
+                    % (align, size, b, color, font, _xml_escape(text), mar, mar, border, fill_xml))
+        trs = [f'<a:tr h="{hdr_h}">' + cell(columns[0], 'FFFFFF', True, '1A1F2E', font='Roboto Black', bottom=None)
+               + cell(columns[1], 'FFFFFF', True, '1A1F2E', font='Roboto Black', bottom=None) + '</a:tr>']
+        for a, b in rows:
+            trs.append(f'<a:tr h="{row_h}">' + cell(a, 'FFFFFF', True, None, font='Roboto Black')
+                       + cell(b, 'B0B8C4', False, None) + '</a:tr>')
+        if total:
+            trs.append(f'<a:tr h="{row_h}">' + cell(total[0], 'FF9F1C', True, '1A1F2E', bottom=None, font='Roboto Black')
+                       + cell(total[1], 'FF9F1C', True, '1A1F2E', bottom=None, font='Roboto Black') + '</a:tr>')
+        tbl = ('<p:graphicFrame><p:nvGraphicFramePr><p:cNvPr id="30" name="Table 29"/><p:cNvGraphicFramePr><a:graphicFrameLocks noGrp="1"/></p:cNvGraphicFramePr><p:nvPr/></p:nvGraphicFramePr>'
+               f'<p:xfrm><a:off x="{X}" y="{Y}"/><a:ext cx="{W}" cy="{hdr_h + row_h * n}"/></p:xfrm>'
+               '<a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/table"><a:tbl><a:tblPr firstRow="1"/>'
+               f'<a:tblGrid><a:gridCol w="{c1}"/><a:gridCol w="{c2}"/></a:tblGrid>' + ''.join(trs) +
+               '</a:tbl></a:graphicData></a:graphic></p:graphicFrame>')
+        # insert before the footer picture so it sits above the panel
+        if '<p:pic>' in xml:
+            xml = xml.replace('<p:pic>', tbl + '<p:pic>', 1)
+        else:
+            xml = xml.replace('</p:spTree>', tbl + '</p:spTree>', 1)
+        self._write(fn, xml)
+        self.slides.append({'xml_file': fn, 'notes': notes, 'png': None, 'is_png_slide': False})
+
     def add_policy_slide(self, kicker, title, subhead, rules_kicker, rules, notes=''):
         """Four numbered rules. rules: list of exactly 4 (title, body) tuples.
         Rule numbers ('1'..'4') stay as-is in the template."""
@@ -767,8 +1104,7 @@ class DeckBuilder:
         self._run([sys.executable, str(CLEAN), str(self.unpacked)])
 
         intermediate = self.work / '_intermediate.pptx'
-        self._run([sys.executable, str(PACK), str(self.unpacked), str(intermediate),
-                   '--original', str(self.template)])
+        self._pack(self.unpacked, intermediate)
 
         # 3) Open with python-pptx; add PNGs (if any future PNG slide types) and notes
         prs = Presentation(str(intermediate))
@@ -780,6 +1116,33 @@ class DeckBuilder:
         for slide, spec in zip(prs.slides, self.slides):
             if spec['is_png_slide'] and spec['png']:
                 slide.shapes.add_picture(spec['png'], PNG_X, PNG_Y, width=PNG_W)
+            _apply_footer(prs, slide)
+            if spec.get('title_bg'):
+                _apply_title_bg(prs, slide, spec['title_bg'])
+            if spec.get('size_kind'):
+                _apply_text_sizes(slide, spec['size_kind'])
+                if spec.get('narrow_text'):
+                    _apply_text_sizes(slide, 'concept_side')
+            if spec.get('narrow_text'):
+                # Make room for the side image: narrow the full-width text
+                # boxes (found by geometry, so no dependence on shape names).
+                # The section kicker and card heading stay full width (headings
+                # are long sentences); only the lead and bullets make the column.
+                for shp in slide.shapes:
+                    if not (shp.has_text_frame
+                            and abs(shp.left - Inches(SIDE_TEXT_MATCH_X)) < Inches(0.02)
+                            and abs(shp.width - Inches(SIDE_TEXT_MATCH_W)) < Inches(0.02)):
+                        continue
+                    if abs(shp.top - Inches(SIDE_LEAD_TOP)) < Inches(0.02):
+                        shp.width = Inches(SIDE_TEXT_RIGHT - SIDE_TEXT_MATCH_X)
+                    elif abs(shp.top - Inches(SIDE_BULLETS_TOP)) < Inches(0.02):
+                        shp.width = Inches(SIDE_TEXT_RIGHT - SIDE_TEXT_MATCH_X)
+                        shp.top = shp.top + Inches(SIDE_BULLETS_DROP)
+                        shp.height = shp.height - Inches(SIDE_BULLETS_DROP)
+            for (img, x, y, w, h, alt) in spec.get('images', []):
+                pic = slide.shapes.add_picture(img, x, y, width=w, height=h)
+                pic.name = 'NEXUS art'
+                pic._element.nvPicPr.cNvPr.set('descr', alt or '')
             if spec['notes']:
                 slide.notes_slide.notes_text_frame.text = spec['notes']
 
@@ -789,4 +1152,5 @@ class DeckBuilder:
         print(f'Saved: {output_path}')
         print(f'  {len(self.slides)} slides, '
               f'{sum(1 for s in self.slides if s["png"])} PNGs, '
+              f'{sum(len(s.get("images", [])) for s in self.slides)} art images, '
               f'{sum(1 for s in self.slides if s["notes"])} notes pages.')

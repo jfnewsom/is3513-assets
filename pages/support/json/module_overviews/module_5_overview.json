@@ -1,8 +1,13 @@
 {
   "type": "module_overview",
+  "layout": "tabs",
   "module": 5,
   "title": "Infrastructure, Risk & Resilience",
   "accentColor": "#7B68EE",
+  "heroImage": {
+    "src": "art/web/pg-module-5.webp",
+    "alt": "A power substation with a backup generator and battery bank under an open-sided canopy, with a storm cloud overhead."
+  },
   "units": "2 Labs",
   "chapters": "10 & 20",
   "client": "LoneStar DevOps",
@@ -23,9 +28,9 @@
       "badgeColor": "#00D26A"
     },
     {
-      "unitLabel": "LAB 5.2",
+      "unitLabel": "EP 5",
       "type": "engagement",
-      "labTitle": "Lab 5.2: Risk & Vulnerability Assessment Report",
+      "labTitle": "Module 5 Engagement Packet: Risk & Vulnerability Assessment Report",
       "labDesc": "Compile findings into a professional Engagement Packet. Executive summary for Amanda Nguyen (investors), technical runbook and remediation roadmap for Sarah Martinez.",
       "badgeLabel": "Client Billable",
       "badgeColor": "#7B68EE"
@@ -71,5 +76,9 @@
   "readings": [
     10,
     20
-  ]
+  ],
+  "engagementFraming": {
+    "label": "One Engagement, Two Graded Parts",
+    "body": "Module 5 is a single engagement for LoneStar DevOps, delivered in two parts that are each graded on their own: Lab 5.1 and EP 5. Lab 5.1 is your Training Lab, where you do the hands-on work and capture your screenshots. EP 5 is your Engagement Packet, where you compile that evidence into one client report. Your lab screenshots are not only for the lab grade. They are what your EP is built from, so capture them carefully as you go."
+  }
 }

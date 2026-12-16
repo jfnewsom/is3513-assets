@@ -1,11 +1,39 @@
 {
   "type": "support_page",
+  "layout": "tabs",
   "title": "Grading Info – IS3513",
   "htmlTitle": "Grading Info – IS3513",
   "accentColor": "#4169E1",
   "headerKeyword": "grading",
   "headerSecondary": "info",
   "headerSubtitle": "How Your Work Is Evaluated",
+  "heroImage": {
+    "src": "art/web/pg-grading-info.webp",
+    "alt": "A large dial gauge with orange, blue, and green segments beside a stack of graded papers with check marks and a pencil."
+  },
+  "tabs": [
+    {
+      "name": "Overview",
+      "sections": [
+        0,
+        1
+      ]
+    },
+    {
+      "name": "EP Grading",
+      "sections": [
+        2,
+        4
+      ]
+    },
+    {
+      "name": "Drops & Late",
+      "sections": [
+        5,
+        7
+      ]
+    }
+  ],
   "sections": [
     {
       "type": "intro",
@@ -16,7 +44,7 @@
       "color": "#4169E1",
       "label": "Category Weights",
       "paragraphs": [
-        "<table style=\"width:100%;border-collapse:collapse;font-size:14px;\"><thead><tr><th style=\"color:#4169E1;text-align:left;padding:8px 12px;border-bottom:2px solid #4169E1;\">Category</th><th style=\"color:#4169E1;text-align:left;padding:8px 12px;border-bottom:2px solid #4169E1;\">Weight</th><th style=\"color:#4169E1;text-align:left;padding:8px 12px;border-bottom:2px solid #4169E1;\">Components</th></tr></thead><tbody><tr><td style=\"color:#ffffff;padding:8px 12px;border-bottom:1px solid #1e2535;font-weight:600;\">Foundation Labs</td><td style=\"color:#00D26A;padding:8px 12px;border-bottom:1px solid #1e2535;font-weight:600;\">30%</td><td style=\"color:#B0B8C4;padding:8px 12px;border-bottom:1px solid #1e2535;\">10 Foundation Labs (quiz-verified)</td></tr><tr><td style=\"color:#ffffff;padding:8px 12px;border-bottom:1px solid #1e2535;font-weight:600;\">Engagement Packets</td><td style=\"color:#00D26A;padding:8px 12px;border-bottom:1px solid #1e2535;font-weight:600;\">45%</td><td style=\"color:#B0B8C4;padding:8px 12px;border-bottom:1px solid #1e2535;\">5 Engagement Packets (Lab X.3, manually graded)</td></tr><tr><td style=\"color:#ffffff;padding:8px 12px;font-weight:600;\">Module Exams</td><td style=\"color:#00D26A;padding:8px 12px;font-weight:600;\">25%</td><td style=\"color:#B0B8C4;padding:8px 12px;\">End-of-module exams (5 total)</td></tr></tbody></table>"
+        "<table style=\"width:100%;border-collapse:collapse;font-size:14px;\"><thead><tr><th style=\"color:#4169E1;text-align:left;padding:8px 12px;border-bottom:2px solid #4169E1;\">Category</th><th style=\"color:#4169E1;text-align:left;padding:8px 12px;border-bottom:2px solid #4169E1;\">Weight</th><th style=\"color:#4169E1;text-align:left;padding:8px 12px;border-bottom:2px solid #4169E1;\">Components</th></tr></thead><tbody><tr><td style=\"color:#ffffff;padding:8px 12px;border-bottom:1px solid #1e2535;font-weight:600;\">Training Labs</td><td style=\"color:#00D26A;padding:8px 12px;border-bottom:1px solid #1e2535;font-weight:600;\">30%</td><td style=\"color:#B0B8C4;padding:8px 12px;border-bottom:1px solid #1e2535;\">10 Training Labs (quiz-verified)</td></tr><tr><td style=\"color:#ffffff;padding:8px 12px;border-bottom:1px solid #1e2535;font-weight:600;\">Engagement Packets</td><td style=\"color:#00D26A;padding:8px 12px;border-bottom:1px solid #1e2535;font-weight:600;\">45%</td><td style=\"color:#B0B8C4;padding:8px 12px;border-bottom:1px solid #1e2535;\">5 Engagement Packets (manually graded)</td></tr><tr><td style=\"color:#ffffff;padding:8px 12px;font-weight:600;\">Module Exams</td><td style=\"color:#00D26A;padding:8px 12px;font-weight:600;\">25%</td><td style=\"color:#B0B8C4;padding:8px 12px;\">End-of-module exams (5 total)</td></tr></tbody></table>"
       ]
     },
     {
@@ -26,7 +54,7 @@
       "paragraphs": [
         "Your Engagement Packet is graded across two parts, weighted 40/60. Each section has its own sub-weight and is graded on a qualitative scale specific to that section. See the published Grading Standard for the full per-section level descriptors.",
         "<strong style=\"color:#ffffff;\">Part I &#8212; Internal Packet (40%)</strong>",
-        "<table style=\"width:100%;border-collapse:collapse;font-size:14px;\"><thead><tr><th style=\"color:#7B68EE;text-align:left;padding:8px 12px;border-bottom:2px solid #7B68EE;\">Section</th><th style=\"color:#7B68EE;text-align:left;padding:8px 12px;border-bottom:2px solid #7B68EE;\">Weight</th><th style=\"color:#7B68EE;text-align:left;padding:8px 12px;border-bottom:2px solid #7B68EE;\">What We Evaluate</th></tr></thead><tbody><tr><td style=\"color:#ffffff;padding:8px 12px;border-bottom:1px solid #1e2535;font-weight:600;\">Timesheet</td><td style=\"color:#00D26A;padding:8px 12px;border-bottom:1px solid #1e2535;font-weight:600;\">5%</td><td style=\"color:#B0B8C4;padding:8px 12px;border-bottom:1px solid #1e2535;\">Hours by unit, split internal training vs. client billable, justified, aligned with screenshot timestamps.</td></tr><tr><td style=\"color:#ffffff;padding:8px 12px;border-bottom:1px solid #1e2535;font-weight:600;\">Runbook</td><td style=\"color:#00D26A;padding:8px 12px;border-bottom:1px solid #1e2535;font-weight:600;\">20%</td><td style=\"color:#B0B8C4;padding:8px 12px;border-bottom:1px solid #1e2535;\">Man-page style per-tool entries. Could the next analyst reproduce your engagement from this alone?</td></tr><tr><td style=\"color:#ffffff;padding:8px 12px;font-weight:600;\">Analyst Reflection</td><td style=\"color:#00D26A;padding:8px 12px;font-weight:600;\">15%</td><td style=\"color:#B0B8C4;padding:8px 12px;\">Honest, specific reflection. AI usage disclosed and validated, or N/A if not used.</td></tr></tbody></table>",
+        "<table style=\"width:100%;border-collapse:collapse;font-size:14px;\"><thead><tr><th style=\"color:#7B68EE;text-align:left;padding:8px 12px;border-bottom:2px solid #7B68EE;\">Section</th><th style=\"color:#7B68EE;text-align:left;padding:8px 12px;border-bottom:2px solid #7B68EE;\">Weight</th><th style=\"color:#7B68EE;text-align:left;padding:8px 12px;border-bottom:2px solid #7B68EE;\">What We Evaluate</th></tr></thead><tbody><tr><td style=\"color:#ffffff;padding:8px 12px;border-bottom:1px solid #1e2535;font-weight:600;\">Timesheet</td><td style=\"color:#00D26A;padding:8px 12px;border-bottom:1px solid #1e2535;font-weight:600;\">5%</td><td style=\"color:#B0B8C4;padding:8px 12px;border-bottom:1px solid #1e2535;\">Hours by Training Lab and Engagement Packet, split internal training vs. client billable, justified, aligned with screenshot timestamps.</td></tr><tr><td style=\"color:#ffffff;padding:8px 12px;border-bottom:1px solid #1e2535;font-weight:600;\">Runbook</td><td style=\"color:#00D26A;padding:8px 12px;border-bottom:1px solid #1e2535;font-weight:600;\">20%</td><td style=\"color:#B0B8C4;padding:8px 12px;border-bottom:1px solid #1e2535;\">Man-page style per-tool entries. Could the next analyst reproduce your engagement from this alone?</td></tr><tr><td style=\"color:#ffffff;padding:8px 12px;font-weight:600;\">Analyst Reflection</td><td style=\"color:#00D26A;padding:8px 12px;font-weight:600;\">15%</td><td style=\"color:#B0B8C4;padding:8px 12px;\">Honest, specific reflection. AI usage disclosed and validated, or N/A if not used.</td></tr></tbody></table>",
         "<strong style=\"color:#ffffff;\">Part II &#8212; Client Deliverable (60%)</strong>",
         "<table style=\"width:100%;border-collapse:collapse;font-size:14px;\"><thead><tr><th style=\"color:#7B68EE;text-align:left;padding:8px 12px;border-bottom:2px solid #7B68EE;\">Section</th><th style=\"color:#7B68EE;text-align:left;padding:8px 12px;border-bottom:2px solid #7B68EE;\">Weight</th><th style=\"color:#7B68EE;text-align:left;padding:8px 12px;border-bottom:2px solid #7B68EE;\">What We Evaluate</th></tr></thead><tbody><tr><td style=\"color:#ffffff;padding:8px 12px;border-bottom:1px solid #1e2535;font-weight:600;\">Executive Summary</td><td style=\"color:#00D26A;padding:8px 12px;border-bottom:1px solid #1e2535;font-weight:600;\">12%</td><td style=\"color:#B0B8C4;padding:8px 12px;border-bottom:1px solid #1e2535;\">One page max. Risk posture, severity counts, top recommendations with business framing.</td></tr><tr><td style=\"color:#ffffff;padding:8px 12px;border-bottom:1px solid #1e2535;font-weight:600;\">Methodology</td><td style=\"color:#00D26A;padding:8px 12px;border-bottom:1px solid #1e2535;font-weight:600;\">7%</td><td style=\"color:#B0B8C4;padding:8px 12px;border-bottom:1px solid #1e2535;\">Brief client-facing narrative of your engagement approach.</td></tr><tr><td style=\"color:#ffffff;padding:8px 12px;border-bottom:1px solid #1e2535;font-weight:600;\">Findings</td><td style=\"color:#00D26A;padding:8px 12px;border-bottom:1px solid #1e2535;font-weight:600;\">22%</td><td style=\"color:#B0B8C4;padding:8px 12px;border-bottom:1px solid #1e2535;\">Numbered, severity-rated, evidence-backed findings ordered by severity.</td></tr><tr><td style=\"color:#ffffff;padding:8px 12px;border-bottom:1px solid #1e2535;font-weight:600;\">Risk Analysis</td><td style=\"color:#00D26A;padding:8px 12px;border-bottom:1px solid #1e2535;font-weight:600;\">11%</td><td style=\"color:#B0B8C4;padding:8px 12px;border-bottom:1px solid #1e2535;\">Per-finding likelihood and impact, reasoned through the client&#8217;s business context.</td></tr><tr><td style=\"color:#ffffff;padding:8px 12px;font-weight:600;\">Recommendations</td><td style=\"color:#00D26A;padding:8px 12px;font-weight:600;\">8%</td><td style=\"color:#B0B8C4;padding:8px 12px;\">Prioritized &#8212; Monday-morning fixes vs. next-quarter budget items.</td></tr></tbody></table>",
         "<em style=\"color:#B0B8C4;\">Cover Page, Table of Contents, and Appendix are mechanical requirements &#8212; they are either present or not, and their absence is handled in the Documentation Deductions section below.</em>"
@@ -40,7 +68,7 @@
         "label": "Documentation Deductions (Tier 2)",
         "items": [
           "<strong style=\"color:#E63946;\">&#8722;5%</strong> per missing reference (10 required, each cited in-text)",
-          "<strong style=\"color:#E63946;\">&#8722;2.5%</strong> per silently-absent required capture &#8212; every numbered screenshot callout in your module&#8217;s labs is individually required",
+          "<strong style=\"color:#E63946;\">&#8722;2.5%</strong> per qualifying screenshot short of 20 (20 qualifying screenshots per module earns full credit)",
           "<strong style=\"color:#E63946;\">&#8722;20%</strong> if the Appendix is missing",
           "<strong style=\"color:#E63946;\">&#8722;10%</strong> if the Executive Summary exceeds one page",
           "<strong style=\"color:#E63946;\">&#8722;5%</strong> if the Cover Page is missing",
@@ -53,7 +81,7 @@
         "color": "#00D26A",
         "label": "Drop Policies",
         "items": [
-          "<strong style=\"color:#ffffff;\">1</strong> Foundation Lab grade dropped (lowest of 10)",
+          "<strong style=\"color:#ffffff;\">1</strong> Training Lab grade dropped (lowest of 10)",
           "<em style=\"color:#B0B8C4;\">Lab 1.0 and Lab 1.1 are technically droppable, but in practice they aren’t. Lab 1.0 sets up the document mechanics every Engagement Packet depends on, and every lab after 1.1 needs your Kali VM running. Save your drop for a lab that doesn’t gate everything that follows it.</em>",
           "<strong style=\"color:#ffffff;\">1</strong> Engagement Packet grade dropped (lowest of 5)",
           "<strong style=\"color:#ffffff;\">1</strong> Module Exam grade dropped (lowest of 5)"

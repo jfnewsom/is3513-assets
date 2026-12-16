@@ -7,10 +7,13 @@
   "chapters": [
    "Chapter 10: Infrastructure Security",
    "Chapter 20: Risk Management"
-  ]
+  ],
+  "layout": "tabs",
+  "heroImage": {"src": "art/web/ep-5.webp", "alt": "Two analysts presenting a color-coded risk grid on the wall of a conference room with a meeting table."},
+  "showModuleBanner": true
  },
  "intro": {
-  "overview": "Culmination of the two-unit LoneStar DevOps assessment. Amanda Nguyen presents to Longhorn Ventures in one unit; needs an investor-ready report. Sarah Martinez needs a technical roadmap her team can actually implement. You have everything you need from Lab 5.1. This unit is about assembling it into a professional deliverable that serves both audiences.",
+  "overview": "Culmination of the two-part LoneStar DevOps assessment. Amanda Nguyen presents to Longhorn Ventures in a week; needs an investor-ready report. Sarah Martinez needs a technical roadmap her team can actually implement. You have everything you need from Lab 5.1. This packet is about assembling it into a professional deliverable that serves both audiences.",
   "objectives": [
    "Compile vulnerability findings and risk analysis from Lab 5.1 into a cohesive report",
    "Write an executive summary suitable for investor presentation",
@@ -53,7 +56,7 @@
    {
     "type": "warning",
     "title": "Minimum Requirements",
-    "body": "10+ references required. Man pages, RFCs, CVE entries, and vendor/NIST documentation all count. Your textbook does NOT count. Use it to find primary sources, then cite those. See the Citations page. All screenshots from Lab 5.1 must be included. VM name must be visible in all terminal screenshots (kali-&lt;your abc123&gt;). Use naming convention: ##-description.png."
+    "body": "10+ references required. Man pages, RFCs, CVE entries, and vendor/NIST documentation all count. Your textbook does NOT count. Use it to find primary sources, then cite those. See the Citations page. All screenshots from Lab 5.1 must be included. VM name must be visible in all terminal screenshots (&lt;your abc123&gt;). Use naming convention: ##-description.png."
    },
    {
     "type": "warning",
@@ -69,8 +72,8 @@
   }
  },
  "youAlreadyHave": {
-  "subtitle": "Two-Unit Engagement Model",
-  "intro": "This is NOT starting from scratch. You&#8217;ve been building this report all unit in Lab 5.1.",
+  "subtitle": "Two-Part Engagement Model",
+  "intro": "This is NOT starting from scratch. You&#8217;ve been building this report throughout Lab 5.1.",
   "sections": [
    {
     "title": "From Lab 5.1: Vulnerability Assessment &amp; Risk Analysis",
@@ -87,7 +90,7 @@
     ]
    },
    {
-    "title": "NEW This Unit",
+    "title": "NEW in This Packet",
     "badge": "NEW",
     "items": [
      "Title Page, Table of Contents, Executive Summary",
@@ -102,7 +105,7 @@
    {
     "type": "tip",
     "title": "You&#8217;re Already 50 to 60% Done",
-    "body": "Your vulnerability inventory, CVSS table, risk matrix, and roadmap draft are done. This unit is compilation, executive summary, and professional polish, not starting over."
+    "body": "Your vulnerability inventory, CVSS table, risk matrix, and roadmap draft are done. This packet is compilation, executive summary, and professional polish, not starting over."
    }
   ]
  },
@@ -151,7 +154,7 @@
    "label": "Total Estimated Time",
    "time": "4 to 6 hours"
   },
-  "timesheetNote": "Time estimates assume you completed Lab 5.1 thoroughly. If your earlier documentation is sparse, budget additional time.",
+  "timesheetNote": "This is Engagement Packet 5. Your timesheet covers both assignments: log Lab 5.1 as internal training and EP 5 as client-billable to LoneStar DevOps. Give an internal-training subtotal, a client-billable subtotal, and a grand total. Time estimates assume you completed Lab 5.1 thoroughly. If your earlier documentation is sparse, budget additional time.",
   "introText": "This lab focuses on report compilation and new analysis. Most content comes from Lab 5.1."
  },
  "checkpoints": [
@@ -189,7 +192,12 @@
        "whatThisDoes": null
       },
       {
-       "text": "Set the abc123 custom property. <strong>Windows:</strong> File &gt; Info &gt; Properties &gt; Advanced Properties &gt; Custom. <strong>Mac:</strong> File &gt; Properties&#8230; &gt; Custom. It has to match the kali-abc123 hostname visible in your screenshots. Together they are how this packet is tied to the machine that produced its evidence.",
+       "text": "Set the abc123 custom property. <strong>Windows:</strong> File &gt; Info &gt; Properties &gt; Advanced Properties &gt; Custom. <strong>Mac:</strong> File &gt; Properties&#8230; &gt; Custom. It has to match the abc123 hostname visible in your screenshots. Together they are how this packet is tied to the machine that produced its evidence.",
+       "command": null,
+       "whatThisDoes": null
+      },
+      {
+       "text": "<strong>Fill in the cover page by hand.</strong> Type your name in the <strong>Analyst / Student</strong> cell and your abc123 in the <strong>abc123 (VM ID)</strong> cell. Nothing on the cover fills itself in from the document properties.",
        "command": null,
        "whatThisDoes": null
       },
@@ -204,7 +212,16 @@
      "type": "callout",
      "calloutType": "tip",
      "title": "Four Mechanics, Every Time",
-     "body": "Word owns your numbering, not you. Caption every figure with References &gt; Insert Caption. Point at a figure with References &gt; Cross-reference, set to &#8216;Only label and number&#8217;. Add every source with References &gt; Insert Citation &gt; Add New Source. Tick <strong>Show All Bibliography Fields</strong> first or you cannot enter a URL. Build the reference list with References &gt; Bibliography; the style is already set to APA. Never type a figure number or a reference by hand.<br><br>If you have forgotten how any of these work, <a href=\"https://jfnewsom.github.io/is3513-assets/pages/labs/Lab1_3_Brazos_Financial_Reconnaissance_Engagement.html\">Lab 1.3, Checkpoint 5</a> walks all four of them step by step."
+     "body": "Word owns your numbering, not you. Caption every figure with References &gt; Insert Caption. Point at a figure with References &gt; Cross-reference, set to &#8216;Only label and number&#8217;. Add every source with References &gt; Insert Citation &gt; Add New Source. Tick <strong>Show All Bibliography Fields</strong> first or you cannot enter a URL. Build the reference list with References &gt; Bibliography; the style is already set to APA. Never type a figure number or a reference by hand.<br><br>If you have forgotten how any of these work, <a href=\"https://jfnewsom.github.io/is3513-assets/pages/labs/Lab1_3_Brazos_Financial_Reconnaissance_Engagement.html\">EP 1, Checkpoint 5</a> walks all four of them step by step."
+    },
+    {
+     "type": "aiAssist",
+     "prompts": [
+      {
+       "label": "Explain it",
+       "text": "I'm a student in an undergraduate information security course that uses Principles of Computer Security by Conklin and White (Chapters 10 and 20 for this module). In this assignment I play a junior analyst at a fictional security consulting firm. The fictional client, LoneStar DevOps, is a SaaS startup preparing for Series B due diligence. In the training lab I ran a vulnerability assessment of their simulated infrastructure on my own Kali Linux VM with Nmap, WPScan and the MySQL client, scored the findings with CVSS 3.1, and built a risk matrix and a prioritized remediation roadmap. Now I write an Engagement Packet in Microsoft Word: an internal part (timesheet, runbook, analyst reflection) and a client report (executive summary, methodology, findings, risk analysis, remediation roadmap). Keep it short and simple, and explain any term you use. At the end, list the sources your answer is based on, with a link to each and a few words on what that page covers, so I can read them myself and use them as references. Use official documentation, vendor pages, standards or published articles. Only list a page you're sure exists and actually covers what you used it for. If you aren't sure of a page's exact address, name the site and tell me what to search for there instead of guessing a link. Microsoft Support page addresses end in a long ID code that can't be guessed, so for those give me the article's exact title instead of a link. Don't do my assignment for me, and don't write any part of my report. Answer only the question I ask below, then end with the source list: don't walk me through the assignment's steps or tell me what to put in my report. Explain how captions and cross-references work in Microsoft Word, and why a figure number Word inserts stays correct when I move figures around, while one I type by hand doesn't. When you're done, ask me one question to check that I understood."
+      }
+     ]
     },
     {
      "type": "callout",
@@ -219,16 +236,16 @@
    "content": [
     {
      "type": "narrative",
-     "whatYoureDoing": "Billing justification: document all hours across the 2-unit assessment.",
+     "whatYoureDoing": "Billing justification: document all hours across the two-part assessment.",
      "whyItMatters": "Consulting engagements require time accountability. Clients and firm management need to verify that billed hours match actual work performed."
     },
     {
      "type": "includeList",
      "title": "Include in Part I.A (Timesheet)",
      "items": [
-      "Unit-by-unit hour breakdown (Lab 5.1 and Lab 5.2)",
+      "Hour breakdown by lab (Lab 5.1 and EP 5)",
       "Internal vs. client-billable hour split",
-      "Total hours across both units",
+      "Total hours across both assignments",
       "Justification narrative for each line item"
      ]
     },
@@ -258,9 +275,18 @@
      ]
     },
     {
+     "type": "aiAssist",
+     "prompts": [
+      {
+       "label": "Explain it",
+       "text": "I'm a student in an undergraduate information security course that uses Principles of Computer Security by Conklin and White (Chapters 10 and 20 for this module). In this assignment I play a junior analyst at a fictional security consulting firm. The fictional client, LoneStar DevOps, is a SaaS startup preparing for Series B due diligence. In the training lab I ran a vulnerability assessment of their simulated infrastructure on my own Kali Linux VM with Nmap, WPScan and the MySQL client, scored the findings with CVSS 3.1, and built a risk matrix and a prioritized remediation roadmap. Now I write an Engagement Packet in Microsoft Word: an internal part (timesheet, runbook, analyst reflection) and a client report (executive summary, methodology, findings, risk analysis, remediation roadmap). Keep it short and simple, and explain any term you use. At the end, list the sources your answer is based on, with a link to each and a few words on what that page covers, so I can read them myself and use them as references. Use official documentation, vendor pages, standards or published articles. Only list a page you're sure exists and actually covers what you used it for. If you aren't sure of a page's exact address, name the site and tell me what to search for there instead of guessing a link. Microsoft Support page addresses end in a long ID code that can't be guessed, so for those give me the article's exact title instead of a link. Don't do my assignment for me, and don't write any part of my report. Answer only the question I ask below, then end with the source list: don't walk me through the assignment's steps or tell me what to put in my report. Explain the difference between an internal analyst packet and a client-facing report, and why one engagement produces both: who reads each and how the tone and level of detail differ. When you're done, ask me one question to check that I understood."
+      }
+     ]
+    },
+    {
      "type": "callout",
      "calloutType": "whatYouShouldHave",
-     "text": "A complete timesheet showing 7 to 10 hours distributed across both units, with specific justifications for each entry."
+     "text": "A complete timesheet showing 7 to 10 hours distributed across both assignments, with specific justifications for each entry."
     }
    ]
   },
@@ -305,7 +331,20 @@
       },
       {
        "label": "No screenshots",
-       "text": "Your Lab 5.1 screenshots belong in the runbook as evidence that the steps produce the expected output"
+       "text": "Your Lab 5.1 screenshots belong in the runbook, under the entry for the tool that produced each one. Adding entries: follow <a href=\"https://jfnewsom.github.io/is3513-assets/pages/support/Engagement_Packet_Guide.html\">Adding a Runbook Entry</a> in the Engagement Packet Guide"
+      }
+     ]
+    },
+    {
+     "type": "aiAssist",
+     "prompts": [
+      {
+       "label": "Go deeper",
+       "text": "I'm a student in an undergraduate information security course that uses Principles of Computer Security by Conklin and White (Chapters 10 and 20 for this module). In this assignment I play a junior analyst at a fictional security consulting firm. The fictional client, LoneStar DevOps, is a SaaS startup preparing for Series B due diligence. In the training lab I ran a vulnerability assessment of their simulated infrastructure on my own Kali Linux VM with Nmap, WPScan and the MySQL client, scored the findings with CVSS 3.1, and built a risk matrix and a prioritized remediation roadmap. Now I write an Engagement Packet in Microsoft Word: an internal part (timesheet, runbook, analyst reflection) and a client report (executive summary, methodology, findings, risk analysis, remediation roadmap). Keep it short and simple, and explain any term you use. At the end, list the sources your answer is based on, with a link to each and a few words on what that page covers, so I can read them myself and use them as references. Use official documentation, vendor pages, standards or published articles. Only list a page you're sure exists and actually covers what you used it for. If you aren't sure of a page's exact address, name the site and tell me what to search for there instead of guessing a link. Microsoft Support page addresses end in a long ID code that can't be guessed, so for those give me the article's exact title instead of a link. Don't do my assignment for me, and don't write any part of my report. Answer only the question I ask below, then end with the source list: don't walk me through the assignment's steps or tell me what to put in my report. Explain what a runbook is in security operations and why being able to reproduce an analyst's assessment months later matters to a team. If you suggest something to try, keep it to the lab's own container on my Kali VM."
+      },
+      {
+       "label": "Review my draft: runbook entry",
+       "text": "I'm a student in an undergraduate information security course that uses Principles of Computer Security by Conklin and White (Chapters 10 and 20 for this module). In this assignment I play a junior analyst at a fictional security consulting firm. The fictional client, LoneStar DevOps, is a SaaS startup preparing for Series B due diligence. In the training lab I ran a vulnerability assessment of their simulated infrastructure on my own Kali Linux VM with Nmap, WPScan and the MySQL client, scored the findings with CVSS 3.1, and built a risk matrix and a prioritized remediation roadmap. Now I write an Engagement Packet in Microsoft Word: an internal part (timesheet, runbook, analyst reflection) and a client report (executive summary, methodology, findings, risk analysis, remediation roadmap). Keep it short and simple, and explain any term you use. At the end, list the sources your answer is based on, with a link to each and a few words on what that page covers, so I can read them myself and use them as references. Use official documentation, vendor pages, standards or published articles. Only list a page you're sure exists and actually covers what you used it for. If you aren't sure of a page's exact address, name the site and tell me what to search for there instead of guessing a link. Microsoft Support page addresses end in a long ID code that can't be guessed, so for those give me the article's exact title instead of a link. Don't do my assignment for me, and don't write any part of my report. Answer only the question I ask below, then end with the source list: don't walk me through the assignment's steps or tell me what to put in my report. Here is my draft of one entry from my internal runbook:\n\n[paste your section here]\n\nReview it against this checklist from my assignment: the target environment and architecture (the Docker setup, the services, the container); the scanning commands I ran with their exact parameters (nmap flags, WPScan options); my CVSS scoring methodology and the selection rationale for my top 10; my risk-matrix framework and scoring criteria; and lessons learned for a future assessment, written so a colleague could reproduce my work three months from now. For each item, tell me whether my draft does it, and what is missing or weak. Don't rewrite my draft or give me replacement sentences; I'll make the changes myself."
       }
      ]
     },
@@ -350,11 +389,6 @@
     },
     {
      "type": "callout",
-     "calloutType": "thatsAReference",
-     "body": "NIST SP 800-30: Guide for Conducting Risk Assessments. Cite this when describing your risk communication approach."
-    },
-    {
-     "type": "callout",
      "calloutType": "textbookReference",
      "title": "Textbook Reference",
      "icon": "book",
@@ -375,6 +409,19 @@
       {
        "label": "No clear recommendation",
        "text": "Executives need to know what to do next. End with a specific action"
+      }
+     ]
+    },
+    {
+     "type": "aiAssist",
+     "prompts": [
+      {
+       "label": "Explain it",
+       "text": "I'm a student in an undergraduate information security course that uses Principles of Computer Security by Conklin and White (Chapters 10 and 20 for this module). In this assignment I play a junior analyst at a fictional security consulting firm. The fictional client, LoneStar DevOps, is a SaaS startup preparing for Series B due diligence. In the training lab I ran a vulnerability assessment of their simulated infrastructure on my own Kali Linux VM with Nmap, WPScan and the MySQL client, scored the findings with CVSS 3.1, and built a risk matrix and a prioritized remediation roadmap. Now I write an Engagement Packet in Microsoft Word: an internal part (timesheet, runbook, analyst reflection) and a client report (executive summary, methodology, findings, risk analysis, remediation roadmap). Keep it short and simple, and explain any term you use. At the end, list the sources your answer is based on, with a link to each and a few words on what that page covers, so I can read them myself and use them as references. Use official documentation, vendor pages, standards or published articles. Only list a page you're sure exists and actually covers what you used it for. If you aren't sure of a page's exact address, name the site and tell me what to search for there instead of guessing a link. Microsoft Support page addresses end in a long ID code that can't be guessed, so for those give me the article's exact title instead of a link. Don't do my assignment for me, and don't write any part of my report. Answer only the question I ask below, then end with the source list: don't walk me through the assignment's steps or tell me what to put in my report. Explain what an executive summary is for, why it's written for a non-technical leader, and what makes one an executive would act on rather than skim past. When you're done, ask me one question to check that I understood."
+      },
+      {
+       "label": "Review my draft: Executive Summary",
+       "text": "I'm a student in an undergraduate information security course that uses Principles of Computer Security by Conklin and White (Chapters 10 and 20 for this module). In this assignment I play a junior analyst at a fictional security consulting firm. The fictional client, LoneStar DevOps, is a SaaS startup preparing for Series B due diligence. In the training lab I ran a vulnerability assessment of their simulated infrastructure on my own Kali Linux VM with Nmap, WPScan and the MySQL client, scored the findings with CVSS 3.1, and built a risk matrix and a prioritized remediation roadmap. Now I write an Engagement Packet in Microsoft Word: an internal part (timesheet, runbook, analyst reflection) and a client report (executive summary, methodology, findings, risk analysis, remediation roadmap). Keep it short and simple, and explain any term you use. At the end, list the sources your answer is based on, with a link to each and a few words on what that page covers, so I can read them myself and use them as references. Use official documentation, vendor pages, standards or published articles. Only list a page you're sure exists and actually covers what you used it for. If you aren't sure of a page's exact address, name the site and tell me what to search for there instead of guessing a link. Microsoft Support page addresses end in a long ID code that can't be guessed, so for those give me the article's exact title instead of a link. Don't do my assignment for me, and don't write any part of my report. Answer only the question I ask below, then end with the source list: don't walk me through the assignment's steps or tell me what to put in my report. Here is my draft of the Executive Summary for my client report:\n\n[paste your section here]\n\nReview it against this checklist from my assignment: one page at most, a hard limit; the overall risk posture in one or two sentences, suitable for an investor review; a count of findings by severity in plain language with no CVE numbers; the top two or three recommendations framed to LoneStar's business and its Series B trajectory; and board-readable throughout, with no first person, no command output and no jargon a non-technical executive wouldn't know. For each item, tell me whether my draft does it, and what is missing or weak. Don't rewrite my draft or give me replacement sentences; I'll make the changes myself."
       }
      ]
     },
@@ -436,14 +483,6 @@
     },
     {
      "type": "callout",
-     "calloutType": "thatsAReference",
-     "items": [
-      "PTES (Penetration Testing Execution Standard): http://www.pentest-standard.org/",
-      "NIST SP 800-115: Technical Guide to Information Security Testing and Assessment"
-     ]
-    },
-    {
-     "type": "callout",
      "calloutType": "textbookReference",
      "body": "Chapter 10 covers infrastructure security assessment methodology: how analysts document devices, services, and vulnerabilities in a structured, reproducible format. Chapter 20&#8217;s Business Risks and Qualitatively Assessing Risk sections provide the framework for your CVSS scores and risk matrix. Both should appear in your reference list."
     },
@@ -466,6 +505,19 @@
      ]
     },
     {
+     "type": "aiAssist",
+     "prompts": [
+      {
+       "label": "Explain it",
+       "text": "I'm a student in an undergraduate information security course that uses Principles of Computer Security by Conklin and White (Chapters 10 and 20 for this module). In this assignment I play a junior analyst at a fictional security consulting firm. The fictional client, LoneStar DevOps, is a SaaS startup preparing for Series B due diligence. In the training lab I ran a vulnerability assessment of their simulated infrastructure on my own Kali Linux VM with Nmap, WPScan and the MySQL client, scored the findings with CVSS 3.1, and built a risk matrix and a prioritized remediation roadmap. Now I write an Engagement Packet in Microsoft Word: an internal part (timesheet, runbook, analyst reflection) and a client report (executive summary, methodology, findings, risk analysis, remediation roadmap). Keep it short and simple, and explain any term you use. At the end, list the sources your answer is based on, with a link to each and a few words on what that page covers, so I can read them myself and use them as references. Use official documentation, vendor pages, standards or published articles. Only list a page you're sure exists and actually covers what you used it for. If you aren't sure of a page's exact address, name the site and tell me what to search for there instead of guessing a link. Microsoft Support page addresses end in a long ID code that can't be guessed, so for those give me the article's exact title instead of a link. Don't do my assignment for me, and don't write any part of my report. Answer only the question I ask below, then end with the source list: don't walk me through the assignment's steps or tell me what to put in my report. Explain how to turn raw scanner output into findings written for a client audience: what belongs in a finding versus the appendix, and what makes a finding actionable rather than just a CVE number. When you're done, ask me one question to check that I understood."
+      },
+      {
+       "label": "Review my draft: one finding",
+       "text": "I'm a student in an undergraduate information security course that uses Principles of Computer Security by Conklin and White (Chapters 10 and 20 for this module). In this assignment I play a junior analyst at a fictional security consulting firm. The fictional client, LoneStar DevOps, is a SaaS startup preparing for Series B due diligence. In the training lab I ran a vulnerability assessment of their simulated infrastructure on my own Kali Linux VM with Nmap, WPScan and the MySQL client, scored the findings with CVSS 3.1, and built a risk matrix and a prioritized remediation roadmap. Now I write an Engagement Packet in Microsoft Word: an internal part (timesheet, runbook, analyst reflection) and a client report (executive summary, methodology, findings, risk analysis, remediation roadmap). Keep it short and simple, and explain any term you use. At the end, list the sources your answer is based on, with a link to each and a few words on what that page covers, so I can read them myself and use them as references. Use official documentation, vendor pages, standards or published articles. Only list a page you're sure exists and actually covers what you used it for. If you aren't sure of a page's exact address, name the site and tell me what to search for there instead of guessing a link. Microsoft Support page addresses end in a long ID code that can't be guessed, so for those give me the article's exact title instead of a link. Don't do my assignment for me, and don't write any part of my report. Answer only the question I ask below, then end with the source list: don't walk me through the assignment's steps or tell me what to put in my report. Here is my draft of one finding from my client report:\n\n[paste your section here]\n\nReview it against this checklist from my assignment: numbered and ordered by severity, highest first; a descriptive title; a severity rating backed by CVSS 3.1; the affected host or service; a description with the specific CVE and the CVSS vector string; evidence referencing a Lab 5.1 screenshot by figure number; an impact statement in business terms for LoneStar; and a one-line recommendation summary. For each item, tell me whether my draft does it, and what is missing or weak. Don't rewrite my draft or give me replacement sentences; I'll make the changes myself."
+      }
+     ]
+    },
+    {
      "type": "callout",
      "calloutType": "whatYouShouldHave",
      "text": "A complete technical findings section with your top 10 vulnerabilities, CVSS scores, business impact statements, and risk matrix visualization."
@@ -479,7 +531,7 @@
     {
      "type": "narrative",
      "whatYoureDoing": "Expand the remediation roadmap draft from Lab 5.1 into a complete phased plan with timelines, specific actions, and realistic recommendations.",
-     "whyItMatters": "Sarah needs a realistic plan she can actually execute with two engineers and a limited budget in four units. A list of fixes is not a roadmap."
+     "whyItMatters": "Sarah needs a realistic plan she can actually execute with two engineers and a limited budget in four weeks. A list of fixes is not a roadmap."
     },
     {
      "type": "includeList",
@@ -504,11 +556,6 @@
     },
     {
      "type": "callout",
-     "calloutType": "thatsAReference",
-     "body": "NIST SP 800-40 Rev. 4: Guide to Enterprise Patch Management Planning. Directly applicable to LoneStar&#8217;s remediation strategy."
-    },
-    {
-     "type": "callout",
      "calloutType": "textbookReference",
      "body": "Chapter 20: Risk Mitigation Strategies covers change management, change control processes, and rollback procedures. These apply directly to your remediation phases."
     },
@@ -527,6 +574,19 @@
       {
        "label": "Missing quick wins",
        "text": "Phase 1 should show early progress. Disabling the jdavis account takes five minutes and eliminates a critical risk"
+      }
+     ]
+    },
+    {
+     "type": "aiAssist",
+     "prompts": [
+      {
+       "label": "Explain it",
+       "text": "I'm a student in an undergraduate information security course that uses Principles of Computer Security by Conklin and White (Chapters 10 and 20 for this module). In this assignment I play a junior analyst at a fictional security consulting firm. The fictional client, LoneStar DevOps, is a SaaS startup preparing for Series B due diligence. In the training lab I ran a vulnerability assessment of their simulated infrastructure on my own Kali Linux VM with Nmap, WPScan and the MySQL client, scored the findings with CVSS 3.1, and built a risk matrix and a prioritized remediation roadmap. Now I write an Engagement Packet in Microsoft Word: an internal part (timesheet, runbook, analyst reflection) and a client report (executive summary, methodology, findings, risk analysis, remediation roadmap). Keep it short and simple, and explain any term you use. At the end, list the sources your answer is based on, with a link to each and a few words on what that page covers, so I can read them myself and use them as references. Use official documentation, vendor pages, standards or published articles. Only list a page you're sure exists and actually covers what you used it for. If you aren't sure of a page's exact address, name the site and tell me what to search for there instead of guessing a link. Microsoft Support page addresses end in a long ID code that can't be guessed, so for those give me the article's exact title instead of a link. Don't do my assignment for me, and don't write any part of my report. Answer only the question I ask below, then end with the source list: don't walk me through the assignment's steps or tell me what to put in my report. Explain how to turn a list of vulnerabilities into recommendations a client can act on: how to prioritize by effort and impact, and why 'patch everything now' fails a team with two engineers and no downtime window. When you're done, ask me one question to check that I understood."
+      },
+      {
+       "label": "Go deeper",
+       "text": "I'm a student in an undergraduate information security course that uses Principles of Computer Security by Conklin and White (Chapters 10 and 20 for this module). In this assignment I play a junior analyst at a fictional security consulting firm. The fictional client, LoneStar DevOps, is a SaaS startup preparing for Series B due diligence. In the training lab I ran a vulnerability assessment of their simulated infrastructure on my own Kali Linux VM with Nmap, WPScan and the MySQL client, scored the findings with CVSS 3.1, and built a risk matrix and a prioritized remediation roadmap. Now I write an Engagement Packet in Microsoft Word: an internal part (timesheet, runbook, analyst reflection) and a client report (executive summary, methodology, findings, risk analysis, remediation roadmap). Keep it short and simple, and explain any term you use. At the end, list the sources your answer is based on, with a link to each and a few words on what that page covers, so I can read them myself and use them as references. Use official documentation, vendor pages, standards or published articles. Only list a page you're sure exists and actually covers what you used it for. If you aren't sure of a page's exact address, name the site and tell me what to search for there instead of guessing a link. Microsoft Support page addresses end in a long ID code that can't be guessed, so for those give me the article's exact title instead of a link. Don't do my assignment for me, and don't write any part of my report. Answer only the question I ask below, then end with the source list: don't walk me through the assignment's steps or tell me what to put in my report. Explain how a consultant sequences a realistic remediation roadmap under real constraints: quick wins first, then higher-effort strategic fixes, and how control frameworks like CIS Controls or NIST help justify the order. If you suggest something to try, keep it to the lab's own container on my Kali VM."
       }
      ]
     },
@@ -560,16 +620,16 @@
      "type": "checklist",
      "title": "Final Assembly Checklist",
      "items": [
-      "Part I.A (Timesheet) complete with hour justifications for both units",
+      "Part I.A (Timesheet) complete with hour justifications for both assignments",
       "Part I.B (Runbook) is reproducible by another analyst",
       "Part I.C (Analyst Reflection) answers the reflection prompts honestly",
       "Part II Executive Summary fits on one page",
       "Part II Findings: Top 10 vulnerabilities documented with CVSS scores",
       "Part II Risk Analysis: risk matrix included and color coded",
       "Part II Recommendations: roadmap with phased timelines",
-      "All Lab 5.1 screenshots included as evidence",
-      "VM name visible in terminal screenshots (kali-&lt;your abc123&gt;)",
-      "Minimum 10 references included",
+      "At least 20 qualifying screenshots, each inline next to the text that references it",
+      "VM name visible in terminal screenshots (&lt;your abc123&gt;)",
+      "Minimum 10 references, each cited at least once in your text",
       "Document is .docx format (not PDF)",
       "Professional formatting and grammar throughout"
      ]
@@ -593,6 +653,15 @@
      ]
     },
     {
+     "type": "aiAssist",
+     "prompts": [
+      {
+       "label": "Decode my error",
+       "text": "I'm a student in an undergraduate information security course that uses Principles of Computer Security by Conklin and White (Chapters 10 and 20 for this module). In this assignment I play a junior analyst at a fictional security consulting firm. The fictional client, LoneStar DevOps, is a SaaS startup preparing for Series B due diligence. In the training lab I ran a vulnerability assessment of their simulated infrastructure on my own Kali Linux VM with Nmap, WPScan and the MySQL client, scored the findings with CVSS 3.1, and built a risk matrix and a prioritized remediation roadmap. Now I write an Engagement Packet in Microsoft Word: an internal part (timesheet, runbook, analyst reflection) and a client report (executive summary, methodology, findings, risk analysis, remediation roadmap). Keep it short and simple, and explain any term you use. At the end, list the sources your answer is based on, with a link to each and a few words on what that page covers, so I can read them myself and use them as references. Use official documentation, vendor pages, standards or published articles. Only list a page you're sure exists and actually covers what you used it for. If you aren't sure of a page's exact address, name the site and tell me what to search for there instead of guessing a link. Microsoft Support page addresses end in a long ID code that can't be guessed, so for those give me the article's exact title instead of a link. Don't do my assignment for me, and don't write any part of my report. Answer only the question I ask below, then end with the source list: don't walk me through the assignment's steps or tell me what to put in my report. Here is an error message I got in my Word document's Table of Contents after I updated it:\n\n[paste the whole error message here]\n\nExplain in plain words what it means and which part of the message matters most. Then give the one or two causes that most often produce this exact message (not causes of errors that only look similar), and for each one, what I can check to confirm it. I'll fix it myself."
+      }
+     ]
+    },
+    {
      "type": "callout",
      "calloutType": "whatYouShouldHave",
      "text": "A complete, polished Engagement Packet ready for submission: all sections finalized, updated Table of Contents with page numbers, all Lab 5.1 screenshots embedded with captions, VM name visible in every terminal screenshot, 10+ valid references listed, professional formatting and grammar reviewed."
@@ -606,7 +675,7 @@
     {
      "type": "callout",
      "calloutType": "canvasSubmission",
-     "body": "Upload your completed Engagement Packet (.docx) to Lab 5.2 in Canvas. This assignment is manually graded. Expect grades within one unit of the due date."
+     "body": "Upload your completed Engagement Packet (.docx) to the Module 5 Engagement Packet assignment in Canvas. This assignment is manually graded. Expect grades within one week of the due date."
     }
    ]
   },
@@ -654,17 +723,17 @@
        "whatThisDoes": null
       },
       {
-       "text": "<strong>Replace or delete EVERY item in square brackets.</strong> Not most of them: all of them. The template ships with roughly <strong>84</strong> bracketed slots: some are places your content goes, some are prompts telling you what belongs there, and <strong>both are scaffolding that must be gone before you submit</strong>. Search for the bracket character itself. <strong>Windows:</strong> Ctrl+F. <strong>Mac:</strong> &#8984;F. Type a single <strong>[</strong> and step through every hit. Replace it with your own work, or delete the line entirely if that section does not apply. Then search again and confirm you get zero results. The runbook skeleton and the finding card are where they hide.",
+       "text": "<strong>Replace or delete EVERY duck.</strong> Not most of them: all of them. The template is full of ducks: some are places your content goes, some are prompts telling you what belongs there, and <strong>both are scaffolding that must be gone before you submit</strong>. Search for the duck itself. <strong>Windows:</strong> Ctrl+F. <strong>Mac:</strong> &#8984;F. Type <strong>🦆</strong> and step through every hit. A search cannot find a picture, so also scroll the whole document for duck pictures where screenshots go. Replace it with your own work, or delete the line entirely if that section does not apply. Then search again and confirm you get zero results, and scroll once more for pictures. The runbook skeleton and the finding card are where they hide.",
        "command": null,
        "whatThisDoes": null
       },
       {
-       "text": "<strong>Check your document properties survived.</strong> <strong>Windows:</strong> File &gt; Info. <strong>Mac:</strong> File &gt; Properties&#8230;. Your abc123 in the Author field and in the abc123 custom property, matching the kali-abc123 hostname visible in your screenshots.",
+       "text": "<strong>Check your document properties survived.</strong> <strong>Windows:</strong> File &gt; Info. <strong>Mac:</strong> File &gt; Properties&#8230;. Your abc123 in the Author field and in the abc123 custom property, matching the abc123 hostname visible in your screenshots.",
        "command": null,
        "whatThisDoes": null
       },
       {
-       "text": "<strong>Look at every screenshot at full size.</strong> Legible, cropped to what matters, kali-abc123 visible in the prompt. A screenshot nobody can read is evidence of nothing.",
+       "text": "<strong>Look at every screenshot at full size.</strong> Legible, cropped to what matters, abc123 visible in the prompt. A screenshot nobody can read is evidence of nothing.",
        "command": null,
        "whatThisDoes": null
       },
@@ -672,14 +741,25 @@
        "text": "<strong>Save as .docx and submit that.</strong> Word format only, not PDF, not Pages, not Google Docs. The file&#8217;s metadata is part of how submissions are verified, and exporting to another format destroys it.",
        "command": null,
        "whatThisDoes": null
+      },
+      {
+       "text": "<strong>Open what you submitted.</strong> Right after you upload, open your submission in Canvas and click the file to preview it. Make sure it&#8217;s your finished Engagement Packet for this lab, not the assignment sheet, not the blank template, and not a previous lab&#8217;s packet. Canvas&#8217;s preview sometimes shows Table of Contents page numbers that don&#8217;t match your file. That is the preview, not your document, and packets are graded in Word.",
+       "command": null,
+       "whatThisDoes": null
       }
      ]
     },
     {
      "type": "callout",
+     "calloutType": "required",
+     "title": "Check the File You Submitted",
+     "body": "Open your submission in Canvas before the due date and confirm it&#8217;s the right file: your finished Engagement Packet for this lab. If you upload the wrong file (the assignment sheet, the blank template, or a previous lab&#8217;s packet), that is what gets graded. You won&#8217;t be given a chance to fix it after the due date."
+    },
+    {
+     "type": "callout",
      "calloutType": "warning",
-     "title": "Leftover Brackets Cost You 10%",
-     "body": "<strong>&minus;10%, flat, triggered by a single surviving bracket.</strong> Not per-item: one is the same as forty, because the failure is the same failure: nobody read the document before sending it. A packet that reaches the client still saying <strong>[what this tool/step accomplishes and why]</strong> or <strong>[Title of your highest-severity finding]</strong> is marked accordingly. It is also the most preventable deduction on the list. <strong>Search for [ and confirm zero results before you submit.</strong>"
+     "title": "Leftover Ducks Cost You 10%",
+     "body": "<strong>&minus;10%, flat, triggered by a single surviving duck.</strong> Not per-item: one is the same as forty, because the failure is the same failure: nobody read the document before sending it. A packet that reaches the client still saying <strong>[what this tool/step accomplishes and why]</strong> or <strong>[Title of your highest-severity finding]</strong> is marked accordingly. It is also the most preventable deduction on the list. <strong>Search for 🦆, scroll for duck pictures, and confirm none are left before you submit.</strong>"
     },
     {
      "type": "callout",
@@ -687,14 +767,14 @@
      "items": [
       "Updating &#8216;page numbers only&#8217; instead of the entire table. The page numbers will be right and the section list will describe a document you no longer have.",
       "Running the field update, then editing one more paragraph, then submitting. Make Ctrl+A and F9 the last thing you do before saving, every time.",
-      "Leaving the bracketed prompts inside the finding card. They are the most-submitted piece of scaffolding in this course.",
+      "Leaving the duck prompts inside the finding card. They are the most-submitted piece of scaffolding in this course.",
       "Submitting a PDF because it &#8216;looks more professional&#8217;. It is not accepted and it strips the metadata."
      ]
     },
     {
      "type": "callout",
      "calloutType": "whatYouShouldHave",
-     "body": "A .docx whose Table of Contents matches its Navigation Pane, whose figures are all captioned and cross-referenced with fields, whose reference list was built by Word from sources you actually cited, with no square brackets left anywhere and your abc123 in the document properties."
+     "body": "A .docx whose Table of Contents matches its Navigation Pane, whose figures are all captioned and cross-referenced with fields, whose reference list was built by Word from sources you actually cited, with no ducks left anywhere and your abc123 in the document properties."
     }
    ]
   }
@@ -728,39 +808,79 @@
    },
    {
     "filename": "02-service-connectivity.png",
-    "description": "Connectivity test to at least one service"
+    "description": "Connectivity test to the WordPress portal"
    },
    {
-    "filename": "03-host-discovery.png",
-    "description": "Host discovery showing all container IPs"
+    "filename": "03-second-service.png",
+    "description": "Connectivity to a second service (dev API or SSH)"
    },
    {
-    "filename": "04-combined-scan.png",
-    "description": "Combined -sV -sC scan results showing services, versions, and NSE findings"
+    "filename": "04-host-discovery.png",
+    "description": "Host discovery showing the LoneStar container on the Docker network"
    },
    {
-    "filename": "05-wpscan-results.png",
-    "description": "WPScan output showing WordPress vulnerabilities"
+    "filename": "05-combined-scan.png",
+    "description": "Combined -sV -sC scan showing services, versions, and NSE findings"
    },
    {
-    "filename": "06-credential-finding.png",
-    "description": "MySQL credential test result OR SSH former employee finding"
+    "filename": "06-vuln-scripts.png",
+    "description": "NSE vulnerability-script scan results"
    },
    {
-    "filename": "07-cvss-calculator.png",
-    "description": "CVSS 3.1 calculator with at least one vulnerability scored"
+    "filename": "07-version-cve.png",
+    "description": "A specific outdated version and the CVE flagged for it"
    },
    {
-    "filename": "08-vulnerability-scores.png",
-    "description": "Complete top-10 vulnerability table with CVSS scores"
+    "filename": "08-wpscan-results.png",
+    "description": "WPScan output with WordPress findings"
    },
    {
-    "filename": "09-risk-matrix.png",
-    "description": "Completed 5×5 risk matrix with findings plotted"
+    "filename": "09-mysql-credential.png",
+    "description": "MySQL default-credential test result"
    },
    {
-    "filename": "10-remediation-roadmap.png",
-    "description": "Prioritized remediation roadmap"
+    "filename": "10-ssh-jdavis.png",
+    "description": "SSH former-employee (jdavis) account finding"
+   },
+   {
+    "filename": "11-npm-audit.png",
+    "description": "npm audit of the dev-api dependencies"
+   },
+   {
+    "filename": "12-cvss-calculator-high.png",
+    "description": "CVSS 3.1 calculator with a high-score finding"
+   },
+   {
+    "filename": "13-cvss-calculator-impact.png",
+    "description": "CVSS 3.1 calculator with a lower-score, high-impact finding"
+   },
+   {
+    "filename": "14-nvd-cve-lookup.png",
+    "description": "NVD record for one of your CVEs"
+   },
+   {
+    "filename": "15-vulnerability-scores.png",
+    "description": "Top-10 vulnerability table with CVSS scores and selection rationale"
+   },
+   {
+    "filename": "16-risk-scores.png",
+    "description": "Likelihood x Impact risk-score table"
+   },
+   {
+    "filename": "17-risk-matrix.png",
+    "description": "Completed 5x5 risk matrix with findings plotted and color coded"
+   },
+   {
+    "filename": "18-remediation-roadmap.png",
+    "description": "Prioritized remediation roadmap with rationale"
+   },
+   {
+    "filename": "19-quick-wins.png",
+    "description": "Quick-wins list of immediate low-effort fixes"
+   },
+   {
+    "filename": "20-top-priorities.png",
+    "description": "Top-3 priorities with business justification"
    }
   ],
   "sections": [
@@ -786,7 +906,7 @@
    {
     "title": "Documentation Verification",
     "items": [
-     "All Lab 5.1 screenshots embedded as evidence",
+     "At least 20 qualifying screenshots from Lab 5.1 and EP 5, embedded as evidence",
      "VM name visible in all terminal screenshots",
      "Captions present on all screenshots",
      "10+ valid references included"
@@ -832,7 +952,7 @@
   "penalties": [
    {
     "penalty": "-2.5%",
-    "condition": "Per silently-absent required capture: missing, illegible, duplicated, or with VM hostname (kali-&lt;your abc123&gt;) not visible. Every numbered capture callout in Module 5 is individually required. A documented failure you captured and explained is not docked."
+    "condition": "Per qualifying screenshot short of 20. A qualifying screenshot is readable, comes from this module&#8217;s labs, shows your abc123 (in the terminal prompt, or in the title bar of the full Kali VM window), and sits inline in the .docx next to the text that references it. Twenty qualifying screenshots earns full screenshot credit. More than 20 earns nothing extra unless a screenshot is your evidence for a stretch goal. Duplicates count once. A documented failure you captured and explained counts."
    },
    {
     "penalty": "-5%",
@@ -868,15 +988,19 @@
   "channels": [
    {
     "label": "Discord",
-    "detail": "#module-5-help (fastest response)"
-   },
-   {
-    "label": "Office Hours",
-    "detail": "calendly.com/john-newsom-utsa"
+    "detail": "#module-5-help"
    },
    {
     "label": "Email",
     "detail": "john.newsom@utsa.edu (private matters only)"
+   },
+   {
+    "label": "One-on-One",
+    "detail": "Calendly: calendly.com/john-newsom-utsa (Zoom or in person)"
+   },
+   {
+    "label": "Zoom Drop-In",
+    "detail": "Tuesdays, 6:00 p.m. CT: utsa.zoom.us/j/96542097913"
    }
   ],
   "lateWorkPolicy": "Late work is not accepted. Drop policies exist for emergencies. This Engagement Packet is eligible to be your one dropped score.",

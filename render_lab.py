@@ -6,6 +6,8 @@ Usage: python3 render_lab.py <path/to/lab_COMPLETE.json> [output.html]
 """
 
 import json
+import html as html_lib
+import re
 import sys
 from pathlib import Path
 
@@ -15,6 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from nx_deadline import render_deadline_callout
 
 ASSETS = "https://jfnewsom.github.io/is3513-assets"
+PLACEHOLDER_IMG = "images/placeholder-duck.png"  # the KNXS-TV duck; lint "duck hunt" blocks publish while present
 
 # ── Callout type → (css_class, icon, default_title) ──────────────────────────
 CALLOUT_MAP = {
@@ -24,14 +27,14 @@ CALLOUT_MAP = {
     "warning":           ("nx-orange", "warning",         "Warning"),
     "whatYouShouldHave": ("nx-green",  "check_circle",    "What You Should Have"),
     "textbookReference": ("nx-purple", "menu_book",       "Textbook Reference"),
-    "digDeeper":         ("nx-yellow", "search",          "Dig Deeper"),
+    "digDeeper":         ("nx-blue",   "search",          "Dig Deeper"),
     "thatsAReference":   ("nx-green",  "menu_book",       "That&#8217;s a Reference!"),
     "tip":               ("nx-cyan",   "lightbulb",       "Pro Tip"),
     "proTip":            ("nx-cyan",   "lightbulb",       "Pro Tip"),
     "canvasSubmission":  ("nx-cyan",   "description",     "Canvas Submission"),
     "required":          ("nx-red",    "error",           "Required"),
     "error":             ("nx-red",    "error",           ""),
-    "goBeyond":          ("nx-yellow", "search",          "Go Beyond"),
+    "goBeyond":          ("nx-blue",   "rocket_launch",   "Go Beyond"),
     "reportSections":    ("nx-purple", "description",     "Report Sections"),
     "reportStructure":   ("nx-purple", "description",     "Report Structure"),
     "blueTeamLearns":    ("nx-blue",   "security",        "What Blue Team Learns"),
@@ -111,6 +114,16 @@ def callout_ul(css_class, icon, title, items):
     lis = "".join(parts)
     body = f'        <ul>\n{lis}        </ul>\n'
     return callout(css_class, icon, title, body)
+
+
+def lab_names(meta):
+    """Display names (2026-11-27 rename). Returns (header keyword, header number, full name).
+    Engagement Packets: packet . N . title, full name "Module N Engagement Packet".
+    Training Labs: lab . N.M . title, full name "Module N Training Lab M" (Lab 1.0 is "Module 1 Training Lab 0")."""
+    mod, unit = (meta["labId"].split("_") + ["0"])[:2]
+    if meta.get("labType") == "engagement":
+        return "packet", mod, f"Module {mod} Engagement Packet"
+    return "training lab", f"{mod}.{unit}", f"Module {mod} Training Lab {unit}"
 
 
 def render_callout_block(block):
@@ -260,10 +273,13 @@ def render_generic_table(block):
     out = ""
     if title:
         out += f'    <h3>{h(title)}</h3>\n'
-    out += '    <table class="nx-time-table">\n'
+    out += '    <table class="nx-time-table nx-data-table">\n'
     out += '      <thead><tr>\n'
     for col in columns:
-        out += f'        <th>{h(col)}</th>\n'
+        # "Worth knowing" columns take about half the table so the notes run
+        # wide and flat instead of tall and narrow (John, 2026-11-27).
+        wide = ' class="nx-col-wide"' if str(col).strip().lower() == "worth knowing" else ""
+        out += f'        <th{wide}>{h(col)}</th>\n'
     out += '      </tr></thead>\n'
     out += '      <tbody>\n'
     for row in rows:
@@ -324,6 +340,10 @@ def render_steps_block(block):
             out += '        </ul>\n'
         if wtd:
             out += render_what_this_does(wtd)
+        img = step.get("image")
+        if img:
+            for one in (img if isinstance(img, list) else [img]):
+                out += render_image_block(one)
         out += f'      </li>\n'
     out += f'    </ol>\n'
     return out
@@ -456,6 +476,80 @@ def render_cidr_visualizer(block):
     )
 
 
+# AI Assist (2026-11-25, Spring 2027, ported from IS2053): ready-made prompts a
+# student pastes into the AI they use, to get more out of the checkpoint. They
+# show good AI use by example (AI as a tutor, never the author of the graded
+# work). The Copy button needs no page script. Prompts are tested against
+# several AI models by the private ai_check tool (Proton IS3513/ai_check).
+AI_ASSIST_INTRO = (
+    "Use AI on this lab. These prompts are good ways to get more out of this checkpoint: "
+    "copy one into the AI you use (ChatGPT, Claude, Gemini, Copilot or another) and fill in "
+    "anything in [brackets]. No favorite yet? UTSA gives every student Microsoft Copilot free: "
+    "sign in at copilot.microsoft.com with your @my.utsa.edu address. The free tier of any of them is plenty. "
+    "They ask the AI to teach you, not to do the work for you. "
+    "This sheet is still the spec: if the AI&#8217;s commands or wording differ from it, follow the sheet."
+)
+AI_ASSIST_CAUTION = (
+    "<strong>Consider every answer a lie until you verify it.</strong> Every prompt on this page was tested with several AI models, "
+    "and we know for a fact that some of the answers were wrong: made-up links, sources that don&#8217;t say what "
+    "the AI claimed, and wrong causes for error messages, all stated with confidence. It isn&#8217;t the source of truth: this sheet, "
+    "the official documentation, the tool&#8217;s man page and your textbook are. Open every source it lists, "
+    "check what it told you "
+    "against them, and try it on your own VM. Where the AI and the source disagree, the source wins. A source can be "
+    "one of your references only if you read it and it supports what you wrote; the AI itself never counts. "
+    "Point tools only at the targets this lab authorizes."
+)
+
+
+def render_ai_assist(block):
+    """Render the AI Assist card: intro, one row per prompt with a Copy button, caution."""
+    rows = ""
+    for pr in block.get("prompts", []):
+        label = pr.get("label", "Prompt")
+        text = html_lib.escape(pr.get("text", ""))
+        rows += (
+            '        <div class="nx-ai-prompt">\n'
+            '          <div class="nx-ai-prompt__head">'
+            f'<span class="nx-ai-prompt__label">{label}</span>'
+            '<button type="button" class="nx-ai-copy" onclick="'
+            "var b=this;navigator.clipboard.writeText("
+            "b.parentNode.nextElementSibling.innerText).then(function(){"
+            "b.textContent='Copied';setTimeout(function(){b.textContent='Copy'},1500)})"
+            '">Copy</button></div>\n'
+            f'          <pre class="nx-ai-prompt__text">{text}</pre>\n'
+            '        </div>\n'
+        )
+    body = (f'        <p>{block.get("intro", AI_ASSIST_INTRO)}</p>\n{rows}'
+            f'        <p class="nx-ai-caution">{block.get("caution", AI_ASSIST_CAUTION)}</p>\n')
+    return callout("nx-purple", block.get("icon", "smart_toy"), block.get("title", "AI Assist"), body)
+
+
+def render_image_block(block):
+    """Inline figure. While src is the loud placeholder, it renders a can't-miss
+    banner (and lint blocks publish). Swap src to the real capture path to clear it.
+    Optional plannedSrc documents the intended final file for the author."""
+    src = block.get("src") or PLACEHOLDER_IMG
+    alt = h(block.get("alt") or block.get("caption") or "Screenshot")
+    caption = block.get("caption", "")
+    planned = block.get("plannedSrc", "")
+    ph_name = PLACEHOLDER_IMG.rsplit("/", 1)[-1]
+    is_ph = src.rsplit("/", 1)[-1] == ph_name
+    url = src if src.startswith("http") else f"{ASSETS}/{src.lstrip('/')}"
+    cls = "nx-figure nx-figure--placeholder" if is_ph else "nx-figure"
+    banner = ""
+    if is_ph:
+        hint = f' &rarr; save as <code>{h(planned)}</code>' if planned else ""
+        banner = ('      <div class="nx-figure-ph-banner">'
+                  '<span class="material-icons" aria-hidden="true">warning</span>'
+                  f'PLACEHOLDER &mdash; build the screencap and replace before publishing{hint}</div>\n')
+    figcap = f'      <figcaption class="nx-figcaption">{caption}</figcaption>\n' if caption else ""
+    return (f'    <figure class="{cls}">\n'
+            f'{banner}'
+            f'      <img src="{url}" alt="{alt}" loading="lazy">\n'
+            f'{figcap}'
+            f'    </figure>\n')
+
+
 def render_checkpoint_content(content_list):
     """Route each content block in a checkpoint to its renderer."""
     out = ""
@@ -467,12 +561,16 @@ def render_checkpoint_content(content_list):
             out += render_generic_table(block)
         elif btype == "steps":
             out += render_steps_block(block)
+        elif btype == "image":
+            out += render_image_block(block)
         elif btype == "conversionTable":
             out += render_conversion_table(block)
         elif btype == "cidrVisualizer":
             out += render_cidr_visualizer(block)
         elif btype == "callout":
             out += render_callout_block(block)
+        elif btype == "aiAssist":
+            out += render_ai_assist(block)
         else:
             # fallback — try callout
             out += render_callout_block(block)
@@ -488,8 +586,7 @@ def render_intro(data):
     is_engagement = lab_type == "engagement"
 
     lab_id_parts = meta["labId"].split("_")
-    kw_text  = "lab"
-    sec_text = ".".join(lab_id_parts)   # e.g. "2.3"
+    kw_text, sec_text, _ = lab_names(meta)   # e.g. lab . 1.1, or packet . 2
 
     accent = "#7B68EE" if is_engagement else "#4169E1"
     nav_src = f'{ASSETS}/nav.js'
@@ -711,24 +808,48 @@ def render_purple_team(data):
     return section(hdr + body, "purple team")
 
 
-def render_final_checklist(data):
+def render_final_checklist(data, whats_next=False):
     fc = data.get("finalChecklist", {})
     accent = "#00D26A"
     inner = ""
 
-    # Screenshot table (foundation labs)
+    # Screenshot list — rendered ONCE as "Screenshot Verification" in the
+    # numbered format (John, 2026-11-27: the wrap-up had both a filename
+    # "Screenshots" list and a "Screenshot Verification" list, which is
+    # redundant). The top-level screenshotTable is always the full set of
+    # captures, so a per-screenshot sections entry (a duplicate or a this-unit
+    # subset) is skipped below rather than listed a second time.
     ss_table = fc.get("screenshotTable")
     if ss_table:
-        inner += f'    <h2>Screenshots</h2>\n    <ul class="nx-checklist">\n'
+        inner += f'    <h2>Screenshot Verification</h2>\n    <ul class="nx-checklist">\n'
         for row in ss_table:
             fname = row.get("filename", row.get("file", ""))
-            inner += f'      <li>&#9744; <code>{h(fname)}</code>: {h(row["description"])}</li>\n'
+            code = f'<code>{h(fname)}</code>: ' if fname else ""
+            inner += f'      <li>&#9744; {code}{h(row["description"])}</li>\n'
         inner += '    </ul>\n\n'
+
+    def _is_screenshot_list(sec):
+        if sec.get("type") == "screenshotTable":
+            return True
+        return any(
+            isinstance(it, dict)
+            and ("number" in it or "filename" in it or "file" in it)
+            and "description" in it
+            for it in sec.get("items", [])
+        )
 
     # Checklist sections
     for sec in fc.get("sections", []):
+        # Don't list the screenshots a second time once the table above has.
+        if ss_table and _is_screenshot_list(sec):
+            continue
         sec_title = h(sec.get("label", sec.get("title", "")))
         sec_type  = sec.get("type", "checklist")
+        # A surviving screenshot-quality checklist ("Screenshots" /
+        # "Screenshot Verification") is renamed so its heading doesn't read as a
+        # duplicate of the numbered "Screenshot Verification" list above it.
+        if ss_table and sec_title.strip().lower() in ("screenshots", "screenshot verification"):
+            sec_title = "Screenshot Checklist"
         inner += f'    <h2>{sec_title}</h2>\n    <ul class="nx-checklist">\n'
         for item in sec.get("items", []):
             if isinstance(item, dict):
@@ -780,6 +901,10 @@ def render_final_checklist(data):
     # Deadline / time-zone reminder — single-sourced, renders on every lab & EP.
     inner += render_deadline_callout()
 
+    # Tabbed layout: What's Next closes the Wrap-up tab, not Help (John, 2026-11-27).
+    if whats_next:
+        inner += render_whats_next(data)
+
     hdr  = header("final", "checklist", "Verify all requirements before submitting", accent)
     body = card(inner, accent)
     return section(hdr + body, "final checklist")
@@ -812,7 +937,7 @@ def render_grading_standards(data):
                 weight = h(part.get("weight", ""))
                 inner += f'    <h3>{part_label} ({weight})</h3>\n    <ul>\n'
                 for k, v in (part.get("components") or {}).items():
-                    inner += f'      <li><strong>{h(_camel_to_label(k))} ({h(v)}):</strong></li>\n'
+                    inner += f'      <li><strong>{h(_camel_to_label(k))}</strong> ({h(v)})</li>\n'
                 inner += '    </ul>\n'
                 if "note" in part:
                     inner += f'    <p><em>{h(part["note"])}</em></p>\n\n'
@@ -866,7 +991,15 @@ def render_grading_standards(data):
     return section(hdr + body, "grading standards")
 
 
-def render_need_help(data):
+def render_whats_next(data):
+    wn = (data.get("needHelp") or {}).get("whatsNext")
+    if not wn:
+        return ""
+    wn_text = wn.get("text", wn) if isinstance(wn, dict) else wn
+    return callout_p("nx-blue", "arrow_forward", "What&#8217;s Next", wn_text)
+
+
+def render_need_help(data, whats_next=True):
     nh = data.get("needHelp", {})
     accent = "#4169E1"
     inner = ""
@@ -938,10 +1071,8 @@ def render_need_help(data):
         inner += callout_p(css_cls, icon, title, text)
 
     # What's next
-    whats_next = nh.get("whatsNext")
     if whats_next:
-        wn_text = whats_next.get("text", whats_next) if isinstance(whats_next, dict) else whats_next
-        inner += callout_p("nx-blue", "arrow_forward", "What&#8217;s Next", wn_text)
+        inner += render_whats_next(data)
 
     hdr  = header("need", "help?", "Support resources and course policies", accent)
     body = card(inner, accent)
@@ -951,6 +1082,10 @@ def render_need_help(data):
 # ── Document shell ────────────────────────────────────────────────────────────
 
 def render(data):
+    if data.get("meta", {}).get("layout") == "tabs":
+        # Spring 2027 tabbed layout (render_lab_tabbed.py). Same JSON.
+        from render_lab_tabbed import render_tabbed
+        return render_tabbed(data)
     meta  = data["meta"]
     title = meta["title"]
     lab_id_parts = meta["labId"].split("_")
@@ -986,12 +1121,12 @@ def render(data):
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lab {lab_num}: {title}</title>
+  <title>{lab_names(meta)[2]}: {title}</title>
   <link rel="icon" type="image/png" href="https://jfnewsom.github.io/is3513-assets/favicon.png">
   <link rel="stylesheet" href="../../site.css">
 </head>
 <body>
-<h1 class="nx-sr-only">Lab {lab_num}: {title}</h1>
+<h1 class="nx-sr-only">{lab_names(meta)[2]}: {title}</h1>
 
 {body}
 <script src="https://jfnewsom.github.io/is3513-assets/nav.js"></script>

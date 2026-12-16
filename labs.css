@@ -314,3 +314,20 @@ summary {
   white-space: nowrap;
   border: 0;
 }
+
+/* ── Inline figures / screenshots (render_lab.render_image_block) ───────────── */
+.nx-figure { margin: 1.25rem 0; }
+.nx-figure img { max-width: 100%; height: auto; display: block; border-radius: 8px; }
+.nx-figcaption { margin-top: .5rem; font-size: .9rem; color: #555; font-style: italic; }
+/* Deliberately garish so a placeholder can never be mistaken for a real capture. */
+.nx-figure--placeholder {
+  border: 4px dashed #ff00a0; border-radius: 10px; padding: .5rem;
+  background: repeating-linear-gradient(45deg,#fff0fa,#fff0fa 12px,#ffe3f6 12px,#ffe3f6 24px);
+}
+.nx-figure--placeholder img { outline: 3px solid #39ff14; outline-offset: -3px; }
+.nx-figure-ph-banner {
+  display: flex; align-items: center; gap: .4rem;
+  background: #ff00a0; color: #fff; font-weight: 800; text-transform: uppercase;
+  letter-spacing: .04em; padding: .5rem .75rem; border-radius: 6px; margin-bottom: .5rem;
+}
+.nx-figure-ph-banner code { background: rgba(255,255,255,.25); color: #fff; padding: 0 .3em; border-radius: 3px; }

@@ -10,6 +10,8 @@ Checks (per project standards):
   E  Canvas referenced as a FILE SOURCE ("download from Canvas", etc.)
   E  Lab JSON with no corresponding rendered HTML (stale / never rendered)
   E  Textbook listed as a valid/counting reference (contradicts Citations policy)
+  E  Lab timesheetNote missing or not stating billing status (foundation=internal training, engagement=billable)
+  W  Placeholder duck still present - "duck hunt" (W normally; ERROR under --strict, the merge-into-main gate)
   W  File reference without an accompanying GitHub Pages link
   W  Expected client name absent from a client-facing lab
   W  Known structural bug: two "subheading" keys in one named_section object
@@ -30,6 +32,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent
 QUIET = "--quiet" in sys.argv
+STRICT = "--strict" in sys.argv   # promote the placeholder check to an ERROR for the pre-publish gate
 
 GITHUB_PAGES = "jfnewsom.github.io/is3513-assets"
 EXPECTED_CLIENTS = [
@@ -154,7 +157,7 @@ DENYLIST = [
     {
         "id": "SHOT-RATE",
         "severity": "error",
-        "why": "retired Spring 2026 screenshot rate. Canonical: −2.5 per silently-absent capture.",
+        "why": "retired Spring 2026 screenshot rate. Canonical: −2.5 per qualifying screenshot short of 20.",
         "patterns": [
             rf"{DASH}\s*5\s*(?:%|\s*points?)?\s*(?:each|per)\b[^.;:\n]{{0,30}}\b(?:screenshot|capture)s?\b",
             rf"\b(?:missing|per|each|unverifiable)\s+(?:screenshot|capture)s?\b[^.;:\n]{{0,30}}{DASH}\s*5{NUM_END}",
@@ -163,38 +166,33 @@ DENYLIST = [
         ],
     },
     {
-        "id": "SHOT-QUOTA",
+        "id": "SHOT-FLOOR",
         "severity": "error",
-        "why": ("screenshot QUOTA language — there is no screenshot count in this course, for "
-                "any module. The rule is coverage: take the captures the labs ask for, where "
-                "they ask for them; −2.5 for each callout silently unmet. Publishing a total "
-                "(a floor, a minimum, or a per-module count) re-creates the count model that "
-                "was retired in July, because readers treat the total as the requirement. "
-                "State the rule, never a number."),
+        "why": ("screenshot count other than the 20 floor, or the retired coverage wording. "
+                "Ruled 2026-11-25 (what Fall 2026 was graded against): every module's floor is "
+                "20. Twenty qualifying screenshots earns full credit, -2.5 for each one short of "
+                "20, and extras earn nothing unless they evidence a stretch goal. Any other "
+                "published count (25+, 30, per-lab splits, per-module tables) contradicts the "
+                "floor, and so does the coverage model it replaced ('individually required', "
+                "'silently absent', 'coverage, not count')."),
         "patterns": [
-            r"\b(?:at\s+least|minimum(?:\s+of|\s*:)?|floor(?:\s+of|\s*:)?|need|require[sd]?)"
-            r"\s*:?\s*\d{1,3}\s+(?:\w+\s+){0,2}(?:screenshot|capture)s?\b",
-            r"\b\d{1,3}\s+(?:\w+\s+){0,2}(?:screenshot|capture)s?\s+"
-            r"(?:minimum|floor|required|total|in\s+total)\b",
-            r"(?:screenshot|capture)s?\s*[—–-]\s*\d{1,3}\s+(?:minimum|required|total)",
-            # noun form, but only when asserted — "there is no screenshot quota" is the
-            # correct sentence and must not trip the rule.
-            r"\b(?:screenshot|capture)\s+(?:floor|quota)\s+(?:is|of|for|remains|stays)\b",
-            # Added 2026-11-21. The three patterns above missed every published total in
-            # the course: "individually required (20 total)" in four EP penalty lines, and
-            # bare counts like "save all 9 screenshots" / "You should have 10 screenshots"
-            # in the foundation labs. Any number in front of screenshots/captures is a
-            # count. Lookbehind skips lab numbers ("Lab 5.1 screenshots") and callout
-            # numbers ("#11 screenshots"). Filename ranges are fine and do not match.
-            r"(?<![\d.#])\b\d{1,3}\s+(?:[\w-]+\s+){0,2}(?:screenshot|capture)s\b",
-            r"(?:screenshot|capture)[^.]{0,80}\(\s*\d{1,3}\s+total\s*\)",
-            r"\(\s*\d{1,3}\s+(?:screenshot|capture)s?\s*\)",
-            # "Floor for Module 5 is set by the compressed lab structure" (Lab 5.2 penalty).
-            r"\bfloor\s+for\s+module\s+\d",
-            # "Required captures by module: 20 (M1), 25 (M2), ..." (EP Guide and Screenshot
-            # Requirements, found 2026-11-21 because a student quoted it on Discord).
+            # Any number other than 20 in front of screenshots/captures, with or without a
+            # "+" ("25+ screenshots" slipped past the old rule in Labs 2.3 and 4.3 and the EP
+            # Guide). Lookbehind skips lab numbers ("Lab 5.1 screenshots") and callout
+            # numbers ("#11 screenshots").
+            # "packet 1 Screenshots" is the EP Screenshots tab header, not a count.
+            r"(?<![\d.#])\b(?!\d{1,3}\s+Screenshots\s+Every\s+capture\b)(?!20\b)\d{1,3}\+?\s+(?:[\w-]+\s+){0,2}(?:screenshot|capture)s\b",
+            r"\(\s*(?!20\b)\d{1,3}\s+(?:screenshot|capture)s?\s*\)",
+            r"(?:screenshot|capture)[^.]{0,80}\(\s*(?!20\b)\d{1,3}\s+total\s*\)",
+            # Per-module tables: "Required captures by module: 20 (M1), 25 (M2), ..."
             r"\b(?:screenshot|capture)s?\s+by\s+module\b",
             r"\b\d{1,3}\s*\(M\d\)",
+            r"\bfloor\s+for\s+module\s+\d",
+            # The retired coverage model.
+            r"\bindividually\s+required\b",
+            r"\bsilently[\s-]+absent\b",
+            r"\bcoverage,?\s+not\s+(?:a\s+)?(?:raw\s+)?count\b",
+            r"\bevery\s+numbered\s+(?:screenshot\s+)?capture",
         ],
     },
     {
@@ -265,8 +263,22 @@ DENYLIST = [
         "why": ("Lab 1.0 is a graded Foundation Lab as of 2026-08-14. There are 10 Foundation "
                 "Labs and the drop is 1 of 10."),
         "patterns": [
-            r"\b9\s+Foundation\s+Labs\b",
+            r"\b9\s+(?:Foundation|Training)\s+Labs\b",
             r"\b1\s+of\s+9\b",
+        ],
+    },
+    {
+        "id": "EP-NAME",
+        "severity": "error",
+        "why": ("Renamed 2026-11-27. The culminating assignment is the Module N Engagement Packet "
+                "(short form EP N), never Lab 1.3 / 2.3 / 3.3 / 4.3 / 5.2 or Lab X.3. Labs X.1 and X.2 "
+                "are Training Labs (full name Module N Training Lab M), not Foundation Labs. File URLs "
+                "and labIds (Lab1_3_..., 1_3) stay as they are."),
+        "patterns": [
+            r"\bLabs?\s+[1-4]\.3\b",
+            r"\bLab\s+5\.2\b",
+            r"\bLabs?\s+X\.3\b",
+            r"(?-i:\b[Ff]oundation\s+[Ll]abs?\b)(?!\s*\d)",
         ],
     },
 ]
@@ -401,6 +413,78 @@ def check_lab_rendered(json_path, data):
 
 # ── main ─────────────────────────────────────────────────────────────────────
 
+# ── timesheet-note consistency ────────────────────────────────────
+# Added 2026-11-28. Every graded lab's time guide carries a `timesheetNote` that
+# tells the student how to log the unit's hours; the EP timesheet depends on it.
+# The field drifts when it is reused for an unrelated tip (Lab 4.1 once held a
+# cracking-time caveat; EP 1 and EP 5 held generic "don't rush" tips), silently
+# dropping the logging cue. Enforce that the note states the unit's billing status:
+#   foundation (training) labs  -> time is "internal ... training" (any adjective)
+#   engagement (EP) labs        -> time is "billable"
+# The Module-0 intro lab (1_0) is exempt: it has nothing to log.
+TS_INTERNAL_RE = re.compile(r"internal(?:\s+\w+)?\s+training", re.I)
+TS_BILLABLE_RE = re.compile(r"billable", re.I)
+
+
+def find_timesheet_note(data):
+    def walk(o):
+        if isinstance(o, dict):
+            if "timesheetNote" in o:
+                return o["timesheetNote"]
+            for v in o.values():
+                r = walk(v)
+                if r is not None:
+                    return r
+        elif isinstance(o, list):
+            for v in o:
+                r = walk(v)
+                if r is not None:
+                    return r
+    return walk(data)
+
+
+def check_timesheet_note(path, data, lab_id):
+    if lab_id == "1_0":
+        return  # Module-0 intro lab: nothing to log, nothing to report
+    note = find_timesheet_note(data)
+    if not note or not note.strip():
+        err(path, "no timesheetNote — every graded lab's time guide must tell the "
+                  "student how to log this unit's hours")
+        return
+    if data.get("meta", {}).get("labType", "") == "engagement":
+        if not TS_BILLABLE_RE.search(note):
+            err(path, "timesheetNote doesn't state the unit is client-billable — an "
+                      "engagement lab must tell the student how the EP timesheet bills it")
+    else:
+        if not TS_INTERNAL_RE.search(note):
+            err(path, "timesheetNote doesn't log the hours as internal training — a "
+                      "foundation lab must tell the student to log this unit as internal training")
+
+
+# ── placeholder screenshots ─────────────────────────────────────
+# Added 2026-11-28. Figures seeded with the loud PLACEHOLDER image must be replaced
+# with real captures before the course goes live. It's a WARNING during the build so
+# work can be pushed to the staging branch, and an ERROR under --strict, which is the
+# gate the merge of spring-2027 into main (CI runs `lint_course.py --strict` on PRs to main).
+PLACEHOLDER_IMG_NAME = "placeholder-duck.png"
+
+
+# TEMPORARY (2026-12-15, John): Lab 1.0's placeholder ducks are allowed through the strict
+# gate so the Spring 2027 build can go live on main and be reviewed as it stands. They still
+# show as warnings. REMOVE this list once Lab 1.0 has its real captures.
+DUCKS_ALLOWED_PATHS = ("lab1_0_COMPLETE.json", "Lab1_0_Document_Standards.html")
+
+
+def check_placeholder_images(path, text):
+    n = text.count(PLACEHOLDER_IMG_NAME)
+    if not n:
+        return
+    msg = (f"{n} duck(s) still on the page - go duck hunting "
+           f"(replace with real captures before merging to the live branch)")
+    allowed = any(str(path).endswith(a) for a in DUCKS_ALLOWED_PATHS)
+    (err if STRICT and not allowed else warn)(path, msg)
+
+
 def lint():
     json_files = sorted((REPO / "pages").rglob("*.json"))
     if not json_files:
@@ -420,12 +504,14 @@ def lint():
         check_file_links(rel, data)
         check_double_subheading(jp, data)
         check_retired_values(rel, _flatten_markup(" \n".join(iter_strings(data))))
+        check_placeholder_images(rel, json.dumps(data))
 
         # lab-specific checks
         if "/labs/json/" in rel and jp.name.startswith("lab"):
             lab_id = data.get("meta", {}).get("labId", "").replace(".", "_")
             check_lab_rendered(rel, data)
             check_client_present(rel, data, lab_id)
+            check_timesheet_note(rel, data, lab_id)
 
     # Rendered HTML gets the denylist too. JSON is the source, but a stale render
     # is what students actually read — and the retired rates have historically
@@ -438,6 +524,7 @@ def lint():
             continue
         check_retired_values(rel, _flatten_markup(raw))
         check_swallowed_placeholders(rel, raw)
+        check_placeholder_images(rel, raw)
 
     return
 

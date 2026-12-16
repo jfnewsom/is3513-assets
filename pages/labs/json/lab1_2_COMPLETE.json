@@ -5,12 +5,15 @@
     "labType": "foundation",
     "module": "Module 1: Threat Intelligence &amp; Reconnaissance",
     "chapters": [
-      "Chapter 1: Introduction to Security",
+      "Chapter 1: Introduction and Security Trends",
       "Chapter 2: General Security Concepts"
-    ]
+    ],
+    "layout": "tabs",
+    "heroImage": {"src": "art/web/lab-1-2.webp", "alt": "Binoculars, a magnifying glass, a compass, a radar dish and a notebook around a map table with a pinboard behind it."},
+    "showModuleBanner": true
   },
   "intro": {
-    "overview": "This unit you'll complete NEXUS reconnaissance training by exploring six essential security tools. Each tool serves a specific purpose in the information-gathering phase of security assessments. You'll practice on authorized targets and document your methodology. Next unit, you'll apply these skills against a real client engagement.",
+    "overview": "In this lab you'll complete NEXUS reconnaissance training by exploring six essential security tools. Each tool serves a specific purpose in the information-gathering phase of security assessments. You'll practice on authorized targets and document your methodology. In Engagement Packet 1 you'll apply these skills against a real client engagement.",
     "objectives": [
       "Demonstrate network scanning with nmap (version and script scans)",
       "Perform banner grabbing with netcat",
@@ -29,7 +32,7 @@
     ],
     "clientContext": {
       "client": "Brazos Financial Group",
-      "description": "Dallas-based wealth management firm preparing for an SEC cybersecurity examination. This unit is internal training on reconnaissance and OSINT techniques; in Unit 3 you'll apply these techniques against Brazos's publicly available footprint as the first phase of their assessment.",
+      "description": "Dallas-based wealth management firm preparing for an SEC cybersecurity examination. This lab is internal training on reconnaissance and OSINT techniques; in Engagement Packet 1 you'll apply these techniques against Brazos's publicly available footprint as the first phase of their assessment.",
       "contacts": []
     },
     "callouts": [
@@ -37,20 +40,20 @@
         "type": "warning",
         "title": "Your Authorized Targets",
         "icon": "warning",
-        "text": "Your authorized targets for this lab are <strong>scanme.nmap.org</strong> (Nmap project's official learning target) and <strong>testphp.vulnweb.com</strong> (Acunetix's intentionally vulnerable demo site). Nothing else. Do not scan your roommate's laptop, your employer's network, a random IP you found, or any other site that 'looked interesting.' The Computer Fraud and Abuse Act doesn't care that you were learning. If you want to test something not on this list, ask first. The cost of asking is five minutes."
+        "text": "Your authorized targets for this lab are <strong>scanme.nmap.org</strong> (Nmap project's official learning target) and the <strong>NEXUS training range</strong>, a practice web server you run on your own VM at <code>http://127.0.0.1:8080</code> (Checkpoints 3 and 4). Nothing else. Do not scan your roommate's laptop, your employer's network, a random IP you found, or any other site that 'looked interesting.' The Computer Fraud and Abuse Act doesn't care that you were learning. If you want to test something not on this list, ask first. The cost of asking is five minutes."
       },
       {
         "type": "tip",
-        "title": "Save For Lab 1.3",
+        "title": "Save For EP 1",
         "icon": "folder",
-        "text": "This is Unit 2 of a 3-unit module. Continue saving screenshots to your Module1_Screenshots folder. You'll compile these into your Lab 1.3 Engagement Packet next unit."
+        "text": "This is Lab 1.2, the second of two labs in Module 1. Continue saving screenshots to your Module1_Screenshots folder. You'll compile these into your Module 1 Engagement Packet."
       }
     ],
     "mentorQuote": {
       "character": "Maya Rodriguez",
       "title": "Senior Penetration Tester, NEXUS Security",
       "headshot": "maya-rodriguez.png",
-      "quote": "Reconnaissance is where every engagement begins. Before you touch a target, you need to understand what you're dealing with. These six tools are your foundation. Master them here on authorized targets so you're confident when you face a real client network next unit. Document everything. Your runbook should be detailed enough that another analyst could reproduce your methodology."
+      "quote": "Reconnaissance is where every engagement begins. Before you touch a target, you need to understand what you're dealing with. These six tools are your foundation. Master them here on authorized targets so you're confident when you face a real client network in Engagement Packet 1. Document everything. Your runbook should be detailed enough that another analyst could reproduce your methodology."
     }
   },
   "timeGuide": {
@@ -88,7 +91,7 @@
       "label": "Total Estimated Time",
       "time": "90-120 min"
     },
-    "timesheetNote": "This is Unit 2 of 3. Log these hours as Internal Training on your Lab 1.3 timesheet. Continue saving screenshots to your Module1_Screenshots folder. Screenshots 07 through 13 go directly into your Engagement Packet next unit."
+    "timesheetNote": "This is Lab 1.2, the second of two labs in Module 1. Log these hours as Internal Training on your EP 1 timesheet. Continue saving screenshots to your Module1_Screenshots folder. Screenshots 08 through 14 go directly into your Engagement Packet."
   },
   "checkpoints": [
     {
@@ -113,7 +116,7 @@
               "text": "Run a version detection scan:",
               "command": "nmap -sV scanme.nmap.org",
               "whatThisDoes": {
-                "concept": "The -sV flag tells Nmap to probe open ports and determine what service and version is running on each one. Without it, Nmap only tells you a port is open. With it, you learn what software is listening (e.g., Apache 2.4.7, OpenSSH 6.6.1p1).",
+                "concept": "The -sV flag tells Nmap to probe open ports and determine what service and version is running on each one. Without it, Nmap only tells you a port is open. With it, you learn what software is listening (for example, the name and version of the web server or SSH server).",
                 "output": "Look for the VERSION column in the results table. Each open port should show specific software and version numbers. This information is what makes vulnerability research possible. Check the first line of the report too. The address in parentheses after scanme.nmap.org should not start with 127. If it does, your network&#8217;s DNS is sending you back to your own machine and you are scanning your own VM, which is why every port shows closed. Look up the real address with <code>dig +short scanme.nmap.org @8.8.8.8</code> and scan that address instead."
               }
             },
@@ -152,14 +155,14 @@
           "type": "callout",
           "icon": "photo_camera",
           "title": "Screenshot",
-          "text": "Capture nmap -sV results. Save as 07-nmap-version.png",
+          "text": "Capture nmap -sV results. Save as 08-nmap-version.png",
           "calloutType": "screenshot"
         },
         {
           "type": "callout",
           "icon": "photo_camera",
           "title": "Screenshot",
-          "text": "Capture nmap -sC results. Save as 08-nmap-scripts.png",
+          "text": "Capture nmap -sC results. Save as 09-nmap-scripts.png",
           "calloutType": "screenshot"
         },
         {
@@ -174,10 +177,27 @@
           "calloutType": "commonPitfalls"
         },
         {
+          "type": "aiAssist",
+          "prompts": [
+            {
+              "label": "Explain it",
+              "text": "I'm a student in an undergraduate information security course that uses Principles of Computer Security by Conklin and White (Chapters 1 and 2 so far). In this lab I'm learning reconnaissance tools on my Kali Linux VM: nmap, netcat, dirb, nikto, enum4linux and searchsploit. My only authorized targets are scanme.nmap.org (the Nmap project allows scanning it, and posts that permission on scanme.nmap.org itself; there is no separate policy page elsewhere on nmap.org) and a practice web server running in Docker on my own VM at 127.0.0.1:8080. I'm new to these tools. Keep it short and simple, and explain any term you use. At the end, list the sources your answer is based on, with a link to each and a few words on what that page covers, so I can read them myself and use them as references. Use official documentation, vendor pages, standards or published articles. Only list a page you're sure exists and actually covers what you used it for. If you aren't sure of a page's exact address, name the site and tell me what to search for there instead of guessing a link. Don't do my lab steps for me. Explain what a network port is, what open, closed and filtered mean in an nmap scan, and what the -sV option adds to a scan. When you're done, ask me one question to check that I understood."
+            },
+            {
+              "label": "Go deeper",
+              "text": "I'm a student in an undergraduate information security course that uses Principles of Computer Security by Conklin and White (Chapters 1 and 2 so far). In this lab I'm learning reconnaissance tools on my Kali Linux VM: nmap, netcat, dirb, nikto, enum4linux and searchsploit. My only authorized targets are scanme.nmap.org (the Nmap project allows scanning it, and posts that permission on scanme.nmap.org itself; there is no separate policy page elsewhere on nmap.org) and a practice web server running in Docker on my own VM at 127.0.0.1:8080. I'm new to these tools. Keep it short and simple, and explain any term you use. At the end, list the sources your answer is based on, with a link to each and a few words on what that page covers, so I can read them myself and use them as references. Use official documentation, vendor pages, standards or published articles. Only list a page you're sure exists and actually covers what you used it for. If you aren't sure of a page's exact address, name the site and tell me what to search for there instead of guessing a link. Don't do my lab steps for me. From a defender's point of view, explain what an nmap version scan looks like on the network or in a server's logs, and one or two ways defenders detect or limit scanning. Then explain why attackers scan anyway. If you suggest something to try, keep it to scanme.nmap.org or my own VM."
+            },
+            {
+              "label": "Decode my error",
+              "text": "I'm a student in an undergraduate information security course that uses Principles of Computer Security by Conklin and White (Chapters 1 and 2 so far). In this lab I'm learning reconnaissance tools on my Kali Linux VM: nmap, netcat, dirb, nikto, enum4linux and searchsploit. My only authorized targets are scanme.nmap.org (the Nmap project allows scanning it, and posts that permission on scanme.nmap.org itself; there is no separate policy page elsewhere on nmap.org) and a practice web server running in Docker on my own VM at 127.0.0.1:8080. I'm new to these tools. Keep it short and simple, and explain any term you use. At the end, list the sources your answer is based on, with a link to each and a few words on what that page covers, so I can read them myself and use them as references. Use official documentation, vendor pages, standards or published articles. Only list a page you're sure exists and actually covers what you used it for. If you aren't sure of a page's exact address, name the site and tell me what to search for there instead of guessing a link. Don't do my lab steps for me. Here is an error message I got from nmap:\n\n[paste the whole error message here]\n\nExplain in plain words what it means and which part of the message matters most. Then give the one or two causes that most often produce this exact message (not causes of errors that only look similar), and for each one, what I can check to confirm it. I'll fix it myself."
+            }
+          ]
+        },
+        {
           "type": "callout",
           "icon": "check_circle",
           "title": "What You Should Have",
-          "text": "Scan results showing open ports (typically 22/SSH, 80/HTTP) with service version information like OpenSSH 6.6.1p1 or Apache httpd 2.4.7.",
+          "text": "Scan results showing open ports (typically 22/SSH, 80/HTTP) with a version string for each open service.",
           "calloutType": "whatYouShouldHave"
         },
         {
@@ -193,13 +213,6 @@
           "title": "Dig Deeper",
           "text": "What&#8217;s the difference between a TCP connect scan (-sT) and a SYN scan (-sS)? Why might an attacker prefer one over the other?",
           "calloutType": "digDeeper"
-        },
-        {
-          "type": "callout",
-          "icon": "menu_book",
-          "title": "That&#8217;s a Reference!",
-          "text": "Nmap Reference Guide. Gordon Lyon. Available at: https://nmap.org/book/man.html",
-          "calloutType": "thatsAReference"
         }
       ]
     },
@@ -221,7 +234,7 @@
               "command": "nc -v scanme.nmap.org 22",
               "whatThisDoes": {
                 "concept": "nc (netcat) opens a raw TCP connection to a host and port. The -v flag enables verbose output so you can see the connection status. Port 22 is the standard SSH port.",
-                "output": "You should see a connection message followed by the SSH banner (something like SSH-2.0-OpenSSH_6.6.1p1). This banner reveals the exact software version. That is valuable intel for an attacker."
+                "output": "You should see a connection message followed by the SSH banner (a line starting with SSH-2.0- followed by the server software and its version). This banner reveals the exact software version. That is valuable intel for an attacker."
               }
             },
             {
@@ -263,7 +276,7 @@
           "type": "callout",
           "icon": "photo_camera",
           "title": "Screenshot",
-          "text": "Capture netcat connection showing SSH banner. Save as 09-netcat-banner.png",
+          "text": "Capture netcat connection showing SSH banner. Save as 10-netcat-banner.png",
           "calloutType": "screenshot"
         },
         {
@@ -276,6 +289,23 @@
             "No banner: Some services don&#8217;t display banners until you send data"
           ],
           "calloutType": "commonPitfalls"
+        },
+        {
+          "type": "aiAssist",
+          "prompts": [
+            {
+              "label": "Explain it",
+              "text": "I'm a student in an undergraduate information security course that uses Principles of Computer Security by Conklin and White (Chapters 1 and 2 so far). In this lab I'm learning reconnaissance tools on my Kali Linux VM: nmap, netcat, dirb, nikto, enum4linux and searchsploit. My only authorized targets are scanme.nmap.org (the Nmap project allows scanning it, and posts that permission on scanme.nmap.org itself; there is no separate policy page elsewhere on nmap.org) and a practice web server running in Docker on my own VM at 127.0.0.1:8080. I'm new to these tools. Keep it short and simple, and explain any term you use. At the end, list the sources your answer is based on, with a link to each and a few words on what that page covers, so I can read them myself and use them as references. Use official documentation, vendor pages, standards or published articles. Only list a page you're sure exists and actually covers what you used it for. If you aren't sure of a page's exact address, name the site and tell me what to search for there instead of guessing a link. Don't do my lab steps for me. Explain what a service banner is, and why connecting to a port with netcat makes the service show one. When you're done, ask me one question to check that I understood."
+            },
+            {
+              "label": "Go deeper",
+              "text": "I'm a student in an undergraduate information security course that uses Principles of Computer Security by Conklin and White (Chapters 1 and 2 so far). In this lab I'm learning reconnaissance tools on my Kali Linux VM: nmap, netcat, dirb, nikto, enum4linux and searchsploit. My only authorized targets are scanme.nmap.org (the Nmap project allows scanning it, and posts that permission on scanme.nmap.org itself; there is no separate policy page elsewhere on nmap.org) and a practice web server running in Docker on my own VM at 127.0.0.1:8080. I'm new to these tools. Keep it short and simple, and explain any term you use. At the end, list the sources your answer is based on, with a link to each and a few words on what that page covers, so I can read them myself and use them as references. Use official documentation, vendor pages, standards or published articles. Only list a page you're sure exists and actually covers what you used it for. If you aren't sure of a page's exact address, name the site and tell me what to search for there instead of guessing a link. Don't do my lab steps for me. Explain why the software name and version in a banner are useful to an attacker, how defenders reduce what banners give away, and why hiding a banner on its own isn't real security. If you suggest something to try, keep it to scanme.nmap.org or my own VM."
+            },
+            {
+              "label": "Decode my error",
+              "text": "I'm a student in an undergraduate information security course that uses Principles of Computer Security by Conklin and White (Chapters 1 and 2 so far). In this lab I'm learning reconnaissance tools on my Kali Linux VM: nmap, netcat, dirb, nikto, enum4linux and searchsploit. My only authorized targets are scanme.nmap.org (the Nmap project allows scanning it, and posts that permission on scanme.nmap.org itself; there is no separate policy page elsewhere on nmap.org) and a practice web server running in Docker on my own VM at 127.0.0.1:8080. I'm new to these tools. Keep it short and simple, and explain any term you use. At the end, list the sources your answer is based on, with a link to each and a few words on what that page covers, so I can read them myself and use them as references. Use official documentation, vendor pages, standards or published articles. Only list a page you're sure exists and actually covers what you used it for. If you aren't sure of a page's exact address, name the site and tell me what to search for there instead of guessing a link. Don't do my lab steps for me. Here is an error message I got from netcat:\n\n[paste the whole error message here]\n\nExplain in plain words what it means and which part of the message matters most. Then give the one or two causes that most often produce this exact message (not causes of errors that only look similar), and for each one, what I can check to confirm it. I'll fix it myself."
+            }
+          ]
         },
         {
           "type": "callout",
@@ -297,13 +327,6 @@
           "title": "Dig Deeper",
           "text": "How can administrators hide or modify service banners? Research banner hardening techniques for SSH and HTTP.",
           "calloutType": "digDeeper"
-        },
-        {
-          "type": "callout",
-          "icon": "menu_book",
-          "title": "That&#8217;s a Reference!",
-          "text": "Ncat Users&#8217; Guide. Nmap Project. Available at: https://nmap.org/ncat/guide/",
-          "calloutType": "thatsAReference"
         }
       ]
     },
@@ -313,10 +336,10 @@
       "content": [
         {
           "type": "callout",
-          "icon": "warning",
-          "calloutType": "warning",
-          "title": "If the Target Is Down, Use the NEXUS Range",
-          "text": "<code>testphp.vulnweb.com</code> is a third-party site, not ours, and it has been unreliable this term. Check it before you start: <code>curl -I http://testphp.vulnweb.com</code>. If it does not answer, you are not stuck and you are not skipping this checkpoint. Start the NEXUS training range on your own VM instead:<br><br><code>docker run -d -p 8080:80 --name nexus-range jfnewsom/nexus-range:latest</code><br><br>Then run every command in this checkpoint against <code>http://127.0.0.1:8080</code> in place of the vulnweb address. Same tool, same lesson, same screenshot, same filename. Note in your packet which target you scanned. When you are finished: <code>docker stop nexus-range</code> and <code>docker rm nexus-range</code>."
+          "calloutType": "tip",
+          "title": "Your Target: the NEXUS Training Range",
+          "body": "Checkpoints 3 and 4 scan the NEXUS training range, a practice web server that runs on your own VM using the Docker you installed in Lab 1.1. Start it with the first step below. It keeps running until you stop it, so Checkpoint 4 uses the same one. The range hands back a real mix of response codes: some paths return 200, some 403, and missing ones 404. Read its <code>robots.txt</code> too.",
+          "inline": true
         },
         {
           "type": "narrative",
@@ -328,8 +351,17 @@
           "type": "steps",
           "steps": [
             {
-              "text": "Run dirb against the test target:",
-              "command": "dirb http://testphp.vulnweb.com",
+              "text": "Start the NEXUS training range on your VM:",
+              "command": "docker run -d -p 8080:80 --name nexus-range jfnewsom/nexus-range:latest",
+              "whatThisDoes": {
+                "concept": "<code>-d</code> runs the container in the background, <code>-p 8080:80</code> makes its web server answer on port 8080 of your VM, and <code>--name</code> gives it a name you can stop it by. Run <code>docker ps</code> and confirm <code>nexus-range</code> shows as Up before you scan.",
+                "output": null,
+                "flags": null
+              }
+            },
+            {
+              "text": "Run dirb against the range:",
+              "command": "dirb http://127.0.0.1:8080",
               "whatThisDoes": {
                 "concept": "dirb sends HTTP requests for thousands of common directory and file names (from a wordlist) and reports which ones exist. It&#8217;s a brute-force approach to content discovery: finding pages the site doesn&#8217;t link to publicly.",
                 "output": "Watch for lines showing CODE:200 (the page exists) versus CODE:403 (forbidden but exists) and CODE:301 (redirect). Each discovered path is a potential attack surface."
@@ -363,7 +395,7 @@
           "type": "callout",
           "icon": "photo_camera",
           "title": "Screenshot",
-          "text": "Capture dirb output showing discovered directories. Save as 10-dirb-results.png",
+          "text": "Capture dirb output showing discovered directories. Save as 11-dirb-results.png",
           "calloutType": "screenshot"
         },
         {
@@ -376,6 +408,23 @@
             "Connection errors: Target site must be reachable; test with curl first if dirb fails"
           ],
           "calloutType": "commonPitfalls"
+        },
+        {
+          "type": "aiAssist",
+          "prompts": [
+            {
+              "label": "Explain it",
+              "text": "I'm a student in an undergraduate information security course that uses Principles of Computer Security by Conklin and White (Chapters 1 and 2 so far). In this lab I'm learning reconnaissance tools on my Kali Linux VM: nmap, netcat, dirb, nikto, enum4linux and searchsploit. My only authorized targets are scanme.nmap.org (the Nmap project allows scanning it, and posts that permission on scanme.nmap.org itself; there is no separate policy page elsewhere on nmap.org) and a practice web server running in Docker on my own VM at 127.0.0.1:8080. I'm new to these tools. Keep it short and simple, and explain any term you use. At the end, list the sources your answer is based on, with a link to each and a few words on what that page covers, so I can read them myself and use them as references. Use official documentation, vendor pages, standards or published articles. Only list a page you're sure exists and actually covers what you used it for. If you aren't sure of a page's exact address, name the site and tell me what to search for there instead of guessing a link. Don't do my lab steps for me. Explain what directory brute-forcing is, what a wordlist is, and what the HTTP response codes 200, 403 and 404 tell me about a path on a web server. When you're done, ask me one question to check that I understood."
+            },
+            {
+              "label": "Go deeper",
+              "text": "I'm a student in an undergraduate information security course that uses Principles of Computer Security by Conklin and White (Chapters 1 and 2 so far). In this lab I'm learning reconnaissance tools on my Kali Linux VM: nmap, netcat, dirb, nikto, enum4linux and searchsploit. My only authorized targets are scanme.nmap.org (the Nmap project allows scanning it, and posts that permission on scanme.nmap.org itself; there is no separate policy page elsewhere on nmap.org) and a practice web server running in Docker on my own VM at 127.0.0.1:8080. I'm new to these tools. Keep it short and simple, and explain any term you use. At the end, list the sources your answer is based on, with a link to each and a few words on what that page covers, so I can read them myself and use them as references. Use official documentation, vendor pages, standards or published articles. Only list a page you're sure exists and actually covers what you used it for. If you aren't sure of a page's exact address, name the site and tell me what to search for there instead of guessing a link. Don't do my lab steps for me. Explain what a robots.txt file is for, why attackers read it during reconnaissance, and why a website shouldn't rely on robots.txt to hide anything. If you suggest something to try, keep it to scanme.nmap.org or my own VM."
+            },
+            {
+              "label": "Decode my error",
+              "text": "I'm a student in an undergraduate information security course that uses Principles of Computer Security by Conklin and White (Chapters 1 and 2 so far). In this lab I'm learning reconnaissance tools on my Kali Linux VM: nmap, netcat, dirb, nikto, enum4linux and searchsploit. My only authorized targets are scanme.nmap.org (the Nmap project allows scanning it, and posts that permission on scanme.nmap.org itself; there is no separate policy page elsewhere on nmap.org) and a practice web server running in Docker on my own VM at 127.0.0.1:8080. I'm new to these tools. Keep it short and simple, and explain any term you use. At the end, list the sources your answer is based on, with a link to each and a few words on what that page covers, so I can read them myself and use them as references. Use official documentation, vendor pages, standards or published articles. Only list a page you're sure exists and actually covers what you used it for. If you aren't sure of a page's exact address, name the site and tell me what to search for there instead of guessing a link. Don't do my lab steps for me. Here is an error message I got from dirb:\n\n[paste the whole error message here]\n\nExplain in plain words what it means and which part of the message matters most. Then give the one or two causes that most often produce this exact message (not causes of errors that only look similar), and for each one, what I can check to confirm it. I'll fix it myself."
+            }
+          ]
         },
         {
           "type": "callout",
@@ -397,13 +446,6 @@
           "title": "Dig Deeper",
           "text": "What is CVE and how are vulnerabilities assigned identifiers? Research the lifecycle of a vulnerability from discovery to patch.",
           "calloutType": "digDeeper"
-        },
-        {
-          "type": "callout",
-          "icon": "menu_book",
-          "title": "That&#8217;s a Reference!",
-          "text": "CVE - Common Vulnerabilities and Exposures. MITRE Corporation. Available at: https://cve.mitre.org/about/",
-          "calloutType": "thatsAReference"
         }
       ]
     },
@@ -413,10 +455,10 @@
       "content": [
         {
           "type": "callout",
-          "icon": "warning",
-          "calloutType": "warning",
-          "title": "If the Target Is Down, Use the NEXUS Range",
-          "text": "<code>testphp.vulnweb.com</code> is a third-party site, not ours, and it has been unreliable this term. Check it before you start: <code>curl -I http://testphp.vulnweb.com</code>. If it does not answer, you are not stuck and you are not skipping this checkpoint. Start the NEXUS training range on your own VM instead:<br><br><code>docker run -d -p 8080:80 --name nexus-range jfnewsom/nexus-range:latest</code><br><br>Then run every command in this checkpoint against <code>http://127.0.0.1:8080</code> in place of the vulnweb address. Same tool, same lesson, same screenshot, same filename. Note in your packet which target you scanned. When you are finished: <code>docker stop nexus-range</code> and <code>docker rm nexus-range</code>."
+          "calloutType": "tip",
+          "title": "Same Target as Checkpoint 3",
+          "body": "nikto scans the NEXUS training range you started in Checkpoint 3. If you rebooted or stopped it since, start it again with <code>docker start nexus-range</code> and confirm with <code>docker ps</code>. When nikto finishes, stop and remove the range: <code>docker stop nexus-range</code>, then <code>docker rm nexus-range</code>.",
+          "inline": true
         },
         {
           "type": "narrative",
@@ -428,8 +470,8 @@
           "type": "steps",
           "steps": [
             {
-              "text": "Run nikto against the test target:",
-              "command": "nikto -h http://testphp.vulnweb.com",
+              "text": "Run nikto against the range:",
+              "command": "nikto -h http://127.0.0.1:8080",
               "whatThisDoes": {
                 "concept": "nikto is a web server vulnerability scanner that checks for thousands of known issues: outdated software, dangerous default files, misconfigurations, and insecure headers. The -h flag specifies the target host.",
                 "output": "Each line prefixed with + is a finding. Look for server version disclosures, missing security headers, and OSVDB reference numbers. These findings would go into a real vulnerability assessment report."
@@ -456,7 +498,7 @@
           "type": "callout",
           "icon": "photo_camera",
           "title": "Screenshot",
-          "text": "Capture nikto output showing findings. Save as 11-nikto-results.png",
+          "text": "Capture nikto output showing findings. Save as 12-nikto-results.png",
           "calloutType": "screenshot"
         },
         {
@@ -469,6 +511,23 @@
             "False positives: Verify findings manually; nikto reports potential issues, not confirmed vulnerabilities"
           ],
           "calloutType": "commonPitfalls"
+        },
+        {
+          "type": "aiAssist",
+          "prompts": [
+            {
+              "label": "Explain it",
+              "text": "I'm a student in an undergraduate information security course that uses Principles of Computer Security by Conklin and White (Chapters 1 and 2 so far). In this lab I'm learning reconnaissance tools on my Kali Linux VM: nmap, netcat, dirb, nikto, enum4linux and searchsploit. My only authorized targets are scanme.nmap.org (the Nmap project allows scanning it, and posts that permission on scanme.nmap.org itself; there is no separate policy page elsewhere on nmap.org) and a practice web server running in Docker on my own VM at 127.0.0.1:8080. I'm new to these tools. Keep it short and simple, and explain any term you use. At the end, list the sources your answer is based on, with a link to each and a few words on what that page covers, so I can read them myself and use them as references. Use official documentation, vendor pages, standards or published articles. Only list a page you're sure exists and actually covers what you used it for. If you aren't sure of a page's exact address, name the site and tell me what to search for there instead of guessing a link. Don't do my lab steps for me. Explain the difference between a directory scanner like dirb and a web vulnerability scanner like nikto, and the kinds of issues nikto reports. When you're done, ask me one question to check that I understood."
+            },
+            {
+              "label": "Go deeper",
+              "text": "I'm a student in an undergraduate information security course that uses Principles of Computer Security by Conklin and White (Chapters 1 and 2 so far). In this lab I'm learning reconnaissance tools on my Kali Linux VM: nmap, netcat, dirb, nikto, enum4linux and searchsploit. My only authorized targets are scanme.nmap.org (the Nmap project allows scanning it, and posts that permission on scanme.nmap.org itself; there is no separate policy page elsewhere on nmap.org) and a practice web server running in Docker on my own VM at 127.0.0.1:8080. I'm new to these tools. Keep it short and simple, and explain any term you use. At the end, list the sources your answer is based on, with a link to each and a few words on what that page covers, so I can read them myself and use them as references. Use official documentation, vendor pages, standards or published articles. Only list a page you're sure exists and actually covers what you used it for. If you aren't sure of a page's exact address, name the site and tell me what to search for there instead of guessing a link. Don't do my lab steps for me. Explain why a vulnerability scanner's findings have to be checked by a person before they go in a client report (false positives and false negatives), and how an analyst confirms a finding. If you suggest something to try, keep it to scanme.nmap.org or my own VM."
+            },
+            {
+              "label": "Decode my error",
+              "text": "I'm a student in an undergraduate information security course that uses Principles of Computer Security by Conklin and White (Chapters 1 and 2 so far). In this lab I'm learning reconnaissance tools on my Kali Linux VM: nmap, netcat, dirb, nikto, enum4linux and searchsploit. My only authorized targets are scanme.nmap.org (the Nmap project allows scanning it, and posts that permission on scanme.nmap.org itself; there is no separate policy page elsewhere on nmap.org) and a practice web server running in Docker on my own VM at 127.0.0.1:8080. I'm new to these tools. Keep it short and simple, and explain any term you use. At the end, list the sources your answer is based on, with a link to each and a few words on what that page covers, so I can read them myself and use them as references. Use official documentation, vendor pages, standards or published articles. Only list a page you're sure exists and actually covers what you used it for. If you aren't sure of a page's exact address, name the site and tell me what to search for there instead of guessing a link. Don't do my lab steps for me. Here is an error message I got from docker when I tried to start the practice web server again:\n\n[paste the whole error message here]\n\nExplain in plain words what it means and which part of the message matters most. Then give the one or two causes that most often produce this exact message (not causes of errors that only look similar), and for each one, what I can check to confirm it. I'll fix it myself."
+            }
+          ]
         },
         {
           "type": "callout",
@@ -490,13 +549,6 @@
           "title": "Dig Deeper",
           "text": "How does Nikto identify vulnerabilities? Research the difference between vulnerability scanning and penetration testing.",
           "calloutType": "digDeeper"
-        },
-        {
-          "type": "callout",
-          "icon": "menu_book",
-          "title": "That&#8217;s a Reference!",
-          "text": "Nikto Documentation. CIRT, Inc. Available at: https://cirt.net/Nikto2",
-          "calloutType": "thatsAReference"
         }
       ]
     },
@@ -507,7 +559,7 @@
         {
           "type": "narrative",
           "whatYoureDoing": "Exploring enum4linux capabilities for SMB/Windows enumeration. Since we don&#8217;t have a live SMB target, you&#8217;ll review the tool&#8217;s help output and understand its purpose.",
-          "whyItMatters": "SMB (Server Message Block) is ubiquitous in Windows networks. Enum4linux extracts usernames, shares, group memberships, and password policies. That is critical information for both attackers and security assessments. You&#8217;ll use this tool against the Brazos Financial container next unit."
+          "whyItMatters": "SMB (Server Message Block) is ubiquitous in Windows networks. Enum4linux extracts usernames, shares, group memberships, and password policies. That is critical information for both attackers and security assessments. You&#8217;ll use this tool against the Brazos Financial container in Engagement Packet 1."
         },
         {
           "start": 1,
@@ -517,7 +569,7 @@
               "text": "Review enum4linux help:",
               "command": "enum4linux -h",
               "whatThisDoes": {
-                "concept": "enum4linux is a tool for enumerating information from Windows/Samba systems using the SMB protocol. The -h flag displays all available options. We&#8217;re reviewing the help now because you&#8217;ll use this tool against a live target in Lab 1.3.",
+                "concept": "enum4linux is a tool for enumerating information from Windows/Samba systems using the SMB protocol. The -h flag displays all available options. We&#8217;re reviewing the help now because you&#8217;ll use this tool against a live target in EP 1.",
                 "output": "Focus on the flags listed in the Key Flags callout below. Each flag extracts a different type of information from Windows systems: usernames, file shares, password policies, and group memberships."
               }
             },
@@ -549,7 +601,7 @@
           "type": "callout",
           "icon": "photo_camera",
           "title": "Screenshot",
-          "text": "Capture enum4linux help output. Save as 12-enum4linux-help.png",
+          "text": "Capture enum4linux help output. Save as 13-enum4linux-help.png",
           "calloutType": "screenshot"
         },
         {
@@ -557,10 +609,23 @@
           "icon": "warning",
           "title": "Common Pitfalls",
           "items": [
-            "No SMB target: This checkpoint is documentation only; you&#8217;ll use enum4linux against real targets in Lab 1.3",
+            "No SMB target: This checkpoint is documentation only; you&#8217;ll use enum4linux against real targets in EP 1",
             "Requires SMB access: Target must have ports 139/445 open for enum4linux to work"
           ],
           "calloutType": "commonPitfalls"
+        },
+        {
+          "type": "aiAssist",
+          "prompts": [
+            {
+              "label": "Explain it",
+              "text": "I'm a student in an undergraduate information security course that uses Principles of Computer Security by Conklin and White (Chapters 1 and 2 so far). In this lab I'm learning reconnaissance tools on my Kali Linux VM: nmap, netcat, dirb, nikto, enum4linux and searchsploit. My only authorized targets are scanme.nmap.org (the Nmap project allows scanning it, and posts that permission on scanme.nmap.org itself; there is no separate policy page elsewhere on nmap.org) and a practice web server running in Docker on my own VM at 127.0.0.1:8080. I'm new to these tools. Keep it short and simple, and explain any term you use. At the end, list the sources your answer is based on, with a link to each and a few words on what that page covers, so I can read them myself and use them as references. Use official documentation, vendor pages, standards or published articles. Only list a page you're sure exists and actually covers what you used it for. If you aren't sure of a page's exact address, name the site and tell me what to search for there instead of guessing a link. Don't do my lab steps for me. Explain what SMB is, what it's used for on a network, and what kinds of information enum4linux tries to collect from it. When you're done, ask me one question to check that I understood."
+            },
+            {
+              "label": "Go deeper",
+              "text": "I'm a student in an undergraduate information security course that uses Principles of Computer Security by Conklin and White (Chapters 1 and 2 so far). In this lab I'm learning reconnaissance tools on my Kali Linux VM: nmap, netcat, dirb, nikto, enum4linux and searchsploit. My only authorized targets are scanme.nmap.org (the Nmap project allows scanning it, and posts that permission on scanme.nmap.org itself; there is no separate policy page elsewhere on nmap.org) and a practice web server running in Docker on my own VM at 127.0.0.1:8080. I'm new to these tools. Keep it short and simple, and explain any term you use. At the end, list the sources your answer is based on, with a link to each and a few words on what that page covers, so I can read them myself and use them as references. Use official documentation, vendor pages, standards or published articles. Only list a page you're sure exists and actually covers what you used it for. If you aren't sure of a page's exact address, name the site and tell me what to search for there instead of guessing a link. Don't do my lab steps for me. Explain why SMB has been behind some well-known large attacks, such as the WannaCry ransomware, and what defenders changed afterward. If you suggest something to try, keep it to scanme.nmap.org or my own VM."
+            }
+          ]
         },
         {
           "type": "callout",
@@ -582,13 +647,6 @@
           "title": "Dig Deeper",
           "text": "What is &#8220;null session&#8221; authentication in SMB? Why is it dangerous and how do modern Windows systems mitigate it?",
           "calloutType": "digDeeper"
-        },
-        {
-          "type": "callout",
-          "icon": "menu_book",
-          "title": "That&#8217;s a Reference!",
-          "text": "Enum4linux Manual. Portcullis Labs. Available at: https://github.com/CiscoCXSecurity/enum4linux",
-          "calloutType": "thatsAReference"
         }
       ]
     },
@@ -617,7 +675,7 @@
               "text": "Search for Apache vulnerabilities:",
               "command": "searchsploit apache 2.4",
               "whatThisDoes": {
-                "concept": "This searches the local Exploit-DB for any exploit matching &#8220;apache 2.4.&#8221; In a real engagement, you&#8217;d take the exact version from your Nmap scan (e.g., Apache 2.4.7) and search for known exploits targeting it. This is where reconnaissance becomes actionable.",
+                "concept": "This searches the local Exploit-DB for any exploit matching &#8220;apache 2.4.&#8221; In a real engagement, you&#8217;d take the exact version from your Nmap scan (the server name and version number) and search for known exploits targeting it. This is where reconnaissance becomes actionable.",
                 "output": "You&#8217;ll see a table of matching exploits with titles, types (local, remote, webapps, DoS), and file paths. The path column tells you where the exploit code lives on your system if you need to examine it."
               }
             },
@@ -640,7 +698,7 @@
           "type": "callout",
           "icon": "photo_camera",
           "title": "Screenshot",
-          "text": "Capture searchsploit results for Apache. Save as 13-searchsploit-apache.png",
+          "text": "Capture searchsploit results for Apache. Save as 14-searchsploit-apache.png",
           "calloutType": "screenshot"
         },
         {
@@ -653,6 +711,19 @@
             "Not all exploits work: Many require specific conditions; read the exploit code before attempting"
           ],
           "calloutType": "commonPitfalls"
+        },
+        {
+          "type": "aiAssist",
+          "prompts": [
+            {
+              "label": "Explain it",
+              "text": "I'm a student in an undergraduate information security course that uses Principles of Computer Security by Conklin and White (Chapters 1 and 2 so far). In this lab I'm learning reconnaissance tools on my Kali Linux VM: nmap, netcat, dirb, nikto, enum4linux and searchsploit. My only authorized targets are scanme.nmap.org (the Nmap project allows scanning it, and posts that permission on scanme.nmap.org itself; there is no separate policy page elsewhere on nmap.org) and a practice web server running in Docker on my own VM at 127.0.0.1:8080. I'm new to these tools. Keep it short and simple, and explain any term you use. At the end, list the sources your answer is based on, with a link to each and a few words on what that page covers, so I can read them myself and use them as references. Use official documentation, vendor pages, standards or published articles. Only list a page you're sure exists and actually covers what you used it for. If you aren't sure of a page's exact address, name the site and tell me what to search for there instead of guessing a link. Don't do my lab steps for me. Explain what Exploit-DB and searchsploit are, and the difference between a vulnerability, a CVE and an exploit. When you're done, ask me one question to check that I understood."
+            },
+            {
+              "label": "Go deeper",
+              "text": "I'm a student in an undergraduate information security course that uses Principles of Computer Security by Conklin and White (Chapters 1 and 2 so far). In this lab I'm learning reconnaissance tools on my Kali Linux VM: nmap, netcat, dirb, nikto, enum4linux and searchsploit. My only authorized targets are scanme.nmap.org (the Nmap project allows scanning it, and posts that permission on scanme.nmap.org itself; there is no separate policy page elsewhere on nmap.org) and a practice web server running in Docker on my own VM at 127.0.0.1:8080. I'm new to these tools. Keep it short and simple, and explain any term you use. At the end, list the sources your answer is based on, with a link to each and a few words on what that page covers, so I can read them myself and use them as references. Use official documentation, vendor pages, standards or published articles. Only list a page you're sure exists and actually covers what you used it for. If you aren't sure of a page's exact address, name the site and tell me what to search for there instead of guessing a link. Don't do my lab steps for me. Explain why finding a matching exploit in searchsploit doesn't prove a system is vulnerable, what an analyst checks before reporting it, and why running an exploit against a system you aren't authorized to test is illegal, even for practice."
+            }
+          ]
         },
         {
           "type": "callout",
@@ -674,13 +745,6 @@
           "title": "Dig Deeper",
           "text": "What&#8217;s the difference between a CVE and an exploit? Research how vulnerabilities are disclosed and how long it typically takes for exploits to appear.",
           "calloutType": "digDeeper"
-        },
-        {
-          "type": "callout",
-          "icon": "menu_book",
-          "title": "That&#8217;s a Reference!",
-          "text": "Exploit Database. Offensive Security. Available at: https://www.exploit-db.com/",
-          "calloutType": "thatsAReference"
         }
       ]
     }
@@ -696,7 +760,7 @@
         },
         {
           "label": "Version Intelligence Drives Exploitation",
-          "text": "A version string from nmap or netcat banner grabbing feeds directly into searchsploit. &#8220;Apache 2.4.7&#8221; becomes a CVE list. This chain (discover, identify, research) is the core offensive workflow."
+          "text": "A version string from nmap or netcat banner grabbing feeds directly into searchsploit. A server name and version number becomes a CVE list. This chain (discover, identify, research) is the core offensive workflow."
         },
         {
           "label": "SMB Is a Username Factory",
@@ -727,31 +791,31 @@
   "finalChecklist": {
     "screenshotTable": [
       {
-        "file": "07-nmap-version.png",
+        "file": "08-nmap-version.png",
         "description": "nmap -sV results"
       },
       {
-        "file": "08-nmap-scripts.png",
+        "file": "09-nmap-scripts.png",
         "description": "nmap -sC results"
       },
       {
-        "file": "09-netcat-banner.png",
+        "file": "10-netcat-banner.png",
         "description": "netcat SSH banner"
       },
       {
-        "file": "10-dirb-results.png",
+        "file": "11-dirb-results.png",
         "description": "dirb discovered directories"
       },
       {
-        "file": "11-nikto-results.png",
+        "file": "12-nikto-results.png",
         "description": "nikto scan output"
       },
       {
-        "file": "12-enum4linux-help.png",
+        "file": "13-enum4linux-help.png",
         "description": "enum4linux help"
       },
       {
-        "file": "13-searchsploit-apache.png",
+        "file": "14-searchsploit-apache.png",
         "description": "searchsploit results"
       }
     ],
@@ -759,7 +823,7 @@
       {
         "title": "Screenshot Verification",
         "items": [
-          "Hostname (kali-&lt;your abc123&gt;) visible in terminal screenshots",
+          "Hostname (&lt;your abc123&gt;) visible in terminal screenshots",
           "All screenshots clear and readable",
           "All screenshots saved to Module1_Screenshots folder"
         ]
@@ -781,8 +845,8 @@
         "purpose": "Official nmap test server (network scanning)"
       },
       {
-        "host": "testphp.vulnweb.com",
-        "purpose": "Acunetix test site (web scanning)"
+        "host": "127.0.0.1:8080 (NEXUS training range)",
+        "purpose": "Practice web server on your own VM (web scanning)"
       },
       {
         "host": "Your own Kali VM",
@@ -795,12 +859,16 @@
         "label": "Discord"
       },
       {
-        "detail": "Calendly: calendly.com/john-newsom-utsa",
-        "label": "Office Hours"
-      },
-      {
         "detail": "john.newsom@utsa.edu (private matters only)",
         "label": "Email"
+      },
+      {
+        "detail": "Calendly: calendly.com/john-newsom-utsa (Zoom or in person)",
+        "label": "One-on-One"
+      },
+      {
+        "detail": "Tuesdays, 6:00 p.m. CT: utsa.zoom.us/j/96542097913",
+        "label": "Zoom Drop-In"
       }
     ],
     "lateWorkPolicy": "Late work is not accepted. Drop policies exist for emergencies.",
@@ -822,7 +890,7 @@
     },
     "whatsNext": {
       "type": "nextLab",
-      "text": "Take the Lab 1.2 Quiz in Canvas, then proceed to Lab 1.3: Brazos Financial Reconnaissance Engagement, where you apply all six tools against a real client target."
+      "text": "Take the Lab 1.2 Quiz in Canvas, then proceed to Module 1 Engagement Packet: Brazos Financial Reconnaissance Engagement, where you apply all six tools against a real client target."
     }
   }
 }

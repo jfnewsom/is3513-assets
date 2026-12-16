@@ -6,12 +6,15 @@
   "module": "Module 3: Networks, Cloud &amp; Defense",
   "chapters": [
    "Chapter 9: Network Fundamentals",
-   "Chapter 13: IDS and Network Security (partial)",
+   "Chapter 13: Intrusion Detection Systems and Network Security",
    "Chapter 18: Cloud Computing"
-  ]
+  ],
+  "layout": "tabs",
+  "heroImage": {"src": "art/web/ep-3.webp", "alt": "A clinic building linked by glowing green cables to a server cloud, with two analysts in front."},
+  "showModuleBanner": true
  },
  "intro": {
-  "overview": "This is it: your first live client engagement with real cloud infrastructure. Gulf Coast Healthcare Partners migrated their patient portal to Microsoft Azure after their ransomware incident 18 months ago. Jennifer Walsh (CISO) needs independent validation of network traffic patterns before her upcoming OCR audit. You&#8217;ll connect directly to the Azure-hosted portal, capture live traffic, and apply everything you learned in Units 1 and 2 to deliver a professional Engagement Packet.",
+  "overview": "This is it: your first live client engagement with real cloud infrastructure. Gulf Coast Healthcare Partners migrated their patient portal to Microsoft Azure after their ransomware incident 18 months ago. Jennifer Walsh (CISO) needs independent validation of network traffic patterns before her upcoming OCR audit. You&#8217;ll connect directly to the Azure-hosted portal, capture live traffic, and apply everything you learned in Labs 3.1 and 3.2 to deliver a professional Engagement Packet.",
   "mentorQuote": {
    "character": "Derek Mitchell",
    "title": "Senior Security Engineer (Blue Team Lead), NEXUS Security",
@@ -21,9 +24,9 @@
   "focusAreas": [
    "Cloud infrastructure interaction: SSH into Azure-hosted patient portal",
    "Live Wireshark capture against real cloud infrastructure",
-   "All five Lab 3.2 analysis techniques applied to live traffic",
+   "The Lab 3.2 analysis techniques, plus Protocol Hierarchy, applied to live traffic",
    "Tiered discovery classification (Critical / High / Medium / Low)",
-   "Professional Engagement Packet: three-section structure (Timesheet, Runbook, Client Report)",
+   "Professional Engagement Packet: Part I (Timesheet, Runbook, Analyst Reflection) and Part II (Client Deliverable)",
    "Executive summary writing for a non-technical client audience"
   ],
   "objectives": [
@@ -31,7 +34,7 @@
    "Capture live network traffic using Wireshark on your host",
    "Apply ALL analysis techniques from Lab 3.2 to live capture",
    "Document findings with tiered discovery classification",
-   "Compile three units of work into professional Engagement Packet",
+   "Compile three assignments of work into professional Engagement Packet",
    "Write executive summary addressing Jennifer Walsh&#8217;s concerns"
   ],
   "callouts": [
@@ -46,7 +49,7 @@
     "type": "warning",
     "title": "Minimum Requirements",
     "icon": "warning",
-    "body": "Your Engagement Packet must include: all required sections in order, screenshots 20 through 30 from this unit plus your screenshots from Labs 3.1 and 3.2, VM hostname visible in every screenshot, and a minimum of 10 references. RFCs, man pages, CVE entries, and vendor/NIST documentation all count. Your textbook does NOT count. Use it to find primary sources, then cite those. See the Citations page."
+    "body": "Your Engagement Packet must include: all required sections in order, screenshots 20 through 30 from this packet plus your screenshots from Labs 3.1 and 3.2, VM hostname visible in every screenshot, and a minimum of 10 references. RFCs, man pages, CVE entries, and vendor/NIST documentation all count. Your textbook does NOT count. Use it to find primary sources, then cite those. See the Citations page."
    },
    {
     "type": "warning",
@@ -70,7 +73,7 @@
   "intro": "If you followed directions in Labs 3.1 and 3.2, you already have most of the technical foundation for this Engagement Packet.",
   "sections": [
    {
-    "title": "From Unit 1: Lab 3.1: Network Addressing Fundamentals",
+    "title": "From Lab 3.1: Network Addressing Fundamentals",
     "items": [
      "IP configuration screenshots (<code>ip addr</code>, <code>ip route</code>)",
      "Network interface documentation",
@@ -80,7 +83,7 @@
     ]
    },
    {
-    "title": "From Unit 2: Lab 3.2: Protocol Analysis Tools",
+    "title": "From Lab 3.2: Protocol Analysis Tools",
     "items": [
      "Wireshark installation and configuration notes",
      "Capture filter documentation",
@@ -93,7 +96,7 @@
     ]
    },
    {
-    "title": "New This Unit: Lab 3.3",
+    "title": "New in This Packet: EP 3",
     "items": [
      "Azure SSH connection and live capture",
      "Live traffic analysis with tiered discoveries",
@@ -109,7 +112,7 @@
    {
     "type": "tip",
     "title": "You&#8217;re Already 60 to 70% Done",
-    "text": "If you followed directions in Labs 3.1 and 3.2, you have all the technical foundation documented. This unit is about applying those skills to a live engagement and wrapping it in professional packaging. Gather your <code>Lab3-Screenshots</code> folder and your notes. The hard work is already done."
+    "text": "If you followed directions in Labs 3.1 and 3.2, you have all the technical foundation documented. This packet is about applying those skills to a live engagement and wrapping it in professional packaging. Gather your <code>Lab3-Screenshots</code> folder and your notes. The hard work is already done."
    }
   ]
  },
@@ -140,7 +143,7 @@
    "label": "Total Estimated Time",
    "time": "4 to 5.5 hours"
   },
-  "timesheetNote": "This is a client engagement: <strong>all time this unit is billable to the client</strong> (Gulf Coast Healthcare Partners + LoneStar DevOps). This is significantly more than Foundation Labs because you&#8217;re delivering a complete professional report."
+  "timesheetNote": "This is a client engagement: <strong>all time in this packet is billable to the client</strong> (Gulf Coast Healthcare Partners). This is significantly more than Training Labs because you&#8217;re delivering a complete professional report."
  },
  "checkpoints": [
   {
@@ -177,7 +180,12 @@
        "whatThisDoes": null
       },
       {
-       "text": "Set the abc123 custom property. <strong>Windows:</strong> File &gt; Info &gt; Properties &gt; Advanced Properties &gt; Custom. <strong>Mac:</strong> File &gt; Properties&#8230; &gt; Custom. It has to match the kali-abc123 hostname visible in your screenshots. Together they are how this packet is tied to the machine that produced its evidence.",
+       "text": "Set the abc123 custom property. <strong>Windows:</strong> File &gt; Info &gt; Properties &gt; Advanced Properties &gt; Custom. <strong>Mac:</strong> File &gt; Properties&#8230; &gt; Custom. It has to match the abc123 hostname visible in your screenshots. Together they are how this packet is tied to the machine that produced its evidence.",
+       "command": null,
+       "whatThisDoes": null
+      },
+      {
+       "text": "<strong>Fill in the cover page by hand.</strong> Type your name in the <strong>Analyst / Student</strong> cell and your abc123 in the <strong>abc123 (VM ID)</strong> cell. Nothing on the cover fills itself in from the document properties.",
        "command": null,
        "whatThisDoes": null
       },
@@ -192,7 +200,16 @@
      "type": "callout",
      "calloutType": "tip",
      "title": "Four Mechanics, Every Time",
-     "body": "Word owns your numbering, not you. Caption every figure with References &gt; Insert Caption. Point at a figure with References &gt; Cross-reference, set to &#8216;Only label and number&#8217;. Add every source with References &gt; Insert Citation &gt; Add New Source. Tick <strong>Show All Bibliography Fields</strong> first or you cannot enter a URL. Build the reference list with References &gt; Bibliography; the style is already set to APA. Never type a figure number or a reference by hand.<br><br>If you have forgotten how any of these work, <a href=\"https://jfnewsom.github.io/is3513-assets/pages/labs/Lab1_3_Brazos_Financial_Reconnaissance_Engagement.html\">Lab 1.3, Checkpoint 5</a> walks all four of them step by step."
+     "body": "Word owns your numbering, not you. Caption every figure with References &gt; Insert Caption. Point at a figure with References &gt; Cross-reference, set to &#8216;Only label and number&#8217;. Add every source with References &gt; Insert Citation &gt; Add New Source. Tick <strong>Show All Bibliography Fields</strong> first or you cannot enter a URL. Build the reference list with References &gt; Bibliography; the style is already set to APA. Never type a figure number or a reference by hand.<br><br>If you have forgotten how any of these work, <a href=\"https://jfnewsom.github.io/is3513-assets/pages/labs/Lab1_3_Brazos_Financial_Reconnaissance_Engagement.html\">EP 1, Checkpoint 5</a> walks all four of them step by step."
+    },
+    {
+     "type": "aiAssist",
+     "prompts": [
+      {
+       "label": "Explain it",
+       "text": "I'm a student in an undergraduate information security course that uses Principles of Computer Security by Conklin and White (Chapters 9, 13 and 18 so far). In this assignment I play a junior analyst at a fictional security consulting firm. The fictional client, Gulf Coast Healthcare Partners, hosts a patient portal on a cloud server in Microsoft Azure, and my course gave me permission to connect to it over SSH and HTTP/HTTPS. I capture my own traffic to it with Wireshark and analyze what the capture shows, then write an Engagement Packet in Microsoft Word: an internal part (timesheet, runbook, analyst reflection) and a client report (executive summary, methodology, findings, risk analysis, recommendations). Keep it short and simple, and explain any term you use. At the end, list the sources your answer is based on, with a link to each and a few words on what that page covers, so I can read them myself and use them as references. Use official documentation, vendor pages, standards or published articles. Only list a page you're sure exists and actually covers what you used it for. If you aren't sure of a page's exact address, name the site and tell me what to search for there instead of guessing a link. Microsoft Support page addresses end in a long ID code that can't be guessed, so for those give me the article's exact title instead of a link. Don't do my assignment for me, and don't write any part of my report. Answer only the question I ask below, then end with the source list: don't walk me through the assignment's steps or tell me what to put in my report. Explain how captions and cross-references work in Microsoft Word, and why a figure number Word inserts stays correct when I move figures around, while one I type by hand doesn't. When you're done, ask me one question to check that I understood."
+      }
+     ]
     },
     {
      "type": "callout",
@@ -221,7 +238,7 @@
        "whatThisDoes": null
       },
       {
-       "text": "Identify your active network interface (Wi-Fi or Ethernet).",
+       "text": "Identify the network adapter your traffic really leaves through (your Wi-Fi or Ethernet adapter, not a virtual one). Not sure which that is? Read <strong>Which Adapter Is Which?</strong> just below these steps.",
        "command": null,
        "whatThisDoes": null
       },
@@ -249,6 +266,12 @@
        }
       }
      ]
+    },
+    {
+     "type": "callout",
+     "calloutType": "tip",
+     "title": "Which Adapter Is Which?",
+     "body": "The capture has to run on the adapter your Kali VM&#8217;s traffic actually leaves through. Work it out in three steps instead of guessing:<ol style=\"margin:8px 0 0 20px;\"><li><strong>Find Kali&#8217;s address.</strong> In Kali, run <code>ip -br a</code>. The <code>eth0</code> line shows its address. A private address such as <code>10.211.55.8</code> means your VM software translates Kali&#8217;s traffic on your host. Kali&#8217;s packets then leave your computer through your real Wi-Fi or Ethernet adapter, carrying your host&#8217;s address instead of Kali&#8217;s.</li><li><strong>Find your host&#8217;s real adapter.</strong> Mac: run <code>ifconfig</code> in Terminal. Windows: run <code>ipconfig</code> in PowerShell. The real adapter is the one holding the address of your home or campus network. On a MacBook that is usually <code>en0</code>, the Wi-Fi adapter.</li><li><strong>Pick that same name in Wireshark.</strong> It should show a moving sparkline while you run a command in Kali.</li></ol><strong>Expect this:</strong> in Wireshark on the host, Endpoints and Flow Graph show your host&#8217;s address, not Kali&#8217;s. That is the translation at work, not a mistake.<br><strong>What we saw in testing:</strong> with Parallels on a Mac, the interface named <code>bridge100</code>, the VM network&#8217;s own adapter, stayed empty, and <code>en0</code> captured everything. Other virtual machine software may name its adapters differently, so go by the three steps above. If your capture is still empty after them, post your <code>ip -br a</code> output and your adapter list in Discord, <strong>#module-3-help</strong>."
     },
     {
      "part": "Step 2: Connect to Azure VM",
@@ -465,6 +488,12 @@
     },
     {
      "type": "callout",
+     "calloutType": "tip",
+     "title": "If Your Capture Comes Back Empty",
+     "body": "An empty capture almost always means Wireshark is watching the wrong place, or nothing was sent while it was running. Even if the portal were down or your network blocked SSH, Kali&#8217;s connection attempts would still show up as packets. Work through these in order:<ol style=\"margin:8px 0 0 20px;\"><li><strong>Filter in the right box.</strong> <code>host 104.215.116.139</code> is a capture filter. It goes in the &#8220;...using this filter&#8221; bar on the Wireshark welcome screen, above the interface list, before you start. It turns green when it&#8217;s valid. The display filter bar at the top of the capture window uses different syntax, so the same filter turns red there; the display filter version is <code>ip.addr == 104.215.116.139</code>.</li><li><strong>Right interface.</strong> Pick the interface with the moving sparkline: your real Wi-Fi or Ethernet adapter. Not loopback, a virtual machine adapter or a VPN adapter. Not sure which one that is? See &#8220;Which Adapter Is Which?&#8221; above.</li><li><strong>VPN off.</strong> If a VPN is running on your host, your traffic leaves through the tunnel, and your Wi-Fi interface only sees encrypted packets going to the VPN server.</li><li><strong>Start the capture first, then generate the traffic.</strong> Wireshark only records what happens after you press start. With the capture running, do the SSH connection, the Firefox visits and the curl commands. With this filter, an idle capture stays empty.</li></ol><strong>Quick test:</strong> with the capture running, run <code>curl -I http://gulfcoast-portal.southcentralus.cloudapp.azure.com</code> from the host terminal where you ran nslookup. If packets show up, your filter and interface are good and the problem is on the Kali side. If nothing shows up, it is still one of the four above. Either way, stop and restart the capture before your real run, so the pcap holds only the lab traffic. If SSH from Kali fails right away with &#8220;could not resolve hostname,&#8221; Kali itself has no network connection, which is a different fix: post the error in Discord."
+    },
+    {
+     "type": "callout",
      "icon": "warning",
      "title": "Common Pitfalls",
      "items": [
@@ -481,6 +510,33 @@
      "title": "Textbook Reference",
      "text": "Chapter 18 covers cloud security fundamentals including virtual networks, shared responsibility models, and Azure-specific considerations.",
      "calloutType": "textbookReference"
+    },
+    {
+     "type": "aiAssist",
+     "prompts": [
+      {
+       "label": "Explain it",
+       "text": "I'm a student in an undergraduate information security course that uses Principles of Computer Security by Conklin and White (Chapters 9, 13 and 18 so far). In this assignment I play a junior analyst at a fictional security consulting firm. The fictional client, Gulf Coast Healthcare Partners, hosts a patient portal on a cloud server in Microsoft Azure, and my course gave me permission to connect to it over SSH and HTTP/HTTPS. I capture my own traffic to it with Wireshark and analyze what the capture shows, then write an Engagement Packet in Microsoft Word: an internal part (timesheet, runbook, analyst reflection) and a client report (executive summary, methodology, findings, risk analysis, recommendations). Keep it short and simple, and explain any term you use. At the end, list the sources your answer is based on, with a link to each and a few words on what that page covers, so I can read them myself and use them as references. Use official documentation, vendor pages, standards or published articles. Only list a page you're sure exists and actually covers what you used it for. If you aren't sure of a page's exact address, name the site and tell me what to search for there instead of guessing a link. Microsoft Support page addresses end in a long ID code that can't be guessed, so for those give me the article's exact title instead of a link. Don't do my assignment for me, and don't write any part of my report. Answer only the question I ask below, then end with the source list: don't walk me through the assignment's steps or tell me what to put in my report. Explain what Wireshark on my own computer can and can't see when I connect to a server over SSH, HTTPS and plain HTTP, and why encrypted protocols still show up in a capture. When you're done, ask me one question to check that I understood."
+      },
+      {
+       "label": "Go deeper",
+       "text": "I'm a student in an undergraduate information security course that uses Principles of Computer Security by Conklin and White (Chapters 9, 13 and 18 so far). In this assignment I play a junior analyst at a fictional security consulting firm. The fictional client, Gulf Coast Healthcare Partners, hosts a patient portal on a cloud server in Microsoft Azure, and my course gave me permission to connect to it over SSH and HTTP/HTTPS. I capture my own traffic to it with Wireshark and analyze what the capture shows, then write an Engagement Packet in Microsoft Word: an internal part (timesheet, runbook, analyst reflection) and a client report (executive summary, methodology, findings, risk analysis, recommendations). Keep it short and simple, and explain any term you use. At the end, list the sources your answer is based on, with a link to each and a few words on what that page covers, so I can read them myself and use them as references. Use official documentation, vendor pages, standards or published articles. Only list a page you're sure exists and actually covers what you used it for. If you aren't sure of a page's exact address, name the site and tell me what to search for there instead of guessing a link. Microsoft Support page addresses end in a long ID code that can't be guessed, so for those give me the article's exact title instead of a link. Don't do my assignment for me, and don't write any part of my report. Answer only the question I ask below, then end with the source list: don't walk me through the assignment's steps or tell me what to put in my report. Explain the cloud shared responsibility model: what Microsoft secures and what the customer secures on a virtual machine in Azure, and how customer-side misconfigurations have led to real cloud breaches. If you suggest something to try, keep it to my own computer and the Gulf Coast server my course authorized."
+      },
+      {
+       "label": "Decode my error",
+       "text": "I'm a student in an undergraduate information security course that uses Principles of Computer Security by Conklin and White (Chapters 9, 13 and 18 so far). In this assignment I play a junior analyst at a fictional security consulting firm. The fictional client, Gulf Coast Healthcare Partners, hosts a patient portal on a cloud server in Microsoft Azure, and my course gave me permission to connect to it over SSH and HTTP/HTTPS. I capture my own traffic to it with Wireshark and analyze what the capture shows, then write an Engagement Packet in Microsoft Word: an internal part (timesheet, runbook, analyst reflection) and a client report (executive summary, methodology, findings, risk analysis, recommendations). Keep it short and simple, and explain any term you use. At the end, list the sources your answer is based on, with a link to each and a few words on what that page covers, so I can read them myself and use them as references. Use official documentation, vendor pages, standards or published articles. Only list a page you're sure exists and actually covers what you used it for. If you aren't sure of a page's exact address, name the site and tell me what to search for there instead of guessing a link. Microsoft Support page addresses end in a long ID code that can't be guessed, so for those give me the article's exact title instead of a link. Don't do my assignment for me, and don't write any part of my report. Answer only the question I ask below, then end with the source list: don't walk me through the assignment's steps or tell me what to put in my report. Here is an error message I got when I tried to SSH to the Gulf Coast server:\n\n[paste the whole error message here]\n\nExplain in plain words what it means and which part of the message matters most. Then give the one or two causes that most often produce this exact message (not causes of errors that only look similar), and for each one, what I can check to confirm it. I'll fix it myself."
+      },
+      {
+       "label": "Find my adapter",
+       "text": "I'm a student in an undergraduate information security course that uses Principles of Computer Security by Conklin and White (Chapters 9, 13 and 18 so far). In this assignment I play a junior analyst at a fictional security consulting firm. The fictional client, Gulf Coast Healthcare Partners, hosts a patient portal on a cloud server in Microsoft Azure, and my course gave me permission to connect to it over SSH and HTTP/HTTPS. I capture my own traffic to it with Wireshark and analyze what the capture shows, then write an Engagement Packet in Microsoft Word: an internal part (timesheet, runbook, analyst reflection) and a client report (executive summary, methodology, findings, risk analysis, recommendations). Keep it short and simple, and explain any term you use. At the end, list the sources your answer is based on, with a link to each and a few words on what that page covers, so I can read them myself and use them as references. Use official documentation, vendor pages, standards or published articles. Only list a page you're sure exists and actually covers what you used it for. If you aren't sure of a page's exact address, name the site and tell me what to search for there instead of guessing a link. Microsoft Support page addresses end in a long ID code that can't be guessed, so for those give me the article's exact title instead of a link. Don't do my assignment for me, and don't write any part of my report. Answer only the question I ask below, then end with the source list: don't walk me through the assignment's steps or tell me what to put in my report. Explain what a network adapter (network interface) is and what it means for a virtual machine's traffic to be translated by the host, in plain words. Then explain why Wireshark running on my host only sees my Kali VM's traffic if I choose the adapter the traffic actually leaves through, and why an empty capture usually means I chose the wrong adapter. Use examples that aren't from my assignment. Don't tell me which adapter on my computer to pick, and don't give me commands to run; I'll work that out myself. When you're done, ask me one question to check that I understood."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "calloutType": "tip",
+     "title": "If You Find Sensitive Data",
+     "text": "Prove you could reach it; don&#8217;t take it. Unless the client has authorized it in writing, document that the files exist, where they live, how you got to them and what they are. A directory listing (<code>ls -la</code>) showing names, sizes and timestamps is usually enough evidence. Copying sensitive data off a client&#8217;s system means NEXUS is now holding data it was never supposed to have. Exposed sensitive data is a finding, and on a real engagement it usually gets a same-day call to the client. If you show any file contents as evidence, redact the sensitive details. If you already downloaded something, say so in your Methodology and Runbook, note that you deleted your copies, and delete them."
     },
     {
      "type": "callout",
@@ -504,7 +560,7 @@
      "type": "callout",
      "icon": "menu_book",
      "title": "Use Your Runbook",
-     "text": "You learned all five of these techniques in Lab 3.2. If you need a refresher on any workflow, open the runbook you built during that lab. That&#8217;s exactly what it&#8217;s for. A good runbook means you never have to relearn a tool from scratch.",
+     "text": "You learned four of these techniques in Lab 3.2, and Protocol Hierarchy in Checkpoint 2 above. If you need a refresher on any workflow, open the runbook you built during that lab. That&#8217;s exactly what it&#8217;s for. A good runbook means you never have to relearn a tool from scratch.",
      "calloutType": "tip"
     },
     {
@@ -601,7 +657,7 @@
      "icon": "warning",
      "items": [
       "<strong>Wrong Wireshark interface:</strong> Wireshark must run on your HOST machine, not inside the Kali VM. All browsing, SSH, and curl commands happen inside Kali. Wireshark on the host captures all of it.",
-      "<strong>Single-protocol capture:</strong> Verify Protocol Hierarchy (Statistics → Protocol Hierarchy) before stopping. You need SSH, HTTP, and TLS all present. If you only see one protocol, complete the activities you skipped before stopping the capture.",
+      "<strong>Single-protocol capture:</strong> Verify Protocol Hierarchy (Statistics \u2192 Protocol Hierarchy) before stopping. You need SSH, HTTP, and TLS all present. If you only see one protocol, complete the activities you skipped before stopping the capture.",
       "<strong>Skipping server exploration:</strong> The nginx configuration and /var/www/ listing are findings, not optional steps. These outputs become evidence in your client report, so document them carefully."
      ]
     },
@@ -610,7 +666,20 @@
      "calloutType": "textbookReference",
      "title": "Textbook Reference",
      "icon": "book",
-     "text": "Chapter 18 covers cloud computing fundamentals including Azure's shared responsibility model, virtual networks, and cloud security considerations. Your SSH connection and live capture this unit put Chapter 18 concepts into practice. Cite it in your client report."
+     "text": "Chapter 18 covers cloud computing fundamentals including Azure's shared responsibility model, virtual networks, and cloud security considerations. Your SSH connection and live capture in this packet put Chapter 18 concepts into practice. Cite it in your client report."
+    },
+    {
+     "type": "aiAssist",
+     "prompts": [
+      {
+       "label": "Explain it",
+       "text": "I'm a student in an undergraduate information security course that uses Principles of Computer Security by Conklin and White (Chapters 9, 13 and 18 so far). In this assignment I play a junior analyst at a fictional security consulting firm. The fictional client, Gulf Coast Healthcare Partners, hosts a patient portal on a cloud server in Microsoft Azure, and my course gave me permission to connect to it over SSH and HTTP/HTTPS. I capture my own traffic to it with Wireshark and analyze what the capture shows, then write an Engagement Packet in Microsoft Word: an internal part (timesheet, runbook, analyst reflection) and a client report (executive summary, methodology, findings, risk analysis, recommendations). Keep it short and simple, and explain any term you use. At the end, list the sources your answer is based on, with a link to each and a few words on what that page covers, so I can read them myself and use them as references. Use official documentation, vendor pages, standards or published articles. Only list a page you're sure exists and actually covers what you used it for. If you aren't sure of a page's exact address, name the site and tell me what to search for there instead of guessing a link. Microsoft Support page addresses end in a long ID code that can't be guessed, so for those give me the article's exact title instead of a link. Don't do my assignment for me, and don't write any part of my report. Answer only the question I ask below, then end with the source list: don't walk me through the assignment's steps or tell me what to put in my report. Explain how an analyst decides whether something unusual in a capture is a real security finding or just normal activity, and how to rank findings from critical to informational. When you're done, ask me one question to check that I understood."
+      },
+      {
+       "label": "Go deeper",
+       "text": "I'm a student in an undergraduate information security course that uses Principles of Computer Security by Conklin and White (Chapters 9, 13 and 18 so far). In this assignment I play a junior analyst at a fictional security consulting firm. The fictional client, Gulf Coast Healthcare Partners, hosts a patient portal on a cloud server in Microsoft Azure, and my course gave me permission to connect to it over SSH and HTTP/HTTPS. I capture my own traffic to it with Wireshark and analyze what the capture shows, then write an Engagement Packet in Microsoft Word: an internal part (timesheet, runbook, analyst reflection) and a client report (executive summary, methodology, findings, risk analysis, recommendations). Keep it short and simple, and explain any term you use. At the end, list the sources your answer is based on, with a link to each and a few words on what that page covers, so I can read them myself and use them as references. Use official documentation, vendor pages, standards or published articles. Only list a page you're sure exists and actually covers what you used it for. If you aren't sure of a page's exact address, name the site and tell me what to search for there instead of guessing a link. Microsoft Support page addresses end in a long ID code that can't be guessed, so for those give me the article's exact title instead of a link. Don't do my assignment for me, and don't write any part of my report. Answer only the question I ask below, then end with the source list: don't walk me through the assignment's steps or tell me what to put in my report. Explain what HTTP response headers such as Server can reveal about a web server, which security headers (for example Strict-Transport-Security) a healthcare portal would normally send, and how attackers and defenders each use this information. If you suggest something to try, keep it to my own computer and the Gulf Coast server my course authorized."
+      }
+     ]
     },
     {
      "type": "callout",
@@ -627,7 +696,7 @@
    "content": [
     {
      "type": "narrative",
-     "whatYoureDoing": "Compile your three units of work into a professional Engagement Packet ready for delivery to Gulf Coast Healthcare Partners.",
+     "whatYoureDoing": "Compile your three assignments of work into a professional Engagement Packet ready for delivery to Gulf Coast Healthcare Partners.",
      "whyItMatters": "Technical skills are only half the job. The ability to communicate findings clearly, professionally, and actionably is what separates good analysts from great ones. Jennifer Walsh doesn&#8217;t need raw data. She needs a report she can present to her board."
     },
     {
@@ -641,40 +710,12 @@
     {
      "sections": [
       {
-       "label": "Title Page",
-       "description": "Engagement title, client name, your name, date"
+       "label": "Part I: Internal Packet (40% of grade)",
+       "description": "Timesheet (5%): hours across all three assignments, split Internal Training vs. Client Billable. Labs 3.1 and 3.2 = internal training. Engagement Packet 3 (live traffic analysis for Gulf Coast) = client billable. Runbook (20%): man-page style entries for network addressing and configuration commands (from Lab 3.1), Wireshark filters and analysis techniques (from Lab 3.2), and the Azure connection and live capture workflow (this packet). Commands, filters, expected outputs: enough that another analyst could reproduce your work. Analyst Reflection (15%): honest answers to: what you took from this engagement, expectations vs. reality, how it changed your thinking, how it applies to the field. If you used AI, describe where and how you validated; if not, write N/A."
       },
       {
-       "label": "Executive Summary",
-       "description": "1-page non-technical overview"
-      },
-      {
-       "label": "Table of Contents",
-       "description": "Auto-generated with page numbers"
-      },
-      {
-       "label": "Assessment Results",
-       "description": "Tiered findings with evidence"
-      },
-      {
-       "label": "Risk Analysis",
-       "description": "Business impact assessment"
-      },
-      {
-       "label": "Recommendations",
-       "description": "Prioritized actions"
-      },
-      {
-       "label": "Professional Reflection",
-       "description": "What you learned"
-      },
-      {
-       "label": "References",
-       "description": "Minimum 10 valid references"
-      },
-      {
-       "label": "Appendix",
-       "description": "Raw outputs, additional screenshots"
+       "label": "Part II: Client Deliverable (60% of grade)",
+       "description": "Cover Page, Table of Contents, and Appendix are mechanical requirements (graded via deductions, not additive). Executive Summary (12%): one page MAX but fleshed out: risk posture, findings by severity, top recommendations with business framing, and a clear answer to Jennifer&#8217;s question: escalate or stand down? Methodology (7%): client-facing narrative of your approach. Findings (22%): what the live traffic showed, such as cleartext traffic, certificate problems and server information leakage. Numbered, severity-ordered, with evidence and impact. Risk Analysis (11%): HIPAA implications, OCR audit exposure, patient trust impact. Recommendations (8%): prioritized (immediate fixes vs. longer-term hardening)."
       }
      ],
      "type": "callout",
@@ -684,8 +725,8 @@
      "type": "includeList",
      "title": "Include in Part I (Internal Packet)",
      "items": [
-      "<strong>A. Timesheet (5%)</strong><ul><li>Hours per unit: Lab 3.1 (internal training), Lab 3.2 (internal training), Lab 3.3 (client billable to Gulf Coast Healthcare Partners)</li><li>Date, specific activity name, and hours per line entry (no &#8220;did lab&#8221; entries)</li><li>Internal vs. client-billable split clearly indicated</li><li>Justification narrative for any unusual entries (very high or very low hours on a task)</li><li>Total hours at the bottom</li></ul>",
-      "<strong>B. Runbook (20%)</strong><ul><li>One man-page-style entry per tool used across Labs 3.1, 3.2, and 3.3 (tcpdump, Wireshark, tshark, etc.)</li><li>For each tool: name and purpose, switches used (with one-line explanations), switches not used but worth knowing</li><li>How you used the tool on the Gulf Coast engagement (the actual command or filter you applied)</li><li>What output came back (with screenshot reference)</li><li>What you did with the result (how it fed into your Findings)</li><li>Bar: a colleague picking this up in 3 months should be able to reproduce your engagement</li></ul>",
+      "<strong>A. Timesheet (5%)</strong><ul><li>Hours per lab: Lab 3.1 (internal training), Lab 3.2 (internal training), EP 3 (client billable to Gulf Coast Healthcare Partners)</li><li>Date, specific activity name, and hours per line entry (no &#8220;did lab&#8221; entries)</li><li>Internal vs. client-billable split clearly indicated</li><li>Justification narrative for any unusual entries (very high or very low hours on a task)</li><li>Total hours at the bottom</li></ul>",
+      "<strong>B. Runbook (20%)</strong><ul><li>One man-page-style entry per tool used across Lab 3.1, Lab 3.2 and EP 3 (Wireshark, nslookup, ssh, curl, MX Toolbox, and anything else you used)</li><li>For each tool: name and purpose, switches used (with one-line explanations), switches not used but worth knowing</li><li>How you used the tool on the Gulf Coast engagement (the actual command or filter you applied)</li><li>What output came back (with screenshot reference)</li><li>What you did with the result (how it fed into your Findings)</li><li>Bar: a colleague picking this up in 3 months should be able to reproduce your engagement</li><li>Adding entries and placing screenshots: follow <a href=\"https://jfnewsom.github.io/is3513-assets/pages/support/Engagement_Packet_Guide.html\">Adding a Runbook Entry</a> in the Engagement Packet Guide, the same steps you used in EP 1</li></ul>",
       "<strong>C. Analyst Reflection (15%)</strong><ul><li><strong>Timesheet Self-Audit.</strong> Was there a task or section that took disproportionately long? Describe what made it slow (unfamiliar protocol, Wireshark filter complexity, troubleshooting a capture) and what you&#8217;d do differently next time. Then total your hours: if Maya Rodriguez reviewed your timesheet alongside this deliverable, what conclusion would she draw about your efficiency?</li><li><strong>Professional Reflection.</strong> What worked on this engagement? What didn&#8217;t? If you ran this network analysis engagement for Gulf Coast again next semester with what you know now, what would you do differently? Be specific: &#8220;I&#8217;d filter for suspicious DNS traffic earlier&#8221; is more useful than &#8220;I&#8217;d be more organized.&#8221;</li><li><strong>AI Methodology Reflection.</strong> Where AI helped you on this engagement, and how you validated what it told you. Strong answers describe specific moments of help and the verification step that followed (e.g., &#8220;I asked Claude to explain a TCP retransmission pattern; I confirmed against the Wireshark documentation before writing my finding.&#8221;). &#8220;I didn&#8217;t use AI on this engagement (N/A)&#8221; is acceptable if true, but don&#8217;t claim N/A if your runbook is full of AI-generated explanations.</li><li>No word floor. No required structure. Honest reflection earns credit; filler doesn&#8217;t.</li></ul>"
      ]
     },
@@ -705,7 +746,7 @@
      "icon": "warning",
      "title": "Common Pitfalls",
      "items": [
-      "<strong>Forgetting Units 1 and 2:</strong> Include Labs 3.1 and 3.2 work",
+      "<strong>Forgetting Labs 3.1 and 3.2:</strong> Include Labs 3.1 and 3.2 work",
       "<strong>Technical jargon:</strong> Executive summary must be non-technical",
       "<strong>Missing references:</strong> 10 minimum; man pages count!",
       "<strong>PDF submission:</strong> Must be DOCX format"
@@ -720,10 +761,31 @@
      "text": "Chapter 9 covers network protocol fundamentals: the same protocols you cataloged in Lab 3.2 now appear in your live capture. Chapter 13 discusses IDS/IPS and anomaly detection; your protocol distribution analysis and endpoint statistics are exactly the techniques defenders use for network monitoring."
     },
     {
+     "type": "aiAssist",
+     "prompts": [
+      {
+       "label": "Explain it",
+       "text": "I'm a student in an undergraduate information security course that uses Principles of Computer Security by Conklin and White (Chapters 9, 13 and 18 so far). In this assignment I play a junior analyst at a fictional security consulting firm. The fictional client, Gulf Coast Healthcare Partners, hosts a patient portal on a cloud server in Microsoft Azure, and my course gave me permission to connect to it over SSH and HTTP/HTTPS. I capture my own traffic to it with Wireshark and analyze what the capture shows, then write an Engagement Packet in Microsoft Word: an internal part (timesheet, runbook, analyst reflection) and a client report (executive summary, methodology, findings, risk analysis, recommendations). Keep it short and simple, and explain any term you use. At the end, list the sources your answer is based on, with a link to each and a few words on what that page covers, so I can read them myself and use them as references. Use official documentation, vendor pages, standards or published articles. Only list a page you're sure exists and actually covers what you used it for. If you aren't sure of a page's exact address, name the site and tell me what to search for there instead of guessing a link. Microsoft Support page addresses end in a long ID code that can't be guessed, so for those give me the article's exact title instead of a link. Don't do my assignment for me, and don't write any part of my report. Answer only the question I ask below, then end with the source list: don't walk me through the assignment's steps or tell me what to put in my report. Explain how to judge the risk of a network finding on a healthcare patient portal: what likelihood and impact mean here, and what makes the same finding more or less serious for a hospital than for an ordinary website. When you're done, ask me one question to check that I understood."
+      },
+      {
+       "label": "Review my draft: Executive Summary",
+       "text": "I'm a student in an undergraduate information security course that uses Principles of Computer Security by Conklin and White (Chapters 9, 13 and 18 so far). In this assignment I play a junior analyst at a fictional security consulting firm. The fictional client, Gulf Coast Healthcare Partners, hosts a patient portal on a cloud server in Microsoft Azure, and my course gave me permission to connect to it over SSH and HTTP/HTTPS. I capture my own traffic to it with Wireshark and analyze what the capture shows, then write an Engagement Packet in Microsoft Word: an internal part (timesheet, runbook, analyst reflection) and a client report (executive summary, methodology, findings, risk analysis, recommendations). Keep it short and simple, and explain any term you use. At the end, list the sources your answer is based on, with a link to each and a few words on what that page covers, so I can read them myself and use them as references. Use official documentation, vendor pages, standards or published articles. Only list a page you're sure exists and actually covers what you used it for. If you aren't sure of a page's exact address, name the site and tell me what to search for there instead of guessing a link. Microsoft Support page addresses end in a long ID code that can't be guessed, so for those give me the article's exact title instead of a link. Don't do my assignment for me, and don't write any part of my report. Answer only the question I ask below, then end with the source list: don't walk me through the assignment's steps or tell me what to put in my report. Here is my draft of the Executive Summary for my client report:\n\n[paste your section here]\n\nReview it against this checklist from my assignment: one page at most; the overall risk posture in one or two sentences; a count of findings by severity; the top two or three recommendations, framed in business terms; a clear answer to the client's question of whether to escalate or stand down; readable by a non-technical executive, with no first person, no command output and no jargon an executive wouldn't know; every line tied to patient trust, HIPAA exposure or operational continuity. For each item, tell me whether my draft does it, and what is missing or weak. Don't rewrite my draft or give me replacement sentences; I'll make the changes myself."
+      },
+      {
+       "label": "Review my draft: one finding",
+       "text": "I'm a student in an undergraduate information security course that uses Principles of Computer Security by Conklin and White (Chapters 9, 13 and 18 so far). In this assignment I play a junior analyst at a fictional security consulting firm. The fictional client, Gulf Coast Healthcare Partners, hosts a patient portal on a cloud server in Microsoft Azure, and my course gave me permission to connect to it over SSH and HTTP/HTTPS. I capture my own traffic to it with Wireshark and analyze what the capture shows, then write an Engagement Packet in Microsoft Word: an internal part (timesheet, runbook, analyst reflection) and a client report (executive summary, methodology, findings, risk analysis, recommendations). Keep it short and simple, and explain any term you use. At the end, list the sources your answer is based on, with a link to each and a few words on what that page covers, so I can read them myself and use them as references. Use official documentation, vendor pages, standards or published articles. Only list a page you're sure exists and actually covers what you used it for. If you aren't sure of a page's exact address, name the site and tell me what to search for there instead of guessing a link. Microsoft Support page addresses end in a long ID code that can't be guessed, so for those give me the article's exact title instead of a link. Don't do my assignment for me, and don't write any part of my report. Answer only the question I ask below, then end with the source list: don't walk me through the assignment's steps or tell me what to put in my report. Here is my draft of one finding from my client report:\n\n[paste your section here]\n\nReview it against this checklist from my assignment: numbered; a descriptive title; a severity rating (Critical, High, Medium, Low or Informational); the affected host, service or network segment; a description with specific protocol details and packet evidence; evidence, pointing to a screenshot or capture excerpt; the impact in business terms; and a one-line recommendation. For each item, tell me whether my draft does it, and what is missing or weak. Don't rewrite my draft or give me replacement sentences; I'll make the changes myself."
+      },
+      {
+       "label": "Review my draft: runbook entry",
+       "text": "I'm a student in an undergraduate information security course that uses Principles of Computer Security by Conklin and White (Chapters 9, 13 and 18 so far). In this assignment I play a junior analyst at a fictional security consulting firm. The fictional client, Gulf Coast Healthcare Partners, hosts a patient portal on a cloud server in Microsoft Azure, and my course gave me permission to connect to it over SSH and HTTP/HTTPS. I capture my own traffic to it with Wireshark and analyze what the capture shows, then write an Engagement Packet in Microsoft Word: an internal part (timesheet, runbook, analyst reflection) and a client report (executive summary, methodology, findings, risk analysis, recommendations). Keep it short and simple, and explain any term you use. At the end, list the sources your answer is based on, with a link to each and a few words on what that page covers, so I can read them myself and use them as references. Use official documentation, vendor pages, standards or published articles. Only list a page you're sure exists and actually covers what you used it for. If you aren't sure of a page's exact address, name the site and tell me what to search for there instead of guessing a link. Microsoft Support page addresses end in a long ID code that can't be guessed, so for those give me the article's exact title instead of a link. Don't do my assignment for me, and don't write any part of my report. Answer only the question I ask below, then end with the source list: don't walk me through the assignment's steps or tell me what to put in my report. Here is my draft of one runbook entry from my internal packet:\n\n[paste your section here]\n\nReview it against this checklist from my assignment: the tool's name and purpose; the switches or filters I used, each with a one-line explanation; ones I didn't use but should know; the exact command or filter I ran; what output came back, with a screenshot reference; what I did with the result; and whether a colleague could reproduce my work from it three months from now. For each item, tell me whether my draft does it, and what is missing or weak. Don't rewrite my draft or give me replacement sentences; I'll make the changes myself."
+      }
+     ]
+    },
+    {
      "type": "callout",
      "icon": "check_circle",
      "title": "What You Should Have",
-     "text": "Complete Engagement Packet with all sections. Executive summary answering Jennifer&#8217;s question. Minimum 10 references. Professional formatting ready for client delivery.",
+     "text": "Complete Engagement Packet with all sections. Executive summary answering Jennifer&#8217;s question. Minimum 10 references, each cited at least once in your text. Professional formatting ready for client delivery.",
      "calloutType": "whatYouShouldHave"
     }
    ]
@@ -772,17 +834,17 @@
        "whatThisDoes": null
       },
       {
-       "text": "<strong>Replace or delete EVERY item in square brackets.</strong> Not most of them: all of them. The template ships with roughly <strong>84</strong> bracketed slots: some are places your content goes, some are prompts telling you what belongs there, and <strong>both are scaffolding that must be gone before you submit</strong>. Search for the bracket character itself. <strong>Windows:</strong> Ctrl+F. <strong>Mac:</strong> &#8984;F. Type a single <strong>[</strong> and step through every hit. Replace it with your own work, or delete the line entirely if that section does not apply. Then search again and confirm you get zero results. The runbook skeleton and the finding card are where they hide.",
+       "text": "<strong>Replace or delete EVERY duck.</strong> Not most of them: all of them. The template is full of ducks: some are places your content goes, some are prompts telling you what belongs there, and <strong>both are scaffolding that must be gone before you submit</strong>. Search for the duck itself. <strong>Windows:</strong> Ctrl+F. <strong>Mac:</strong> &#8984;F. Type <strong>🦆</strong> and step through every hit. A search cannot find a picture, so also scroll the whole document for duck pictures where screenshots go. Replace it with your own work, or delete the line entirely if that section does not apply. Then search again and confirm you get zero results, and scroll once more for pictures. The runbook skeleton and the finding card are where they hide.",
        "command": null,
        "whatThisDoes": null
       },
       {
-       "text": "<strong>Check your document properties survived.</strong> <strong>Windows:</strong> File &gt; Info. <strong>Mac:</strong> File &gt; Properties&#8230;. Your abc123 in the Author field and in the abc123 custom property, matching the kali-abc123 hostname visible in your screenshots.",
+       "text": "<strong>Check your document properties survived.</strong> <strong>Windows:</strong> File &gt; Info. <strong>Mac:</strong> File &gt; Properties&#8230;. Your abc123 in the Author field and in the abc123 custom property, matching the abc123 hostname visible in your screenshots.",
        "command": null,
        "whatThisDoes": null
       },
       {
-       "text": "<strong>Look at every screenshot at full size.</strong> Legible, cropped to what matters, kali-abc123 visible in the prompt. A screenshot nobody can read is evidence of nothing.",
+       "text": "<strong>Look at every screenshot at full size.</strong> Legible, cropped to what matters, abc123 visible in the prompt. A screenshot nobody can read is evidence of nothing.",
        "command": null,
        "whatThisDoes": null
       },
@@ -790,14 +852,25 @@
        "text": "<strong>Save as .docx and submit that.</strong> Word format only, not PDF, not Pages, not Google Docs. The file&#8217;s metadata is part of how submissions are verified, and exporting to another format destroys it.",
        "command": null,
        "whatThisDoes": null
+      },
+      {
+       "text": "<strong>Open what you submitted.</strong> Right after you upload, open your submission in Canvas and click the file to preview it. Make sure it&#8217;s your finished Engagement Packet for this lab, not the assignment sheet, not the blank template, and not a previous lab&#8217;s packet. Canvas&#8217;s preview sometimes shows Table of Contents page numbers that don&#8217;t match your file. That is the preview, not your document, and packets are graded in Word.",
+       "command": null,
+       "whatThisDoes": null
       }
      ]
     },
     {
      "type": "callout",
+     "calloutType": "required",
+     "title": "Check the File You Submitted",
+     "body": "Open your submission in Canvas before the due date and confirm it&#8217;s the right file: your finished Engagement Packet for this lab. If you upload the wrong file (the assignment sheet, the blank template, or a previous lab&#8217;s packet), that is what gets graded. You won&#8217;t be given a chance to fix it after the due date."
+    },
+    {
+     "type": "callout",
      "calloutType": "warning",
-     "title": "Leftover Brackets Cost You 10%",
-     "body": "<strong>&minus;10%, flat, triggered by a single surviving bracket.</strong> Not per-item: one is the same as forty, because the failure is the same failure: nobody read the document before sending it. A packet that reaches the client still saying <strong>[what this tool/step accomplishes and why]</strong> or <strong>[Title of your highest-severity finding]</strong> is marked accordingly. It is also the most preventable deduction on the list. <strong>Search for [ and confirm zero results before you submit.</strong>"
+     "title": "Leftover Ducks Cost You 10%",
+     "body": "<strong>&minus;10%, flat, triggered by a single surviving duck.</strong> Not per-item: one is the same as forty, because the failure is the same failure: nobody read the document before sending it. A packet that reaches the client still saying <strong>[what this tool/step accomplishes and why]</strong> or <strong>[Title of your highest-severity finding]</strong> is marked accordingly. It is also the most preventable deduction on the list. <strong>Search for 🦆, scroll for duck pictures, and confirm none are left before you submit.</strong>"
     },
     {
      "type": "callout",
@@ -805,14 +878,23 @@
      "items": [
       "Updating &#8216;page numbers only&#8217; instead of the entire table. The page numbers will be right and the section list will describe a document you no longer have.",
       "Running the field update, then editing one more paragraph, then submitting. Make Ctrl+A and F9 the last thing you do before saving, every time.",
-      "Leaving the bracketed prompts inside the finding card. They are the most-submitted piece of scaffolding in this course.",
+      "Leaving the duck prompts inside the finding card. They are the most-submitted piece of scaffolding in this course.",
       "Submitting a PDF because it &#8216;looks more professional&#8217;. It is not accepted and it strips the metadata."
+     ]
+    },
+    {
+     "type": "aiAssist",
+     "prompts": [
+      {
+       "label": "Decode my error",
+       "text": "I'm a student in an undergraduate information security course that uses Principles of Computer Security by Conklin and White (Chapters 9, 13 and 18 so far). In this assignment I play a junior analyst at a fictional security consulting firm. The fictional client, Gulf Coast Healthcare Partners, hosts a patient portal on a cloud server in Microsoft Azure, and my course gave me permission to connect to it over SSH and HTTP/HTTPS. I capture my own traffic to it with Wireshark and analyze what the capture shows, then write an Engagement Packet in Microsoft Word: an internal part (timesheet, runbook, analyst reflection) and a client report (executive summary, methodology, findings, risk analysis, recommendations). Keep it short and simple, and explain any term you use. At the end, list the sources your answer is based on, with a link to each and a few words on what that page covers, so I can read them myself and use them as references. Use official documentation, vendor pages, standards or published articles. Only list a page you're sure exists and actually covers what you used it for. If you aren't sure of a page's exact address, name the site and tell me what to search for there instead of guessing a link. Microsoft Support page addresses end in a long ID code that can't be guessed, so for those give me the article's exact title instead of a link. Don't do my assignment for me, and don't write any part of my report. Answer only the question I ask below, then end with the source list: don't walk me through the assignment's steps or tell me what to put in my report. Here is an error message I got in my Word document's Table of Contents after I updated it:\n\n[paste the whole error message here]\n\nExplain in plain words what it means and which part of the message matters most. Then give the one or two causes that most often produce this exact message (not causes of errors that only look similar), and for each one, what I can check to confirm it. I'll fix it myself."
+      }
      ]
     },
     {
      "type": "callout",
      "calloutType": "whatYouShouldHave",
-     "body": "A .docx whose Table of Contents matches its Navigation Pane, whose figures are all captioned and cross-referenced with fields, whose reference list was built by Word from sources you actually cited, with no square brackets left anywhere and your abc123 in the document properties."
+     "body": "A .docx whose Table of Contents matches its Navigation Pane, whose figures are all captioned and cross-referenced with fields, whose reference list was built by Word from sources you actually cited, with no ducks left anywhere and your abc123 in the document properties."
     }
    ]
   }
@@ -858,7 +940,7 @@
    },
    {
     "filename": "05-host-kali-config.png",
-    "description": "Capture both your host network config and Kali’s ip addr output (VM name must be visible)"
+    "description": "Capture both your host network config and Kali\u2019s ip addr output (VM name must be visible)"
    },
    {
     "filename": "06-topology-diagram.png",
@@ -866,7 +948,7 @@
    },
    {
     "filename": "07-wireshark-interfaces.png",
-    "description": "Capture Wireshark’s welcome screen showing available interfaces with traffic indicators. Circle or annotate your active interface"
+    "description": "Capture Wireshark\u2019s welcome screen showing available interfaces with traffic indicators. Circle or annotate your active interface"
    },
    {
     "filename": "08-dns-filter.png",
@@ -890,7 +972,7 @@
    },
    {
     "filename": "13-dns.png",
-    "description": "Apply the dns filter and capture the filtered traffic"
+    "description": "No new capture: the DNS row reuses 08-dns-filter.png"
    },
    {
     "filename": "14-icmp.png",
@@ -906,11 +988,11 @@
    },
    {
     "filename": "17-io-graph.png",
-    "description": "Capture the IO Graph showing at least two lines: the default “All Packets” and your custom DNS filter"
+    "description": "Capture the IO Graph showing at least two lines: the default \u201cAll Packets\u201d and your custom DNS filter"
    },
    {
     "filename": "18-flow-graph.png",
-    "description": "Capture the Flow Graph showing TCP packet sequences between hosts. Use “Displayed packets” with a filter applied to keep it readable"
+    "description": "Capture the Flow Graph showing TCP packet sequences between hosts. Use \u201cDisplayed packets\u201d with a filter applied to keep it readable"
    },
    {
     "filename": "19-credential-finding.png",
@@ -934,27 +1016,27 @@
    },
    {
     "filename": "24-protocol-hierarchy-verification.png",
-    "description": "Capture the Protocol Hierarchy window (Statistics → Protocol Hierarchy) showing SSH, HTTP, and TLS traffic all present"
+    "description": "Capture the Protocol Hierarchy window (Statistics \u2192 Protocol Hierarchy) showing SSH, HTTP, and TLS traffic all present"
    },
    {
     "filename": "25-protocol-distribution.png",
-    "description": "Statistics → Protocol Hierarchy: shows the breakdown of all protocols with percentage breakdowns. If you captured #24 with enough detail, you may reuse that screenshot here"
+    "description": "Statistics \u2192 Protocol Hierarchy: shows the breakdown of all protocols with percentage breakdowns. If you captured #24 with enough detail, you may reuse that screenshot here"
    },
    {
     "filename": "26-endpoint-statistics.png",
-    "description": "Statistics → Endpoints: shows every IP address and port that appeared in the capture. Look for unexpected endpoints"
+    "description": "Statistics \u2192 Endpoints: shows every IP address and port that appeared in the capture. Look for unexpected endpoints"
    },
    {
     "filename": "27-tcp-stream.png",
-    "description": "Right-click an HTTP packet → Follow → TCP Stream: reconstructs the full conversation. For HTTP traffic, you can read actual request and response in plain text"
+    "description": "Right-click an HTTP packet \u2192 Follow \u2192 TCP Stream: reconstructs the full conversation. For HTTP traffic, you can read actual request and response in plain text"
    },
    {
     "filename": "28-io-graph.png",
-    "description": "Statistics → IO Graphs: visualizes traffic volume over time. Spikes can indicate automated scanning, data exfiltration, or denial-of-service activity"
+    "description": "Statistics \u2192 IO Graphs: visualizes traffic volume over time. Spikes can indicate automated scanning, data exfiltration, or denial-of-service activity"
    },
    {
     "filename": "29-flow-graph.png",
-    "description": "Statistics → Flow Graph: shows the sequence of packets as a ladder diagram. Useful for understanding TCP handshakes, TLS negotiations, and communication timing"
+    "description": "Statistics \u2192 Flow Graph: shows the sequence of packets as a ladder diagram. Useful for understanding TCP handshakes, TLS negotiations, and communication timing"
    },
    {
     "filename": "30-notable-finding.png",
@@ -1010,14 +1092,14 @@
       "description": "Notable security finding with evidence"
      }
     ],
-    "title": "Screenshots Required (This Unit)"
+    "title": "Screenshots Required (This Packet)"
    },
    {
     "type": "checklist",
     "items": [
      "File format: .docx only (no PDFs)",
      "All screenshots embedded (not linked)",
-     "Minimum 10 references",
+     "Minimum 10 references, each cited at least once in your text",
      "Submitted before deadline"
     ],
     "title": "Submission Requirements"
@@ -1055,7 +1137,7 @@
   "penalties": [
    {
     "penalty": "-2.5%",
-    "condition": "Per silently-absent required capture: missing, illegible, duplicated, or with VM hostname (kali-&lt;your abc123&gt;) not visible. Every numbered capture callout in Module 3 is individually required. A documented failure you captured and explained is not docked."
+    "condition": "Per qualifying screenshot short of 20. A qualifying screenshot is readable, comes from this module&#8217;s labs, shows your abc123 (in the terminal prompt, or in the title bar of the full Kali VM window), and sits inline in the .docx next to the text that references it. Twenty qualifying screenshots earns full screenshot credit. More than 20 earns nothing extra unless a screenshot is your evidence for a stretch goal. Duplicates count once. A documented failure you captured and explained counts."
    },
    {
     "penalty": "-5%",
@@ -1093,16 +1175,20 @@
  "needHelp": {
   "channels": [
    {
-    "detail": "#lab-help",
+    "detail": "#module-3-help",
     "label": "Discord"
-   },
-   {
-    "detail": "Calendly: calendly.com/john-newsom-utsa",
-    "label": "Office Hours"
    },
    {
     "detail": "john.newsom@utsa.edu (private matters only)",
     "label": "Email"
+   },
+   {
+    "detail": "Calendly: calendly.com/john-newsom-utsa (Zoom or in person)",
+    "label": "One-on-One"
+   },
+   {
+    "detail": "Tuesdays, 6:00 p.m. CT: utsa.zoom.us/j/96542097913",
+    "label": "Zoom Drop-In"
    }
   ],
   "lateWorkPolicy": "Late work is not accepted. Drop policies exist for emergencies.",
@@ -1123,7 +1209,7 @@
    "principle": "AI is a tutor, not a ghostwriter."
   },
   "whatsNext": {
-   "text": "Module 4: Threats & Attacks: Next module you'll shift focus to password security with Brazos Financial Group and Alamo Industries as clients. You'll use John the Ripper and Hashcat to crack Windows and Linux password hashes, then document findings and remediation recommendations for both clients."
+   "text": "Module 4: Threats & Attacks: Next module you'll shift focus to password security with Alamo Industries as the client. You'll use John the Ripper and Hashcat to crack Windows and Linux password hashes, then document findings and remediation recommendations for the client."
   }
  }
 }

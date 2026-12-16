@@ -1,0 +1,29 @@
+# Merge gate: keeps placeholder screenshots (and any other lint error) out of the
+# live branch. Runs the course linter in --strict mode, which promotes the loud
+# PLACEHOLDER-DELETE-BEFORE-PUBLISH images from warnings to errors, so a merge into
+# main fails while any placeholder remains.
+#
+# For a hard block, make "strict-lint" a required status check on main
+# (Settings -> Branches -> branch protection) and merge spring-2027 via a PR.
+# The push trigger is a backstop that goes red after the fact if main is pushed directly.
+name: Publish gate (strict lint)
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  strict-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Strict lint (fails on any remaining placeholder image)
+        run: python3 lint_course.py --strict

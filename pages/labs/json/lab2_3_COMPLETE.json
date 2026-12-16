@@ -7,10 +7,13 @@
   "chapters": [
    "Chapter 6: Applied Cryptography",
    "Chapter 7: Public Key Infrastructure"
-  ]
+  ],
+  "layout": "tabs",
+  "heroImage": {"src": "art/web/ep-2.webp", "alt": "A hospital building with a blue cross, an analyst on a ladder fixing a glowing certificate seal above the entrance."},
+  "showModuleBanner": true
  },
  "intro": {
-  "overview": "Gulf Coast Healthcare Partners has a critical problem: their patient portal&#8217;s SSL certificate expired, and HIPAA auditors from the Office for Civil Rights (OCR) are arriving in six units. Protected Health Information (PHI) cannot travel over an unencrypted connection without triggering a reportable breach. Your job is to diagnose the certificate issue, remediate it properly, and document everything for the audit trail.",
+  "overview": "Gulf Coast Healthcare Partners has a critical problem: their patient portal&#8217;s SSL certificate expired, and HIPAA auditors from the Office for Civil Rights (OCR) are arriving in six weeks. An expired certificate means browsers can no longer confirm patients are talking to the real portal, it teaches them to click through security warnings, and it tells auditors nobody was watching the expiration dates. Your job is to diagnose the certificate issue, remediate it properly, and document everything for the audit trail.",
   "mentorQuote": {
    "character": "Maria Delgado, PhD",
    "title": "Security Compliance Specialist, NEXUS Security",
@@ -36,7 +39,7 @@
    },
    {
     "title": "Engagement Packet Compilation",
-    "description": "Assembling three units of work into a single professional deliverable: the Part I (Internal Packet) and Part II (Client Deliverable) structure used by NEXUS Security for all client engagements."
+    "description": "Assembling three assignments of work into a single professional deliverable: the Part I (Internal Packet) and Part II (Client Deliverable) structure used by NEXUS Security for all client engagements."
    }
   ],
   "objectives": [
@@ -57,7 +60,7 @@
     "type": "warning",
     "title": "Minimum Requirements",
     "icon": "warning",
-    "body": "Your Engagement Packet must include: all 12 required sections in order, 25+ screenshots (9 from Lab 2.1, 8 from Lab 2.2, 8+ from Lab 2.3), VM hostname visible in every screenshot, and a minimum of 10 references. Man pages, RFCs, CVE entries, and vendor/NIST documentation all count. Your textbook does NOT count. Use it to find primary sources, then cite those. See the Citations page."
+    "body": "Your Engagement Packet must include: all 12 required sections in order, at least 20 qualifying screenshots from Lab 2.1, Lab 2.2 and EP 2, your abc123 visible in every one, and a minimum of 10 references. Man pages, RFCs, CVE entries, and vendor/NIST documentation all count. Your textbook does NOT count. Use it to find primary sources, then cite those. See the Citations page."
    },
    {
     "type": "warning",
@@ -88,10 +91,10 @@
   }
  },
  "youAlreadyHave": {
-  "intro": "This is NOT starting from scratch. You&#8217;ve been building this report for 3 units.",
+  "intro": "This is NOT starting from scratch. You&#8217;ve been building this report for three assignments.",
   "sections": [
    {
-    "title": "From Unit 1: Lab 2.1: Cryptographic Foundations",
+    "title": "From Lab 2.1: Cryptographic Foundations",
     "items": [
      "Hash function demonstrations (SHA-256 comparison showing avalanche effect)",
      "Symmetric encryption with AES-256-CBC (encrypt and decrypt cycle)",
@@ -101,7 +104,7 @@
     ]
    },
    {
-    "title": "From Unit 2: Lab 2.2: Authentication Systems",
+    "title": "From Lab 2.2: Authentication Systems",
     "items": [
      "SSH key generation: RSA and ED25519 comparison",
      "File permission security demonstration (break/fix cycle)",
@@ -111,7 +114,7 @@
     ]
    },
    {
-    "title": "New This Unit: Lab 2.3",
+    "title": "New in This Packet: EP 2",
     "items": [
      "Title Page, Table of Contents, Executive Summary",
      "Certificate diagnosis and remediation documentation",
@@ -126,13 +129,13 @@
     "type": "callout",
     "calloutType": "tip",
     "title": "You're Already 60 to 70% Done",
-    "body": "If you followed the Unit 1 and 2 instructions, most of your report is already written. This unit is about compilation and analysis, not starting over. Import your existing documentation, add the new analysis sections, and polish for submission."
+    "body": "If you followed the instructions in Labs 2.1 and 2.2, most of your report is already written. This packet is about compilation and analysis, not starting over. Import your existing documentation, add the new analysis sections, and polish for submission."
    },
    {
     "type": "tip",
     "icon": "check_circle",
     "title": "You&#8217;re Already 60 to 70% Done",
-    "text": "If you followed the Unit 1 and 2 instructions, most of your report is already written. This unit is about <strong>compilation and analysis</strong>, not starting over. Import your existing documentation, add the new analysis sections, and polish for submission."
+    "text": "If you followed the instructions in Labs 2.1 and 2.2, most of your report is already written. This packet is about <strong>compilation and analysis</strong>, not starting over. Import your existing documentation, add the new analysis sections, and polish for submission."
    }
   ]
  },
@@ -167,7 +170,7 @@
    "label": "Total Estimated Time",
    "time": "4-5 hours"
   },
-  "timesheetNote": "Unit 3 is your first client-billable unit. Checkpoint 2 and 3 time is billable to Gulf Coast Healthcare Partners. Checkpoint 5 (Engagement Packet compilation) is billable time as well. Document it in your Part I Timesheet. Units 1 and 2 were internal training and are NOT client billable."
+  "timesheetNote": "Engagement Packet 2 is your first client-billable assignment. Checkpoint 2 and 3 time is billable to Gulf Coast Healthcare Partners. Checkpoint 5 (Engagement Packet compilation) is billable time as well. Document it in your Part I Timesheet. Labs 2.1 and 2.2 were internal training and are NOT client billable."
  },
  "checkpoints": [
   {
@@ -204,7 +207,12 @@
        "whatThisDoes": null
       },
       {
-       "text": "Set the abc123 custom property. <strong>Windows:</strong> File &gt; Info &gt; Properties &gt; Advanced Properties &gt; Custom. <strong>Mac:</strong> File &gt; Properties&#8230; &gt; Custom. It has to match the kali-abc123 hostname visible in your screenshots. Together they are how this packet is tied to the machine that produced its evidence.",
+       "text": "Set the abc123 custom property. <strong>Windows:</strong> File &gt; Info &gt; Properties &gt; Advanced Properties &gt; Custom. <strong>Mac:</strong> File &gt; Properties&#8230; &gt; Custom. It has to match the abc123 hostname visible in your screenshots. Together they are how this packet is tied to the machine that produced its evidence.",
+       "command": null,
+       "whatThisDoes": null
+      },
+      {
+       "text": "<strong>Fill in the cover page by hand.</strong> Type your name in the <strong>Analyst / Student</strong> cell and your abc123 in the <strong>abc123 (VM ID)</strong> cell. Nothing on the cover fills itself in from the document properties.",
        "command": null,
        "whatThisDoes": null
       },
@@ -219,7 +227,16 @@
      "type": "callout",
      "calloutType": "tip",
      "title": "Four Mechanics, Every Time",
-     "body": "Word owns your numbering, not you. Caption every figure with References &gt; Insert Caption. Point at a figure with References &gt; Cross-reference, set to &#8216;Only label and number&#8217;. Add every source with References &gt; Insert Citation &gt; Add New Source. Tick <strong>Show All Bibliography Fields</strong> first or you cannot enter a URL. Build the reference list with References &gt; Bibliography; the style is already set to APA. Never type a figure number or a reference by hand.<br><br>If you have forgotten how any of these work, <a href=\"https://jfnewsom.github.io/is3513-assets/pages/labs/Lab1_3_Brazos_Financial_Reconnaissance_Engagement.html\">Lab 1.3, Checkpoint 5</a> walks all four of them step by step."
+     "body": "Word owns your numbering, not you. Caption every figure with References &gt; Insert Caption. Point at a figure with References &gt; Cross-reference, set to &#8216;Only label and number&#8217;. Add every source with References &gt; Insert Citation &gt; Add New Source. Tick <strong>Show All Bibliography Fields</strong> first or you cannot enter a URL. Build the reference list with References &gt; Bibliography; the style is already set to APA. Never type a figure number or a reference by hand.<br><br>If you have forgotten how any of these work, <a href=\"https://jfnewsom.github.io/is3513-assets/pages/labs/Lab1_3_Brazos_Financial_Reconnaissance_Engagement.html\">EP 1, Checkpoint 5</a> walks all four of them step by step."
+    },
+    {
+     "type": "aiAssist",
+     "prompts": [
+      {
+       "label": "Explain it",
+       "text": "I'm a student in an undergraduate information security course that uses Principles of Computer Security by Conklin and White (Chapters 6 and 11 so far). In this assignment I play a junior analyst at a fictional security consulting firm. The fictional client, Gulf Coast Healthcare Partners, has a patient portal whose TLS certificate expired. The portal is simulated by a Docker container on my own Kali Linux VM (HTTPS at localhost:443, SSH at localhost port 2222), and that container is my only authorized target. I fix the certificate, then write an Engagement Packet in Microsoft Word: an internal part (timesheet, runbook, analyst reflection) and a client report (executive summary, methodology, findings, risk analysis, recommendations). Keep it short and simple, and explain any term you use. At the end, list the sources your answer is based on, with a link to each and a few words on what that page covers, so I can read them myself and use them as references. Use official documentation, vendor pages, standards or published articles. Only list a page you're sure exists and actually covers what you used it for. If you aren't sure of a page's exact address, name the site and tell me what to search for there instead of guessing a link. Microsoft Support page addresses end in a long ID code that can't be guessed, so for those give me the article's exact title instead of a link. Don't do my assignment for me, and don't write any part of my report. Answer only the question I ask below, then end with the source list: don't walk me through the assignment's steps or tell me what to put in my report. Explain how Microsoft Word's citation tools work (adding a source, inserting a citation, and the bibliography field), and why they beat typing references by hand. When you're done, ask me one question to check that I understood."
+      }
+     ]
     },
     {
      "type": "callout",
@@ -257,7 +274,7 @@
        "command": "sudo docker run -d -p 443:443 -p 2222:22 --name gulfcoast-portal jfnewsom/gulfcoast-portal",
        "whatThisDoes": {
         "concept": "This downloads and starts a Docker container simulating Gulf Coast&#8217;s patient portal: an Apache web server with a deliberately expired SSL certificate.",
-        "output": "Docker prints a long container ID. Give the portal a few seconds to start before you open Firefox. If Docker reports <code>port is already allocated</code>, Brazos from Lab 1.3 is still running and holding port 443. Run <code>docker stop brazos</code>, then <code>docker rm gulfcoast-portal</code> (the failed run left a container with that name), then run this line again.",
+        "output": "Docker prints a long container ID. Give the portal a few seconds to start before you open Firefox. If Docker reports <code>port is already allocated</code>, Brazos from EP 1 is still running and holding port 443. Run <code>docker stop brazos</code>, then <code>docker rm gulfcoast-portal</code> (the failed run left a container with that name), then run this line again.",
         "flags": [
          {
           "flag": "-d",
@@ -300,12 +317,12 @@
      "type": "callout",
      "icon": "photo_camera",
      "title": "Screenshot",
-     "text": "Capture Firefox&#8217;s certificate viewer with the Validity section showing the Not After date in the past. Save as <code>gulfcoast-01-initial-error.png</code>",
+     "text": "Capture Firefox&#8217;s certificate viewer with the Validity section showing the Not After date in the past. Save as <code>18-gulfcoast-initial-error.png</code>",
      "calloutType": "screenshot"
     },
     {
      "part": null,
-     "start": 1,
+     "start": 2,
      "type": "steps",
      "steps": [
       {
@@ -340,7 +357,7 @@
      "type": "callout",
      "icon": "photo_camera",
      "title": "Screenshot",
-     "text": "Capture the openssl output showing the expired certificate dates. Save as <code>gulfcoast-02-cert-expired.png</code>",
+     "text": "Capture the openssl output showing the expired certificate dates. Save as <code>19-gulfcoast-cert-expired.png</code>",
      "calloutType": "screenshot"
     },
     {
@@ -348,11 +365,28 @@
      "icon": "warning",
      "title": "Common Pitfalls",
      "items": [
-      "<strong>Port conflict:</strong> <code>port is already allocated</code> means another container holds port 443 or 2222, usually Brazos from Lab 1.3. Run <code>docker stop brazos</code> and <code>docker rm gulfcoast-portal</code>, then run the line again",
+      "<strong>Port conflict:</strong> <code>port is already allocated</code> means another container holds port 443 or 2222, usually Brazos from EP 1. Run <code>docker stop brazos</code> and <code>docker rm gulfcoast-portal</code>, then run the line again",
       "<strong>Docker not running:</strong> If you get a &#8220;permission denied&#8221; error, make sure Docker is running and try adding <code>sudo</code>",
       "<strong>Take screenshots NOW:</strong> get your &#8220;before&#8221; evidence before you change anything. If you miss one, remove the container (<code>docker rm -f gulfcoast-portal</code>) and run it again. The image always starts with the expired certificate. The new container has a new SSH host key, so run <code>ssh-keygen -R '[localhost]:2222'</code> before you SSH in again. Note the rebuild in your runbook."
      ],
      "calloutType": "commonPitfalls"
+    },
+    {
+     "type": "aiAssist",
+     "prompts": [
+      {
+       "label": "Explain it",
+       "text": "I'm a student in an undergraduate information security course that uses Principles of Computer Security by Conklin and White (Chapters 6 and 11 so far). In this assignment I play a junior analyst at a fictional security consulting firm. The fictional client, Gulf Coast Healthcare Partners, has a patient portal whose TLS certificate expired. The portal is simulated by a Docker container on my own Kali Linux VM (HTTPS at localhost:443, SSH at localhost port 2222), and that container is my only authorized target. I fix the certificate, then write an Engagement Packet in Microsoft Word: an internal part (timesheet, runbook, analyst reflection) and a client report (executive summary, methodology, findings, risk analysis, recommendations). Keep it short and simple, and explain any term you use. At the end, list the sources your answer is based on, with a link to each and a few words on what that page covers, so I can read them myself and use them as references. Use official documentation, vendor pages, standards or published articles. Only list a page you're sure exists and actually covers what you used it for. If you aren't sure of a page's exact address, name the site and tell me what to search for there instead of guessing a link. Microsoft Support page addresses end in a long ID code that can't be guessed, so for those give me the article's exact title instead of a link. Don't do my assignment for me, and don't write any part of my report. Answer only the question I ask below, then end with the source list: don't walk me through the assignment's steps or tell me what to put in my report. Explain what a TLS certificate is, what its notBefore and notAfter dates mean, and what a browser checks before it trusts a certificate. When you're done, ask me one question to check that I understood."
+      },
+      {
+       "label": "Go deeper",
+       "text": "I'm a student in an undergraduate information security course that uses Principles of Computer Security by Conklin and White (Chapters 6 and 11 so far). In this assignment I play a junior analyst at a fictional security consulting firm. The fictional client, Gulf Coast Healthcare Partners, has a patient portal whose TLS certificate expired. The portal is simulated by a Docker container on my own Kali Linux VM (HTTPS at localhost:443, SSH at localhost port 2222), and that container is my only authorized target. I fix the certificate, then write an Engagement Packet in Microsoft Word: an internal part (timesheet, runbook, analyst reflection) and a client report (executive summary, methodology, findings, risk analysis, recommendations). Keep it short and simple, and explain any term you use. At the end, list the sources your answer is based on, with a link to each and a few words on what that page covers, so I can read them myself and use them as references. Use official documentation, vendor pages, standards or published articles. Only list a page you're sure exists and actually covers what you used it for. If you aren't sure of a page's exact address, name the site and tell me what to search for there instead of guessing a link. Microsoft Support page addresses end in a long ID code that can't be guessed, so for those give me the article's exact title instead of a link. Don't do my assignment for me, and don't write any part of my report. Answer only the question I ask below, then end with the source list: don't walk me through the assignment's steps or tell me what to put in my report. Explain why organizations still let certificates expire, what kinds of outages that has caused, and how automated renewal (such as ACME) and a certificate inventory prevent it."
+      },
+      {
+       "label": "Decode my error",
+       "text": "I'm a student in an undergraduate information security course that uses Principles of Computer Security by Conklin and White (Chapters 6 and 11 so far). In this assignment I play a junior analyst at a fictional security consulting firm. The fictional client, Gulf Coast Healthcare Partners, has a patient portal whose TLS certificate expired. The portal is simulated by a Docker container on my own Kali Linux VM (HTTPS at localhost:443, SSH at localhost port 2222), and that container is my only authorized target. I fix the certificate, then write an Engagement Packet in Microsoft Word: an internal part (timesheet, runbook, analyst reflection) and a client report (executive summary, methodology, findings, risk analysis, recommendations). Keep it short and simple, and explain any term you use. At the end, list the sources your answer is based on, with a link to each and a few words on what that page covers, so I can read them myself and use them as references. Use official documentation, vendor pages, standards or published articles. Only list a page you're sure exists and actually covers what you used it for. If you aren't sure of a page's exact address, name the site and tell me what to search for there instead of guessing a link. Microsoft Support page addresses end in a long ID code that can't be guessed, so for those give me the article's exact title instead of a link. Don't do my assignment for me, and don't write any part of my report. Answer only the question I ask below, then end with the source list: don't walk me through the assignment's steps or tell me what to put in my report. Here is an error message I got when I started the Gulf Coast portal container:\n\n[paste the whole error message here]\n\nExplain in plain words what it means and which part of the message matters most. Then give the one or two causes that most often produce this exact message (not causes of errors that only look similar), and for each one, what I can check to confirm it. I'll fix it myself."
+      }
+     ]
     },
     {
      "type": "callout",
@@ -375,13 +409,6 @@
      "title": "Dig Deeper",
      "text": "What is a self-signed certificate and when is it appropriate to use one? Research the trust implications of self-signed vs. CA-signed certificates.",
      "calloutType": "digDeeper"
-    },
-    {
-     "type": "callout",
-     "icon": "menu_book",
-     "title": "That&#8217;s a Reference!",
-     "text": "Chapter 7 discusses certificate types and PKI hierarchy. Let&#8217;s Encrypt documentation explains the value of CA-signed certificates: https://letsencrypt.org/docs/",
-     "calloutType": "thatsAReference"
     }
    ]
   },
@@ -434,6 +461,12 @@
      ]
     },
     {
+     "type": "callout",
+     "calloutType": "tip",
+     "title": "Your abc123 Inside the Container",
+     "body": "Once you SSH in, the prompt belongs to the container (<code>student@...</code>), not your VM, so your abc123 is not in it. For screenshots taken in this session, either keep the Kali prompt line where you typed the <code>ssh</code> command in frame, or capture the entire Kali VM window so your abc123 shows in its title bar."
+    },
+    {
      "part": "Part B: Generate a new Certificate Signing Request (CSR)",
      "start": 1,
      "type": "steps",
@@ -470,7 +503,7 @@
      "type": "callout",
      "icon": "photo_camera",
      "title": "Screenshot",
-     "text": "Capture the CSR generation command and output. Save as <code>gulfcoast-03-csr-generation.png</code>",
+     "text": "Capture the CSR generation command and output. Save as <code>20-gulfcoast-csr-generation.png</code>",
      "calloutType": "screenshot"
     },
     {
@@ -514,7 +547,7 @@
      "type": "callout",
      "icon": "photo_camera",
      "title": "Screenshot",
-     "text": "Capture the CA signing command and &#8220;self-signature ok&#8221; output. Save as <code>gulfcoast-04-cert-signing.png</code>",
+     "text": "Capture the CA signing command and &#8220;self-signature ok&#8221; output. Save as <code>21-gulfcoast-cert-signing.png</code>",
      "calloutType": "screenshot"
     },
     {
@@ -534,7 +567,7 @@
      "type": "callout",
      "icon": "photo_camera",
      "title": "Screenshot",
-     "text": "Capture the certificate installation command. Save as <code>gulfcoast-05-cert-installation.png</code>",
+     "text": "Capture the certificate installation command. Save as <code>22-gulfcoast-cert-installation.png</code>",
      "calloutType": "screenshot"
     },
     {
@@ -547,6 +580,23 @@
       "<strong>Subject mismatch:</strong> The CN (Common Name) must match the server hostname in the certificate"
      ],
      "calloutType": "commonPitfalls"
+    },
+    {
+     "type": "aiAssist",
+     "prompts": [
+      {
+       "label": "Explain it",
+       "text": "I'm a student in an undergraduate information security course that uses Principles of Computer Security by Conklin and White (Chapters 6 and 11 so far). In this assignment I play a junior analyst at a fictional security consulting firm. The fictional client, Gulf Coast Healthcare Partners, has a patient portal whose TLS certificate expired. The portal is simulated by a Docker container on my own Kali Linux VM (HTTPS at localhost:443, SSH at localhost port 2222), and that container is my only authorized target. I fix the certificate, then write an Engagement Packet in Microsoft Word: an internal part (timesheet, runbook, analyst reflection) and a client report (executive summary, methodology, findings, risk analysis, recommendations). Keep it short and simple, and explain any term you use. At the end, list the sources your answer is based on, with a link to each and a few words on what that page covers, so I can read them myself and use them as references. Use official documentation, vendor pages, standards or published articles. Only list a page you're sure exists and actually covers what you used it for. If you aren't sure of a page's exact address, name the site and tell me what to search for there instead of guessing a link. Microsoft Support page addresses end in a long ID code that can't be guessed, so for those give me the article's exact title instead of a link. Don't do my assignment for me, and don't write any part of my report. Answer only the question I ask below, then end with the source list: don't walk me through the assignment's steps or tell me what to put in my report. Explain what a certificate signing request is, what is inside it, how a certificate authority turns it into a signed certificate, and why a certificate can be renewed with the same private key. When you're done, ask me one question to check that I understood."
+      },
+      {
+       "label": "Go deeper",
+       "text": "I'm a student in an undergraduate information security course that uses Principles of Computer Security by Conklin and White (Chapters 6 and 11 so far). In this assignment I play a junior analyst at a fictional security consulting firm. The fictional client, Gulf Coast Healthcare Partners, has a patient portal whose TLS certificate expired. The portal is simulated by a Docker container on my own Kali Linux VM (HTTPS at localhost:443, SSH at localhost port 2222), and that container is my only authorized target. I fix the certificate, then write an Engagement Packet in Microsoft Word: an internal part (timesheet, runbook, analyst reflection) and a client report (executive summary, methodology, findings, risk analysis, recommendations). Keep it short and simple, and explain any term you use. At the end, list the sources your answer is based on, with a link to each and a few words on what that page covers, so I can read them myself and use them as references. Use official documentation, vendor pages, standards or published articles. Only list a page you're sure exists and actually covers what you used it for. If you aren't sure of a page's exact address, name the site and tell me what to search for there instead of guessing a link. Microsoft Support page addresses end in a long ID code that can't be guessed, so for those give me the article's exact title instead of a link. Don't do my assignment for me, and don't write any part of my report. Answer only the question I ask below, then end with the source list: don't walk me through the assignment's steps or tell me what to put in my report. Explain what an attacker could do with a stolen certificate authority private key compared with a stolen server private key, and how organizations protect CA keys. If you suggest something to try, keep it to the Gulf Coast container on my own VM."
+      },
+      {
+       "label": "Decode my error",
+       "text": "I'm a student in an undergraduate information security course that uses Principles of Computer Security by Conklin and White (Chapters 6 and 11 so far). In this assignment I play a junior analyst at a fictional security consulting firm. The fictional client, Gulf Coast Healthcare Partners, has a patient portal whose TLS certificate expired. The portal is simulated by a Docker container on my own Kali Linux VM (HTTPS at localhost:443, SSH at localhost port 2222), and that container is my only authorized target. I fix the certificate, then write an Engagement Packet in Microsoft Word: an internal part (timesheet, runbook, analyst reflection) and a client report (executive summary, methodology, findings, risk analysis, recommendations). Keep it short and simple, and explain any term you use. At the end, list the sources your answer is based on, with a link to each and a few words on what that page covers, so I can read them myself and use them as references. Use official documentation, vendor pages, standards or published articles. Only list a page you're sure exists and actually covers what you used it for. If you aren't sure of a page's exact address, name the site and tell me what to search for there instead of guessing a link. Microsoft Support page addresses end in a long ID code that can't be guessed, so for those give me the article's exact title instead of a link. Don't do my assignment for me, and don't write any part of my report. Answer only the question I ask below, then end with the source list: don't walk me through the assignment's steps or tell me what to put in my report. Here is an error message I got from OpenSSL when I tried to sign the certificate request with the CA:\n\n[paste the whole error message here]\n\nExplain in plain words what it means and which part of the message matters most. Then give the one or two causes that most often produce this exact message (not causes of errors that only look similar), and for each one, what I can check to confirm it. I'll fix it myself."
+      }
+     ]
     },
     {
      "type": "callout",
@@ -599,12 +649,12 @@
      "type": "callout",
      "icon": "photo_camera",
      "title": "Screenshot",
-     "text": "Capture the Apache restart and container restart. Save as <code>gulfcoast-06-apache-restart.png</code>",
+     "text": "Capture the Apache restart and container restart. Save as <code>23-gulfcoast-apache-restart.png</code>",
      "calloutType": "screenshot"
     },
     {
      "part": null,
-     "start": 1,
+     "start": 3,
      "type": "steps",
      "steps": [
       {
@@ -627,12 +677,12 @@
      "type": "callout",
      "icon": "photo_camera",
      "title": "Screenshot",
-     "text": "Capture the new certificate dates showing future expiration. Save as <code>gulfcoast-07-cert-valid.png</code>",
+     "text": "Capture the new certificate dates showing future expiration. Save as <code>24-gulfcoast-cert-valid.png</code>",
      "calloutType": "screenshot"
     },
     {
      "part": null,
-     "start": 1,
+     "start": 4,
      "type": "steps",
      "steps": [
       {
@@ -646,7 +696,7 @@
      "type": "callout",
      "icon": "photo_camera",
      "title": "Screenshot",
-     "text": "Capture Firefox&#8217;s certificate viewer with the Validity section showing the new dates. Save as <code>gulfcoast-08-browser-success.png</code>",
+     "text": "Capture Firefox&#8217;s certificate viewer with the Validity section showing the new dates. Save as <code>25-gulfcoast-browser-success.png</code>",
      "calloutType": "screenshot"
     },
     {
@@ -686,7 +736,7 @@
      "type": "callout",
      "icon": "search",
      "title": "Bonus Discovery",
-     "text": "SSH back in and investigate the areas listed above. Document anything concerning in your report. These bonus findings strengthen your deliverable and demonstrate thoroughness to the client.",
+     "text": "SSH back in and investigate the areas listed above. Document anything concerning in your report. These bonus findings strengthen your deliverable and demonstrate thoroughness to the client. You don&#8217;t need to fix them on the container. Write each one up as a numbered finding with a severity rating, and give it a matching entry in Recommendations: what Gulf Coast should do, how much effort it takes, and when.",
      "calloutType": "goBeyond"
     },
     {
@@ -700,6 +750,25 @@
       "Trust warning persists in browser; this is separate from expiration. Firefox shows SEC_ERROR_UNKNOWN_ISSUER because it doesn&#8217;t trust Gulf Coast&#8217;s internal CA. Your openssl verification is the authoritative check, and the certificate viewer&#8217;s dates confirm it. The warning does not mean your fix failed.",
       "Missing &#8220;before&#8221; screenshots; if you missed them, remove the container (<code>docker rm -f gulfcoast-portal</code>) and run it again. The image always starts with the expired certificate. The new container has a new SSH host key, so run <code>ssh-keygen -R '[localhost]:2222'</code> before you SSH in again. Note the rebuild in your runbook. Rebuilding undoes your fix, so redo Checkpoint 2 afterward."
      ]
+    },
+    {
+     "type": "aiAssist",
+     "prompts": [
+      {
+       "label": "Explain it",
+       "text": "I'm a student in an undergraduate information security course that uses Principles of Computer Security by Conklin and White (Chapters 6 and 11 so far). In this assignment I play a junior analyst at a fictional security consulting firm. The fictional client, Gulf Coast Healthcare Partners, has a patient portal whose TLS certificate expired. The portal is simulated by a Docker container on my own Kali Linux VM (HTTPS at localhost:443, SSH at localhost port 2222), and that container is my only authorized target. I fix the certificate, then write an Engagement Packet in Microsoft Word: an internal part (timesheet, runbook, analyst reflection) and a client report (executive summary, methodology, findings, risk analysis, recommendations). Keep it short and simple, and explain any term you use. At the end, list the sources your answer is based on, with a link to each and a few words on what that page covers, so I can read them myself and use them as references. Use official documentation, vendor pages, standards or published articles. Only list a page you're sure exists and actually covers what you used it for. If you aren't sure of a page's exact address, name the site and tell me what to search for there instead of guessing a link. Microsoft Support page addresses end in a long ID code that can't be guessed, so for those give me the article's exact title instead of a link. Don't do my assignment for me, and don't write any part of my report. Answer only the question I ask below, then end with the source list: don't walk me through the assignment's steps or tell me what to put in my report. Explain why a browser can still warn about a renewed certificate when it was signed by a company's own internal certificate authority, and how an organization gets its internal CA trusted on its own computers. When you're done, ask me one question to check that I understood."
+      },
+      {
+       "label": "Go deeper",
+       "text": "I'm a student in an undergraduate information security course that uses Principles of Computer Security by Conklin and White (Chapters 6 and 11 so far). In this assignment I play a junior analyst at a fictional security consulting firm. The fictional client, Gulf Coast Healthcare Partners, has a patient portal whose TLS certificate expired. The portal is simulated by a Docker container on my own Kali Linux VM (HTTPS at localhost:443, SSH at localhost port 2222), and that container is my only authorized target. I fix the certificate, then write an Engagement Packet in Microsoft Word: an internal part (timesheet, runbook, analyst reflection) and a client report (executive summary, methodology, findings, risk analysis, recommendations). Keep it short and simple, and explain any term you use. At the end, list the sources your answer is based on, with a link to each and a few words on what that page covers, so I can read them myself and use them as references. Use official documentation, vendor pages, standards or published articles. Only list a page you're sure exists and actually covers what you used it for. If you aren't sure of a page's exact address, name the site and tell me what to search for there instead of guessing a link. Microsoft Support page addresses end in a long ID code that can't be guessed, so for those give me the article's exact title instead of a link. Don't do my assignment for me, and don't write any part of my report. Answer only the question I ask below, then end with the source list: don't walk me through the assignment's steps or tell me what to put in my report. Explain why SHA-1 certificate signatures and old TLS versions such as 1.0 and 1.1 are considered weak, and how an analyst checks which ones a server allows. If you suggest something to try, keep it to the Gulf Coast container on my own VM."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "calloutType": "tip",
+     "title": "If You Find Sensitive Data",
+     "text": "Prove you could reach it; don&#8217;t take it. Unless the client has authorized it in writing, document that the files exist, where they live, how you got to them and what they are. A directory listing (<code>ls -la</code>) showing names, sizes and timestamps is usually enough evidence. Copying sensitive data off a client&#8217;s system means NEXUS is now holding data it was never supposed to have. Exposed sensitive data is a finding, and on a real engagement it usually gets a same-day call to the client. If you show any file contents as evidence, redact the sensitive details. If you already downloaded something, say so in your Methodology and Runbook, note that you deleted your copies, and delete them."
     },
     {
      "type": "callout",
@@ -724,8 +793,8 @@
    "content": [
     {
      "type": "narrative",
-     "whatYoureDoing": "Compiling all three units of Module 2 work into a professional Engagement Packet.",
-     "whyItMatters": "This isn&#8217;t just an academic assignment. It&#8217;s a professional deliverable. In six units, Jennifer Walsh presents this documentation to OCR auditors as evidence of due diligence."
+     "whatYoureDoing": "Compiling all three assignments of Module 2 work into a professional Engagement Packet.",
+     "whyItMatters": "This isn&#8217;t just an academic assignment. It&#8217;s a professional deliverable. In six weeks, Jennifer Walsh presents this documentation to OCR auditors as evidence of due diligence."
     },
     {
      "type": "callout",
@@ -738,7 +807,7 @@
      "sections": [
       {
        "label": "Part I: Internal Packet (40% of grade)",
-       "description": "Timesheet (5%): hours across all 3 units, split Internal Training vs. Client Billable. Units 1 and 2 (Lab 2.1 and 2.2 work) = internal training. Unit 3 (certificate remediation for Gulf Coast) = client billable. Runbook (20%): man-page style entries for cryptographic operations (from Lab 2.1), authentication systems and SSH configuration (from Lab 2.2), and certificate remediation workflow (this unit). Commands, flags, expected outputs: enough that another analyst could reproduce your work. Analyst Reflection (15%): honest answers to: what you took from this engagement, expectations vs. reality, how it changed your thinking, how it applies to the field. If you used AI, describe where and how you validated; if not, write N/A."
+       "description": "Timesheet (5%): hours across all three assignments, split Internal Training vs. Client Billable. Labs 2.1 and 2.2 = internal training. Engagement Packet 2 (certificate remediation for Gulf Coast) = client billable. Runbook (20%): man-page style entries for cryptographic operations (from Lab 2.1), authentication systems and SSH configuration (from Lab 2.2), and certificate remediation workflow (this packet). Commands, flags, expected outputs: enough that another analyst could reproduce your work. Analyst Reflection (15%): honest answers to: what you took from this engagement, expectations vs. reality, how it changed your thinking, how it applies to the field. If you used AI, describe where and how you validated; if not, write N/A."
       },
       {
        "label": "Part II: Client Deliverable (60% of grade)",
@@ -752,8 +821,8 @@
      "type": "includeList",
      "title": "Include in Part I (Internal Packet)",
      "items": [
-      "<strong>A. Timesheet (5%)</strong><ul><li>Hours per unit: Lab 2.1 (internal training), Lab 2.2 (internal training), Lab 2.3 (client billable to Gulf Coast Healthcare Partners)</li><li>Date, specific activity name, and hours per line entry (no &#8220;did lab&#8221; entries)</li><li>Internal vs. client-billable split clearly indicated</li><li>Justification narrative for any unusual entries (very high or very low hours on a task)</li><li>Total hours at the bottom</li></ul>",
-      "<strong>B. Runbook (20%)</strong><ul><li>One man-page-style entry per tool used across Labs 2.1, 2.2, and 2.3 (openssl, ssh-keygen, certutil, curl, etc.)</li><li>For each tool: name and purpose, switches used (with one-line explanations), switches not used but worth knowing</li><li>How you used the tool on the Gulf Coast engagement (the actual command you ran)</li><li>What output came back (with screenshot reference)</li><li>What you did with the result (how it fed into your remediation steps or findings)</li><li>Bar: a colleague picking this up in 3 months should be able to reproduce your engagement</li></ul>",
+      "<strong>A. Timesheet (5%)</strong><ul><li>Hours per lab: Lab 2.1 (internal training), Lab 2.2 (internal training), EP 2 (client billable to Gulf Coast Healthcare Partners)</li><li>Date, specific activity name, and hours per line entry (no &#8220;did lab&#8221; entries)</li><li>Internal vs. client-billable split clearly indicated</li><li>Justification narrative for any unusual entries (very high or very low hours on a task)</li><li>Total hours at the bottom</li></ul>",
+      "<strong>B. Runbook (20%)</strong><ul><li>One man-page-style entry per tool used across Lab 2.1, Lab 2.2 and EP 2 (for example sha256sum, openssl, ssh-keygen, ssh, chmod and docker)</li><li>For each tool: name and purpose, switches used (with one-line explanations), switches not used but worth knowing</li><li>How you used the tool on the Gulf Coast engagement (the actual command you ran)</li><li>What output came back (with screenshot reference)</li><li>What you did with the result (how it fed into your remediation steps or findings)</li><li>Bar: a colleague picking this up in 3 months should be able to reproduce your engagement</li><li>Adding entries and placing screenshots: follow <a href=\"https://jfnewsom.github.io/is3513-assets/pages/support/Engagement_Packet_Guide.html\">Adding a Runbook Entry</a> in the Engagement Packet Guide, the same steps you used in EP 1</li></ul>",
       "<strong>C. Analyst Reflection (15%)</strong><ul><li><strong>Timesheet Self-Audit.</strong> Was there a task or section that took disproportionately long? Describe what made it slow (unfamiliar tool, certificate chain debugging, troubleshooting an error) and what you&#8217;d do differently next time. Then total your hours: if Maya Rodriguez reviewed your timesheet alongside this deliverable, what conclusion would she draw about your efficiency?</li><li><strong>Professional Reflection.</strong> What worked on this engagement? What didn&#8217;t? If you ran this certificate remediation engagement for Gulf Coast again next semester with what you know now, what would you do differently? Be specific: &#8220;I&#8217;d test the chain validation earlier&#8221; is more useful than &#8220;I&#8217;d be more organized.&#8221;</li><li><strong>AI Methodology Reflection.</strong> Where AI helped you on this engagement, and how you validated what it told you. Strong answers describe specific moments of help and the verification step that followed (e.g., &#8220;I asked Claude to explain an X.509 extension; I confirmed against RFC 5280 before writing my finding.&#8221;). &#8220;I didn&#8217;t use AI on this engagement (N/A)&#8221; is acceptable if true, but don&#8217;t claim N/A if your runbook is full of AI-generated explanations.</li><li>No word floor. No required structure. Honest reflection earns credit; filler doesn&#8217;t.</li></ul>"
      ]
     },
@@ -763,7 +832,7 @@
      "items": [
       "<strong>Executive Summary (12%)</strong><ul><li><strong>One page maximum.</strong> Hard limit; exceeding it is a Tier 2 deduction (&#8722;10%)</li><li>Overall risk posture in 1 or 2 sentences</li><li>Count of findings by severity (e.g., &#8220;2 Critical, 4 High, 3 Medium&#8221;)</li><li>Top 2 or 3 recommendations with business framing</li><li>Board-readable: no first person, no command output, no jargon unfamiliar to a non-technical executive</li><li>The &#8220;money page&#8221; for Jennifer Walsh: every line should tie to patient trust, HIPAA exposure, or operational continuity</li></ul>",
       "<strong>Methodology (7%)</strong><ul><li>3 to 4 paragraph narrative of your engagement approach</li><li>Phases of the engagement (e.g., chain inspection &#8594; root cause identification &#8594; remediation planning &#8594; certificate replacement &#8594; verification)</li><li>Scope and limitations: what was in scope (Gulf Coast certificate infrastructure), what was not</li><li>Tools used at a high level (per-flag detail belongs in your Runbook, not here)</li><li>Written for the client, not for security peers; this is client-facing</li></ul>",
-      "<strong>Findings (22%)</strong><ul><li>Number each finding sequentially (Finding 1, Finding 2, ...)</li><li>Descriptive title (e.g., &#8220;TLS Certificate Chain Contains Expired Intermediate CA&#8221;)</li><li>Severity rating (Critical / High / Medium / Low / Informational)</li><li>Affected host(s), service(s), or certificate chain segment</li><li>Description, including specific CVE or vulnerability identifiers where applicable</li><li>Evidence: reference to your screenshot(s) or openssl output (e.g., &#8220;See Figure 4 in Appendix&#8221;)</li><li>Impact statement in business terms (what could happen to Gulf Coast operations or HIPAA posture)</li><li>Per-finding recommendation summary (one line; full remediation lives in Recommendations)</li><li>Order findings by severity, highest first</li></ul>",
+      "<strong>Findings (22%)</strong><ul><li>Number each finding sequentially (Finding 1, Finding 2, ...)</li><li>Descriptive title (e.g., &#8220;Patient Portal TLS Certificate Expired&#8221;)</li><li>Severity rating (Critical / High / Medium / Low / Informational)</li><li>Affected host(s), service(s), or certificate chain segment</li><li>Description, including specific CVE or vulnerability identifiers where applicable</li><li>Evidence: reference to your screenshot(s) or openssl output (e.g., &#8220;See Figure 4 in Appendix&#8221;)</li><li>Impact statement in business terms (what could happen to Gulf Coast operations or HIPAA posture)</li><li>Per-finding recommendation summary (one line; full remediation lives in Recommendations)</li><li>Order findings by severity, highest first</li></ul>",
       "<strong>Risk Analysis (11%)</strong><ul><li>Per-finding likelihood &#215; impact analysis</li><li>Business context for Gulf Coast specifically: healthcare, HIPAA exposure, OCR audit risk, patient data sensitivity</li><li>Answer &#8220;so what?&#8221; for each finding: why does this matter to Jennifer&#8217;s organization</li><li>Differentiated reasoning per finding (avoid uniform &#8220;high risk&#8221; labels with no logic)</li><li>Reference an authoritative risk framework where helpful (NIST SP 800-30, HIPAA Security Rule risk analysis requirements)</li></ul>",
       "<strong>Recommendations (8%)</strong><ul><li>Prioritized: Monday-morning fixes (low effort, immediate impact) vs. next-quarter budget items (higher effort, strategic)</li><li>Each recommendation specific: what to do, what effort required, what priority window</li><li>Aligned with findings (each recommendation maps to one or more findings)</li><li>Acknowledge client constraints: Jennifer&#8217;s team has limited capacity; recommendations should be feasible</li><li>Where applicable, indicate which control framework the recommendation aligns with (NIST SP 800-52 for TLS, HIPAA Security Rule, NIST CSF)</li></ul>"
      ]
@@ -817,16 +886,37 @@
      "title": "Common Pitfalls",
      "items": [
       "<strong>PDF submission:</strong> Must be .docx; PDF submissions receive automatic zero",
-      "<strong>Missing VM name:</strong> Every screenshot must show your hostname (kali-&lt;your abc123&gt;)",
+      "<strong>Missing VM name:</strong> Every screenshot must show your hostname (&lt;your abc123&gt;)",
       "<strong>Fewer than 10 references:</strong> Man pages, RFCs, CVE entries, and vendor/NIST documentation all count. The textbook does NOT; see the Citations page"
      ],
      "calloutType": "commonPitfalls"
     },
     {
+     "type": "aiAssist",
+     "prompts": [
+      {
+       "label": "Explain it",
+       "text": "I'm a student in an undergraduate information security course that uses Principles of Computer Security by Conklin and White (Chapters 6 and 11 so far). In this assignment I play a junior analyst at a fictional security consulting firm. The fictional client, Gulf Coast Healthcare Partners, has a patient portal whose TLS certificate expired. The portal is simulated by a Docker container on my own Kali Linux VM (HTTPS at localhost:443, SSH at localhost port 2222), and that container is my only authorized target. I fix the certificate, then write an Engagement Packet in Microsoft Word: an internal part (timesheet, runbook, analyst reflection) and a client report (executive summary, methodology, findings, risk analysis, recommendations). Keep it short and simple, and explain any term you use. At the end, list the sources your answer is based on, with a link to each and a few words on what that page covers, so I can read them myself and use them as references. Use official documentation, vendor pages, standards or published articles. Only list a page you're sure exists and actually covers what you used it for. If you aren't sure of a page's exact address, name the site and tell me what to search for there instead of guessing a link. Microsoft Support page addresses end in a long ID code that can't be guessed, so for those give me the article's exact title instead of a link. Don't do my assignment for me, and don't write any part of my report. Answer only the question I ask below, then end with the source list: don't walk me through the assignment's steps or tell me what to put in my report. Explain how to judge the severity of a finding like an expired certificate on a healthcare patient portal: what likelihood and impact mean here, and what would make it more or less severe. When you're done, ask me one question to check that I understood."
+      },
+      {
+       "label": "Review my draft: Executive Summary",
+       "text": "I'm a student in an undergraduate information security course that uses Principles of Computer Security by Conklin and White (Chapters 6 and 11 so far). In this assignment I play a junior analyst at a fictional security consulting firm. The fictional client, Gulf Coast Healthcare Partners, has a patient portal whose TLS certificate expired. The portal is simulated by a Docker container on my own Kali Linux VM (HTTPS at localhost:443, SSH at localhost port 2222), and that container is my only authorized target. I fix the certificate, then write an Engagement Packet in Microsoft Word: an internal part (timesheet, runbook, analyst reflection) and a client report (executive summary, methodology, findings, risk analysis, recommendations). Keep it short and simple, and explain any term you use. At the end, list the sources your answer is based on, with a link to each and a few words on what that page covers, so I can read them myself and use them as references. Use official documentation, vendor pages, standards or published articles. Only list a page you're sure exists and actually covers what you used it for. If you aren't sure of a page's exact address, name the site and tell me what to search for there instead of guessing a link. Microsoft Support page addresses end in a long ID code that can't be guessed, so for those give me the article's exact title instead of a link. Don't do my assignment for me, and don't write any part of my report. Answer only the question I ask below, then end with the source list: don't walk me through the assignment's steps or tell me what to put in my report. Here is my draft of the Executive Summary for my client report:\n\n[paste your section here]\n\nReview it against this checklist from my assignment: one page at most; the overall risk posture in one or two sentences; a count of findings by severity; the top two or three recommendations, framed in business terms; readable by a non-technical executive, with no first person, no command output and no jargon an executive wouldn't know; every line tied to patient trust, HIPAA exposure or operational continuity. For each item, tell me whether my draft does it, and what is missing or weak. Don't rewrite my draft or give me replacement sentences; I'll make the changes myself."
+      },
+      {
+       "label": "Review my draft: one finding",
+       "text": "I'm a student in an undergraduate information security course that uses Principles of Computer Security by Conklin and White (Chapters 6 and 11 so far). In this assignment I play a junior analyst at a fictional security consulting firm. The fictional client, Gulf Coast Healthcare Partners, has a patient portal whose TLS certificate expired. The portal is simulated by a Docker container on my own Kali Linux VM (HTTPS at localhost:443, SSH at localhost port 2222), and that container is my only authorized target. I fix the certificate, then write an Engagement Packet in Microsoft Word: an internal part (timesheet, runbook, analyst reflection) and a client report (executive summary, methodology, findings, risk analysis, recommendations). Keep it short and simple, and explain any term you use. At the end, list the sources your answer is based on, with a link to each and a few words on what that page covers, so I can read them myself and use them as references. Use official documentation, vendor pages, standards or published articles. Only list a page you're sure exists and actually covers what you used it for. If you aren't sure of a page's exact address, name the site and tell me what to search for there instead of guessing a link. Microsoft Support page addresses end in a long ID code that can't be guessed, so for those give me the article's exact title instead of a link. Don't do my assignment for me, and don't write any part of my report. Answer only the question I ask below, then end with the source list: don't walk me through the assignment's steps or tell me what to put in my report. Here is my draft of one finding from my client report:\n\n[paste your section here]\n\nReview it against this checklist from my assignment: numbered; a descriptive title; a severity rating (Critical, High, Medium, Low or Informational); the affected host, service or certificate; a description, with the specific vulnerability identifier where one applies; evidence, pointing to a screenshot or OpenSSL output; the impact in business terms; and a one-line recommendation. For each item, tell me whether my draft does it, and what is missing or weak. Don't rewrite my draft or give me replacement sentences; I'll make the changes myself."
+      },
+      {
+       "label": "Review my draft: runbook entry",
+       "text": "I'm a student in an undergraduate information security course that uses Principles of Computer Security by Conklin and White (Chapters 6 and 11 so far). In this assignment I play a junior analyst at a fictional security consulting firm. The fictional client, Gulf Coast Healthcare Partners, has a patient portal whose TLS certificate expired. The portal is simulated by a Docker container on my own Kali Linux VM (HTTPS at localhost:443, SSH at localhost port 2222), and that container is my only authorized target. I fix the certificate, then write an Engagement Packet in Microsoft Word: an internal part (timesheet, runbook, analyst reflection) and a client report (executive summary, methodology, findings, risk analysis, recommendations). Keep it short and simple, and explain any term you use. At the end, list the sources your answer is based on, with a link to each and a few words on what that page covers, so I can read them myself and use them as references. Use official documentation, vendor pages, standards or published articles. Only list a page you're sure exists and actually covers what you used it for. If you aren't sure of a page's exact address, name the site and tell me what to search for there instead of guessing a link. Microsoft Support page addresses end in a long ID code that can't be guessed, so for those give me the article's exact title instead of a link. Don't do my assignment for me, and don't write any part of my report. Answer only the question I ask below, then end with the source list: don't walk me through the assignment's steps or tell me what to put in my report. Here is my draft of one runbook entry from my internal packet:\n\n[paste your section here]\n\nReview it against this checklist from my assignment: the tool's name and purpose; the switches I used, each with a one-line explanation; switches I didn't use but should know; the exact command I ran; what output came back, with a screenshot reference; what I did with the result; and whether a colleague could reproduce my work from it three months from now. For each item, tell me whether my draft does it, and what is missing or weak. Don't rewrite my draft or give me replacement sentences; I'll make the changes myself."
+      }
+     ]
+    },
+    {
      "type": "callout",
      "icon": "check_circle",
      "title": "What You Should Have",
-     "text": "A complete Engagement Packet in .docx format containing all 12 required sections, 25+ screenshots, and minimum 10 references.",
+     "text": "A complete Engagement Packet in .docx format containing all 12 required sections, at least 20 qualifying screenshots, and minimum 10 references, each cited at least once in your text.",
      "calloutType": "whatYouShouldHave"
     },
     {
@@ -883,17 +973,17 @@
        "whatThisDoes": null
       },
       {
-       "text": "<strong>Replace or delete EVERY item in square brackets.</strong> Not most of them: all of them. The template ships with roughly <strong>84</strong> bracketed slots: some are places your content goes, some are prompts telling you what belongs there, and <strong>both are scaffolding that must be gone before you submit</strong>. Search for the bracket character itself. <strong>Windows:</strong> Ctrl+F. <strong>Mac:</strong> &#8984;F. Type a single <strong>[</strong> and step through every hit. Replace it with your own work, or delete the line entirely if that section does not apply. Then search again and confirm you get zero results. The runbook skeleton and the finding card are where they hide.",
+       "text": "<strong>Replace or delete EVERY duck.</strong> Not most of them: all of them. The template is full of ducks: some are places your content goes, some are prompts telling you what belongs there, and <strong>both are scaffolding that must be gone before you submit</strong>. Search for the duck itself. <strong>Windows:</strong> Ctrl+F. <strong>Mac:</strong> &#8984;F. Type <strong>🦆</strong> and step through every hit. A search cannot find a picture, so also scroll the whole document for duck pictures where screenshots go. Replace it with your own work, or delete the line entirely if that section does not apply. Then search again and confirm you get zero results, and scroll once more for pictures. The runbook skeleton and the finding card are where they hide.",
        "command": null,
        "whatThisDoes": null
       },
       {
-       "text": "<strong>Check your document properties survived.</strong> <strong>Windows:</strong> File &gt; Info. <strong>Mac:</strong> File &gt; Properties&#8230;. Your abc123 in the Author field and in the abc123 custom property, matching the kali-abc123 hostname visible in your screenshots.",
+       "text": "<strong>Check your document properties survived.</strong> <strong>Windows:</strong> File &gt; Info. <strong>Mac:</strong> File &gt; Properties&#8230;. Your abc123 in the Author field and in the abc123 custom property, matching the abc123 hostname visible in your screenshots.",
        "command": null,
        "whatThisDoes": null
       },
       {
-       "text": "<strong>Look at every screenshot at full size.</strong> Legible, cropped to what matters, kali-abc123 visible in the prompt. A screenshot nobody can read is evidence of nothing.",
+       "text": "<strong>Look at every screenshot at full size.</strong> Legible, cropped to what matters, abc123 visible in the prompt. A screenshot nobody can read is evidence of nothing.",
        "command": null,
        "whatThisDoes": null
       },
@@ -901,14 +991,25 @@
        "text": "<strong>Save as .docx and submit that.</strong> Word format only, not PDF, not Pages, not Google Docs. The file&#8217;s metadata is part of how submissions are verified, and exporting to another format destroys it.",
        "command": null,
        "whatThisDoes": null
+      },
+      {
+       "text": "<strong>Open what you submitted.</strong> Right after you upload, open your submission in Canvas and click the file to preview it. Make sure it&#8217;s your finished Engagement Packet for this lab, not the assignment sheet, not the blank template, and not a previous lab&#8217;s packet. Canvas&#8217;s preview sometimes shows Table of Contents page numbers that don&#8217;t match your file. That is the preview, not your document, and packets are graded in Word.",
+       "command": null,
+       "whatThisDoes": null
       }
      ]
     },
     {
      "type": "callout",
+     "calloutType": "required",
+     "title": "Check the File You Submitted",
+     "body": "Open your submission in Canvas before the due date and confirm it&#8217;s the right file: your finished Engagement Packet for this lab. If you upload the wrong file (the assignment sheet, the blank template, or a previous lab&#8217;s packet), that is what gets graded. You won&#8217;t be given a chance to fix it after the due date."
+    },
+    {
+     "type": "callout",
      "calloutType": "warning",
-     "title": "Leftover Brackets Cost You 10%",
-     "body": "<strong>&minus;10%, flat, triggered by a single surviving bracket.</strong> Not per-item: one is the same as forty, because the failure is the same failure: nobody read the document before sending it. A packet that reaches the client still saying <strong>[what this tool/step accomplishes and why]</strong> or <strong>[Title of your highest-severity finding]</strong> is marked accordingly. It is also the most preventable deduction on the list. <strong>Search for [ and confirm zero results before you submit.</strong>"
+     "title": "Leftover Ducks Cost You 10%",
+     "body": "<strong>&minus;10%, flat, triggered by a single surviving duck.</strong> Not per-item: one is the same as forty, because the failure is the same failure: nobody read the document before sending it. A packet that reaches the client still saying <strong>[what this tool/step accomplishes and why]</strong> or <strong>[Title of your highest-severity finding]</strong> is marked accordingly. It is also the most preventable deduction on the list. <strong>Search for 🦆, scroll for duck pictures, and confirm none are left before you submit.</strong>"
     },
     {
      "type": "callout",
@@ -916,14 +1017,23 @@
      "items": [
       "Updating &#8216;page numbers only&#8217; instead of the entire table. The page numbers will be right and the section list will describe a document you no longer have.",
       "Running the field update, then editing one more paragraph, then submitting. Make Ctrl+A and F9 the last thing you do before saving, every time.",
-      "Leaving the bracketed prompts inside the finding card. They are the most-submitted piece of scaffolding in this course.",
+      "Leaving the duck prompts inside the finding card. They are the most-submitted piece of scaffolding in this course.",
       "Submitting a PDF because it &#8216;looks more professional&#8217;. It is not accepted and it strips the metadata."
+     ]
+    },
+    {
+     "type": "aiAssist",
+     "prompts": [
+      {
+       "label": "Decode my error",
+       "text": "I'm a student in an undergraduate information security course that uses Principles of Computer Security by Conklin and White (Chapters 6 and 11 so far). In this assignment I play a junior analyst at a fictional security consulting firm. The fictional client, Gulf Coast Healthcare Partners, has a patient portal whose TLS certificate expired. The portal is simulated by a Docker container on my own Kali Linux VM (HTTPS at localhost:443, SSH at localhost port 2222), and that container is my only authorized target. I fix the certificate, then write an Engagement Packet in Microsoft Word: an internal part (timesheet, runbook, analyst reflection) and a client report (executive summary, methodology, findings, risk analysis, recommendations). Keep it short and simple, and explain any term you use. At the end, list the sources your answer is based on, with a link to each and a few words on what that page covers, so I can read them myself and use them as references. Use official documentation, vendor pages, standards or published articles. Only list a page you're sure exists and actually covers what you used it for. If you aren't sure of a page's exact address, name the site and tell me what to search for there instead of guessing a link. Microsoft Support page addresses end in a long ID code that can't be guessed, so for those give me the article's exact title instead of a link. Don't do my assignment for me, and don't write any part of my report. Answer only the question I ask below, then end with the source list: don't walk me through the assignment's steps or tell me what to put in my report. Here is an error message I got in my Word document, where a cross-reference to a figure should be:\n\n[paste the whole error message here]\n\nExplain in plain words what it means and which part of the message matters most. Then give the one or two causes that most often produce this exact message (not causes of errors that only look similar), and for each one, what I can check to confirm it. I'll fix it myself."
+      }
      ]
     },
     {
      "type": "callout",
      "calloutType": "whatYouShouldHave",
-     "body": "A .docx whose Table of Contents matches its Navigation Pane, whose figures are all captioned and cross-referenced with fields, whose reference list was built by Word from sources you actually cited, with no square brackets left anywhere and your abc123 in the document properties."
+     "body": "A .docx whose Table of Contents matches its Navigation Pane, whose figures are all captioned and cross-referenced with fields, whose reference list was built by Word from sources you actually cited, with no ducks left anywhere and your abc123 in the document properties."
     }
    ]
   }
@@ -984,7 +1094,7 @@
    },
    {
     "filename": "09-signature-verify.png",
-    "description": "Capture the verification showing “Verified OK” message"
+    "description": "Capture the verification showing \u201cVerified OK\u201d message"
    },
    {
     "filename": "10-keygen-rsa.png",
@@ -1019,35 +1129,35 @@
     "description": "Capture your successful MFA login showing both prompts and the whoami output"
    },
    {
-    "filename": "gulfcoast-01-initial-error.png",
+    "filename": "18-gulfcoast-initial-error.png",
     "description": "Capture Firefox&#8217;s certificate viewer with the Validity section showing the Not After date in the past"
    },
    {
-    "filename": "gulfcoast-02-cert-expired.png",
+    "filename": "19-gulfcoast-cert-expired.png",
     "description": "Capture the openssl output showing the expired certificate dates"
    },
    {
-    "filename": "gulfcoast-03-csr-generation.png",
+    "filename": "20-gulfcoast-csr-generation.png",
     "description": "Capture the CSR generation command and output"
    },
    {
-    "filename": "gulfcoast-04-cert-signing.png",
-    "description": "Capture the CA signing command and “self-signature ok” output"
+    "filename": "21-gulfcoast-cert-signing.png",
+    "description": "Capture the CA signing command and \u201cself-signature ok\u201d output"
    },
    {
-    "filename": "gulfcoast-05-cert-installation.png",
+    "filename": "22-gulfcoast-cert-installation.png",
     "description": "Capture the certificate installation command"
    },
    {
-    "filename": "gulfcoast-06-apache-restart.png",
+    "filename": "23-gulfcoast-apache-restart.png",
     "description": "Capture the Apache restart and container restart"
    },
    {
-    "filename": "gulfcoast-07-cert-valid.png",
+    "filename": "24-gulfcoast-cert-valid.png",
     "description": "Capture the new certificate dates showing future expiration"
    },
    {
-    "filename": "gulfcoast-08-browser-success.png",
+    "filename": "25-gulfcoast-browser-success.png",
     "description": "Capture Firefox&#8217;s certificate viewer with the Validity section showing the new dates"
    }
   ],
@@ -1062,19 +1172,19 @@
    },
    {
     "items": [
-     "25+ screenshots total (9 from Lab 2.1, 8 from Lab 2.2, 8+ from Lab 2.3)",
+     "At least 20 qualifying screenshots from Lab 2.1, Lab 2.2 and EP 2",
      "VM hostname visible in every screenshot"
     ],
     "title": "Screenshots"
    },
    {
     "items": [
-     "Minimum 10 references (man pages count!)"
+     "Minimum 10 references (man pages count!), each cited at least once in your text"
     ],
     "title": "References"
    }
   ],
-  "canvasSubmission": "Submit your completed Engagement Packet to the <strong>Lab 2.3 Assignment</strong> in Canvas as a single .docx file.",
+  "canvasSubmission": "Submit your completed Engagement Packet to the <strong>Module 2 Engagement Packet</strong> assignment in Canvas as a single .docx file.",
   "finalWarning": "PDF submissions receive an <strong>automatic zero</strong>. Double-check your file extension before submitting.",
   "deadlineTip": {
    "title": "Deadline Tip",
@@ -1106,7 +1216,7 @@
   "penalties": [
    {
     "penalty": "-2.5%",
-    "condition": "Per silently-absent required capture: missing, illegible, duplicated, or with VM hostname (kali-&lt;your abc123&gt;) not visible. Every numbered capture callout in Module 2 is individually required. A documented failure you captured and explained is not docked."
+    "condition": "Per qualifying screenshot short of 20. A qualifying screenshot is readable, comes from this module&#8217;s labs, shows your abc123 (in the terminal prompt, or in the title bar of the full Kali VM window), and sits inline in the .docx next to the text that references it. Twenty qualifying screenshots earns full screenshot credit. More than 20 earns nothing extra unless a screenshot is your evidence for a stretch goal. Duplicates count once. A documented failure you captured and explained counts."
    },
    {
     "penalty": "-5%",
@@ -1153,12 +1263,16 @@
     "label": "Discord"
    },
    {
-    "detail": "Calendly: calendly.com/john-newsom-utsa",
-    "label": "Office Hours"
-   },
-   {
     "detail": "john.newsom@utsa.edu (private matters only)",
     "label": "Email"
+   },
+   {
+    "detail": "Calendly: calendly.com/john-newsom-utsa (Zoom or in person)",
+    "label": "One-on-One"
+   },
+   {
+    "detail": "Tuesdays, 6:00 p.m. CT: utsa.zoom.us/j/96542097913",
+    "label": "Zoom Drop-In"
    }
   ],
   "lateWorkPolicy": "Late work is not accepted. Drop policies exist for emergencies.",
@@ -1179,7 +1293,7 @@
    "principle": "AI is a tutor, not a ghostwriter."
   },
   "whatsNext": {
-   "text": "Module 3: Network Traffic Analysis: You will work with Gulf Coast Healthcare again, this time analyzing packet captures for anomalous traffic patterns. The certificate infrastructure you fixed this unit will appear in those captures as properly encrypted TLS sessions, demonstrating the before/after in network data."
+   "text": "Module 3: Network Traffic Analysis: You will work with Gulf Coast Healthcare again, this time analyzing packet captures for anomalous traffic patterns. The certificate infrastructure you fixed in this packet will appear in those captures as properly encrypted TLS sessions, demonstrating the before/after in network data."
   }
  }
 }
