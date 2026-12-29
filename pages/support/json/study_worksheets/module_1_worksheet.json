@@ -329,13 +329,10 @@
             "Command"
           ],
           "rows": [
-            "Kernel version only",
-            "Kernel version + release + architecture",
-            "Distribution release info",
-            "Network interfaces and IP addresses",
-            "Default gateway",
-            "DNS server configuration file",
-            "VirtualBox NAT default gateway IP"
+            "Show system and kernel information for your VM",
+            "List your VM&rsquo;s network interfaces and IP addresses",
+            "Confirm your VM can reach another host",
+            "Check that Docker is installed and see what is running"
           ]
         },
         {
@@ -357,24 +354,23 @@
         },
         {
           "type": "subheading",
-          "text": "scanme.nmap.org Results"
+          "text": "Reading Scan Output"
         },
         {
           "type": "section_intro",
-          "text": "Record your actual findings from Lab 1.2:"
+          "text": "Answer from what you did in Lab 1.2:"
         },
         {
           "type": "fill_table",
           "headers": [
-            "Finding",
-            "Your Result"
+            "Question",
+            "Answer"
           ],
           "rows": [
-            "SSH version (port 22)",
-            "Apache version (port 80)",
-            "nping-echo port number",
-            "HTTP page title (script scan)",
-            "Service on port 31337"
+            "Resolve scanme.nmap.org to an IP address from the command line",
+            "In a version scan&rsquo;s output, where do you read what software a port is running?",
+            "How can you tell from scan output that a port is open versus filtered?",
+            "What does adding the default scripts to a scan give you?"
           ]
         },
         {
@@ -388,25 +384,12 @@
             "Answer"
           ],
           "rows": [
-            "DIRB default wordlist path",
-            "Words in common.txt",
+            "What does dirb use to guess directory names?",
             "enum4linux flag for RID cycling",
             "Purpose of banner grabbing",
             "Searchsploit database queries",
-            "Difference: active vs. passive recon"
-          ]
-        },
-        {
-          "type": "subheading",
-          "text": "Tool Versions (Your System)"
-        },
-        {
-          "type": "tool_versions",
-          "tools": [
-            "nmap",
-            "nikto",
-            "dirb",
-            "enum4linux"
+            "Difference: active vs. passive recon",
+            "How do you check which version of a tool you are running?"
           ]
         }
       ],
