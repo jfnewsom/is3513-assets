@@ -14,7 +14,7 @@
   <div class="nx-tb-title">module 1: Threat Intelligence &amp; Reconnaissance</div>
   <div class="nx-tb-scroller">
     <button type="button" class="nx-tb-fade l" aria-label="More tabs to the left">&lsaquo;</button>
-    <nav class="nx-tb-tabs" role="tablist" aria-label="Module sections"><a class="nx-tb-tab" role="tab" href="#overview" data-tab="overview" style="--tab:#7B68EE">Overview</a><a class="nx-tb-tab" role="tab" href="#labs" data-tab="labs" style="--tab:#7B68EE">Labs</a><a class="nx-tb-tab" role="tab" href="#plan" data-tab="plan" style="--tab:#7B68EE">Plan</a><a class="nx-tb-tab" role="tab" href="#client" data-tab="client" style="--tab:#7B68EE">Client</a><a class="nx-tb-tab" role="tab" href="#reading" data-tab="reading" style="--tab:#7B68EE">Reading</a><a class="nx-tb-tab" role="tab" href="#skills" data-tab="skills" style="--tab:#7B68EE">Skills</a><a class="nx-tb-tab" role="tab" href="#recordings" data-tab="recordings" style="--tab:#7B68EE">Recordings</a></nav>
+    <nav class="nx-tb-tabs" role="tablist" aria-label="Module sections"><a class="nx-tb-tab" role="tab" href="#overview" data-tab="overview" style="--tab:#7B68EE">Overview</a><a class="nx-tb-tab" role="tab" href="#labs" data-tab="labs" style="--tab:#7B68EE">Labs</a><a class="nx-tb-tab" role="tab" href="#ep" data-tab="ep" style="--tab:#7B68EE">EP</a><a class="nx-tb-tab" role="tab" href="#action-items" data-tab="action-items" style="--tab:#7B68EE">Action Items</a><a class="nx-tb-tab" role="tab" href="#plan" data-tab="plan" style="--tab:#7B68EE">Plan</a><a class="nx-tb-tab" role="tab" href="#reading" data-tab="reading" style="--tab:#7B68EE">Reading</a><a class="nx-tb-tab" role="tab" href="#recordings" data-tab="recordings" style="--tab:#7B68EE">Recordings</a></nav>
     <button type="button" class="nx-tb-fade r" aria-label="More tabs to the right">&rsaquo;</button>
   </div>
   <div class="nx-tb-tools">
@@ -54,11 +54,44 @@
       </div>
     </div>
 
-    <div class="nx-module-overview-block"><img class="nx-module-logo nx-logo-glow" src="https://jfnewsom.github.io/is3513-assets/branding/brazos-financial-dark.svg" alt="Brazos Financial Group logo" width="160" height="160" style="width:160px;height:auto;"><p>Your first module at NEXUS establishes your security workstation and teaches reconnaissance methodology. You'll learn what attackers can discover about an organization without ever touching their systems — then apply those skills to a real client assessment.</p></div>
+    <div class="nx-module-overview-block"><img class="nx-module-logo nx-logo-glow" src="https://jfnewsom.github.io/is3513-assets/branding/brazos-financial-dark.svg" alt="Brazos Financial Group logo" width="160" height="160" style="width:160px;height:auto;">
+    <div>
+      <div class="nx-section-label" style="--accent: #7B68EE; color: #7B68EE; border-bottom-color: #7B68EE;">The client</div>
+      <p>Brazos Financial Group is a wealth management firm in Dallas. They manage 2.8 billion dollars and employ about 450 people. In six months the SEC examines their cybersecurity.</p>
+      <p>Our contact is Ray Jimenez, their Chief Technology Officer.</p>
+      <div class="nx-quote">
+        <div class="nx-quote-main">
+          <div class="nx-quote-avatar"><img src="https://jfnewsom.github.io/is3513-assets/headshots/ray-jimenez.png" alt="Ray Jimenez portrait"></div>
+          <div class="nx-quote-bubble"><p>&ldquo;I need ammunition for my budget presentation to the board. Find what an attacker could discover about us without insider access. The more concerning, the stronger my case.&rdquo;</p></div>
+        </div>
+        <div class="nx-quote-attribution">
+          <div class="nx-quote-name">Ray Jimenez</div>
+          <div class="nx-quote-title">CTO, Brazos Financial Group</div>
+        </div>
+      </div>
+      <div class="nx-quote">
+        <div class="nx-quote-main">
+          <div class="nx-quote-avatar"><img src="https://jfnewsom.github.io/is3513-assets/headshots/ray-jimenez.png" alt="Ray Jimenez portrait"></div>
+          <div class="nx-quote-bubble"><p>&ldquo;I've got a list of 50 things to fix and budget for 10. Help me pick the right 10.&rdquo;</p></div>
+        </div>
+        <div class="nx-quote-attribution">
+          <div class="nx-quote-name">Ray Jimenez</div>
+          <div class="nx-quote-title">CTO, Brazos Financial Group</div>
+        </div>
+      </div>
+      <p>Listen to that second one. Ray doesn't need the longest list you can produce. He needs you to tell him what matters and why.</p>
+    </div>
 
-    <div class="nx-client-ctx nx-engagement-framing" style="--client-color: #7B68EE; --client-rgb: 123, 104, 238;">
-      <div class="nx-client-ctx__label">One Engagement, Three Graded Parts</div>
-      <div class="nx-client-ctx__body">Module 1 is a single engagement for Brazos Financial, delivered in three parts that are each graded on their own: Lab 1.1, Lab 1.2, and EP 1. Lab 1.1 and Lab 1.2 are your Training Labs, where you do the hands-on work and capture your screenshots. EP 1 is your Engagement Packet, where you compile that same evidence into one client report. Your lab screenshots are not only for the lab grade. They are what your EP is built from, so capture them carefully as you go.</div>
+    <div>
+      <div class="nx-section-label" style="--accent: #7B68EE; color: #7B68EE; border-bottom-color: #7B68EE;">What we owe him</div>
+      <p>An external reconnaissance assessment. Reconnaissance means finding out what is exposed: which services are listening, what software and versions they run, what folders and file shares answer to a stranger, and which known vulnerabilities go with what you found.</p>
+      <p>You deliver it as one Word document called an Engagement Packet. You have three jobs to get through before you write it.</p>
+    </div>
+
+    <div>
+      <div class="nx-section-label" style="--accent: #7B68EE; color: #7B68EE; border-bottom-color: #7B68EE;">Ground rules before you touch anything</div>
+      <p>You scan only what you're authorized to scan. In this module that is scanme.nmap.org, a practice range on your own virtual machine, and the Brazos container on your own computer. Nothing else. Not your roommate, not the campus network, not a website you're curious about. The same command is a job or a crime depending on permission.</p>
+    </div>
     </div>
 
   </div>
@@ -76,32 +109,39 @@
   </div>
   <div class="nx-card nx-card--sym" style="--accent: #7B68EE;">
 
-    <div class="nx-week-list">
-      <div class="nx-section-label">This Module</div>
-      <div class="nx-week-row" style="--badge-color: #00D26A; --badge-text: #0A0E17;">
-        <div class="nx-week-badge">LAB 1.1</div>
-        <div class="nx-week-info">
-          <div class="nx-week-title">Lab 1.1: Kali Linux Environment Setup</div>
-          <div class="nx-week-desc">Build your security workstation. Pick the hypervisor that fits your computer with an AI assistant&#8217;s help, install Kali Linux, and verify your toolset.</div>
+    <div>
+      <div class="nx-section-label" style="--accent: #7B68EE; color: #7B68EE; border-bottom-color: #7B68EE;">Lab 1.0: Document Standards (about 55 to 85 minutes)</div>
+      <div class="nx-quote">
+        <div class="nx-quote-main">
+          <div class="nx-quote-avatar"><img src="https://jfnewsom.github.io/is3513-assets/headshots/maya-rodriguez.png" alt="Maya Rodriguez portrait"></div>
+          <div class="nx-quote-bubble"><p>&ldquo;Nobody outside this building sees your terminal. They see the report.&rdquo;</p></div>
         </div>
-        <div class="nx-week-type">Internal Training</div>
-      </div>
-      <div class="nx-week-row" style="--badge-color: #00D26A; --badge-text: #0A0E17;">
-        <div class="nx-week-badge">LAB 1.2</div>
-        <div class="nx-week-info">
-          <div class="nx-week-title">Lab 1.2: Reconnaissance Tool Exploration</div>
-          <div class="nx-week-desc">Master Nmap, Netcat, and OSINT tools. Practice on training targets before going live.</div>
+        <div class="nx-quote-attribution">
+          <div class="nx-quote-name">Maya Rodriguez</div>
+          <div class="nx-quote-title">Senior Penetration Tester, NEXUS Security</div>
         </div>
-        <div class="nx-week-type">Internal Training</div>
       </div>
-      <div class="nx-week-row" style="--badge-color: #FF9F1C; --badge-text: #ffffff;">
-        <div class="nx-week-badge">EP 1</div>
-        <div class="nx-week-info">
-          <div class="nx-week-title">Module 1 Engagement Packet: Brazos Financial Reconnaissance Engagement</div>
-          <div class="nx-week-desc">Client engagement. External reconnaissance assessment + professional Engagement Packet.</div>
-        </div>
-        <div class="nx-week-type">Client Billable</div>
-      </div>
+      <p>You start by checking that your computer can carry this course: memory, free disk, processor type, and on Windows, whether virtualization is turned on. Do that first. If there's a problem, you want to know while there is time to fix it.</p>
+      <p>Then you practice on a sandbox document: heading styles and the Table of Contents, automatic captions, cross-references, Word's citation manager, and document properties. You'll repair five planted faults. Use desktop Word, not Word for the web or Google Docs.</p>
+      <p>The sandbox is never submitted. The grade is the Canvas quiz, with unlimited attempts, so take the 100.</p>
+    </div>
+
+    <div>
+      <div class="nx-section-label" style="--accent: #7B68EE; color: #7B68EE; border-bottom-color: #7B68EE;">Lab 1.1: Kali Environment Setup (about 85 to 140 minutes)</div>
+      <p>This builds the workstation you'll use all term. Kali Linux, running in a virtual machine.</p>
+      <p>You choose the hypervisor that fits your computer, with help from an AI assistant. No preference? VirtualBox is free. Whatever you pick, the machine needs:</p>
+      <ul><li>the installer that matches your processor: amd64 for Intel or AMD, arm64 for Apple silicon</li><li>at least 4 gigabytes of memory, 8 if you can spare it</li><li>2 or more processor cores</li><li>an 80 gigabyte disk that grows as it fills</li><li>NAT networking, which some hypervisors call Shared Network</li><li>your abc123 as both the VM name and the hostname</li></ul>
+      <p>Give the download room. It's large. Then you install Kali, install Docker, and verify your tools.</p>
+      <p>Your abc123 matters more than anything else on that list. It shows in your terminal prompt, and it is how a screenshot proves the work is yours.</p>
+      <p>This lab is screenshots 01 through 07. Save them in one folder, Module1_Screenshots. There is a Canvas quiz that asks about your own output, so keep the VM running while you take it.</p>
+    </div>
+
+    <div>
+      <div class="nx-section-label" style="--accent: #7B68EE; color: #7B68EE; border-bottom-color: #7B68EE;">Lab 1.2: Reconnaissance Tool Exploration (about 90 to 120 minutes)</div>
+      <p>Six tools. Learn what question each one answers.</p>
+      <ul><li><strong>nmap:</strong> what ports are open, and what is running on them? You'll run a version scan and a default script scan.</li><li><strong>netcat:</strong> what does the service say about itself when you connect? That's banner grabbing.</li><li><strong>dirb:</strong> what directories does the web server have that nobody linked to?</li><li><strong>nikto:</strong> what is misconfigured or out of date on that web server?</li><li><strong>enum4linux:</strong> what will the file sharing service tell a stranger about users and shares?</li><li><strong>searchsploit:</strong> is there a public exploit for that version?</li></ul>
+      <p>You practice on scanme.nmap.org and on the NEXUS training range, a small web server you start with Docker inside your own VM. Some scans take several minutes. Let them finish.</p>
+      <p>This lab is screenshots 08 through 14, and it has its own Canvas quiz. As you go, write yourself notes on each tool: the flags you used, why, and what came back. That becomes your Runbook.</p>
     </div>
 
     <div class="nx-callout nx-blue">
@@ -115,7 +155,78 @@
 
   </div>
 </div>
-<div class="nx-tb-botnav"><a class="nx-tb-back" href="#overview" data-tab="overview">&larr; Back: Overview</a><a class="nx-tb-next" href="#plan" data-tab="plan">Next: Plan &rarr;</a></div>
+<div class="nx-tb-botnav"><a class="nx-tb-back" href="#overview" data-tab="overview">&larr; Back: Overview</a><a class="nx-tb-next" href="#ep" data-tab="ep">Next: EP &rarr;</a></div>
+</section>
+<section class="nx-tb-panel" id="p-ep" data-tab="ep" role="tabpanel" style="--tab-accent:#7B68EE" hidden>
+<div class="nx-section">
+  <div class="nx-header" style="--accent: #7B68EE;">
+    <div class="nx-header-top">
+      <div class="nx-kw">module</div>
+      <div class="nx-sec">1</div>
+    </div>
+    <div class="nx-sub">Threat Intelligence & Reconnaissance: EP</div>
+  </div>
+  <div class="nx-card nx-card--sym" style="--accent: #7B68EE;">
+
+    <div>
+      <div class="nx-section-label" style="--accent: #7B68EE; color: #7B68EE; border-bottom-color: #7B68EE;">EP 1: the engagement (about 4 to 5 hours)</div>
+      <p>Now we work for Ray.</p>
+      <p><strong>Set up the document first.</strong> Download the Engagement Packet template from the EP 1 page. Open it in desktop Word, turn on the Navigation Pane, set your name and your abc123 in the document properties, and fill in the cover page.</p>
+      <p><strong>Stand up the target.</strong> You'll pull the Docker image jfnewsom/brazos-financial and run it on your own machine with the ports mapped: web on 80 and 443, SSH on 22, file sharing on 139, 445 and 137, and an alternate web port on 8443. Copy the run command from the page exactly. Then give it about 30 seconds before you scan, or everything will look closed.</p>
+      <p><strong>Run all six tools.</strong> Start with a full nmap scan of localhost and let the results steer the rest. Grab a banner. Run dirb and nikto against the web service and enum4linux against the file sharing. Search the versions you found. Don't stop at the obvious: check the odd port and read the page source. These are screenshots 15 through 21.</p>
+      <p>If you find sensitive files, prove you could reach them and leave them where they are. A directory listing is evidence. A copy of the client's data is a problem.</p>
+    </div>
+
+    <div>
+      <div class="nx-section-label" style="--accent: #7B68EE; color: #7B68EE; border-bottom-color: #7B68EE;">The packet</div>
+      <p>One .docx file, two parts.</p>
+      <p><strong>Part I is for us, and it's 40 percent.</strong> A timesheet with Labs 1.1 and 1.2 logged as internal training and EP 1 as billable to Brazos. A Runbook with an entry for every tool. An honest Analyst Reflection, including how you used AI.</p>
+      <p><strong>Part II is for Ray, and it's 60 percent.</strong> Executive Summary, Methodology, Findings, Risk Analysis, Recommendations and an Appendix.</p>
+      <ul><li>The <strong>Executive Summary</strong> is one page at most, written for a board member. No command output.</li><li>Each <strong>Finding</strong> gets a number, a title, a severity, the affected service, and evidence.</li><li><strong>Risk Analysis</strong> weighs likelihood against impact for a financial firm. Answer "so what?" for every finding.</li><li><strong>Recommendations</strong> separate what Ray fixes Monday morning from what he budgets for next quarter.</li></ul>
+    </div>
+
+    <div>
+      <div class="nx-section-label" style="--accent: #7B68EE; color: #7B68EE; border-bottom-color: #7B68EE;">Where people lose points</div>
+      <ul><li>Fewer than 20 qualifying screenshots. Qualifying means readable, from this module, showing your abc123, and placed next to the text that mentions it. The labs give you 21, so you have one to spare.</li><li>Fewer than 10 references, in APA format, each one cited in the text. The textbook doesn't count.</li><li>A leftover duck. The template marks its placeholders with ducks, and one survivor costs 10 percent.</li><li>A hand-typed Table of Contents, figure numbers or reference list. Let Word build them, then update every field before you submit.</li><li>A PDF. Word format only, or it earns zero.</li></ul>
+      <p>After you upload, open the file in Canvas and make sure it's the right one. Submit early. You can replace it until the deadline, and late work is not accepted.</p>
+      <p>This first packet is the only one you can revise and resubmit, as long as your first try was complete. Use that. It's how you learn what I'm looking for.</p>
+    </div>
+
+  </div>
+</div>
+<div class="nx-tb-botnav"><a class="nx-tb-back" href="#labs" data-tab="labs">&larr; Back: Labs</a><a class="nx-tb-next" href="#action-items" data-tab="action-items">Next: Action Items &rarr;</a></div>
+</section>
+<section class="nx-tb-panel" id="p-action-items" data-tab="action-items" role="tabpanel" style="--tab-accent:#7B68EE" hidden>
+<div class="nx-section">
+  <div class="nx-header" style="--accent: #7B68EE;">
+    <div class="nx-header-top">
+      <div class="nx-kw">module</div>
+      <div class="nx-sec">1</div>
+    </div>
+    <div class="nx-sub">Threat Intelligence & Reconnaissance: Action Items</div>
+  </div>
+  <div class="nx-card nx-card--sym" style="--accent: #7B68EE;">
+
+    <div>
+      <div class="nx-section-label" style="--accent: #7B68EE; color: #7B68EE; border-bottom-color: #7B68EE;">AI, and help</div>
+      <p>AI can explain a flag, troubleshoot an error or proofread. It does not write your report or fake your evidence. It's a tutor, not a ghostwriter.</p>
+      <p>When you're stuck: post in #module-1-help on Discord, email me for anything private, book a one-on-one, or come to the Tuesday drop-in at 6:00 p.m. Central.</p>
+    </div>
+
+    <div>
+      <div class="nx-section-label" style="--accent: #7B68EE; color: #7B68EE; border-bottom-color: #7B68EE;">Your first move</div>
+      <p>Open Lab 1.0 and check your computer. The assignment pages have every command, and the walkthrough videos go step by step if you want more help.</p>
+    </div>
+
+    <div>
+      <div class="nx-section-label" style="--accent: #7B68EE; color: #7B68EE; border-bottom-color: #7B68EE;">Action items</div>
+      <ol><li><strong>Check your computer:</strong> memory, free disk, processor type, and virtualization on Windows.</li><li><strong>Lab 1.0:</strong> practice on the sandbox document, then take the Canvas quiz.</li><li><strong>Lab 1.1:</strong> build your Kali VM, install Docker, capture screenshots 01 through 07, and take the Canvas quiz.</li><li><strong>Lab 1.2:</strong> run the six tools on authorized targets, capture screenshots 08 through 14, write your tool notes, and take the Canvas quiz.</li><li><strong>EP 1 setup:</strong> download the template, set the document properties, and fill in the cover page.</li><li><strong>EP 1 engagement:</strong> start the Brazos container, run all six tools, and capture screenshots 15 through 21.</li><li><strong>Write the packet:</strong> internal section for us, client deliverable for Ray.</li><li><strong>Check and submit:</strong> 20 screenshots, 10 references, no ducks, fields updated, Word format. Upload early, then open the file in Canvas to confirm it.</li></ol>
+      <p>Log your hours as you go. They all land on the EP 1 timesheet.</p>
+    </div>
+
+  </div>
+</div>
+<div class="nx-tb-botnav"><a class="nx-tb-back" href="#ep" data-tab="ep">&larr; Back: EP</a><a class="nx-tb-next" href="#plan" data-tab="plan">Next: Plan &rarr;</a></div>
 </section>
 <section class="nx-tb-panel" id="p-plan" data-tab="plan" role="tabpanel" style="--tab-accent:#7B68EE" hidden>
 <div class="nx-section">
@@ -166,40 +277,7 @@
 
   </div>
 </div>
-<div class="nx-tb-botnav"><a class="nx-tb-back" href="#labs" data-tab="labs">&larr; Back: Labs</a><a class="nx-tb-next" href="#client" data-tab="client">Next: Client &rarr;</a></div>
-</section>
-<section class="nx-tb-panel" id="p-client" data-tab="client" role="tabpanel" style="--tab-accent:#7B68EE" hidden>
-<div class="nx-section">
-  <div class="nx-header" style="--accent: #7B68EE;">
-    <div class="nx-header-top">
-      <div class="nx-kw">module</div>
-      <div class="nx-sec">1</div>
-    </div>
-    <div class="nx-sub">Threat Intelligence & Reconnaissance: Client</div>
-  </div>
-  <div class="nx-card nx-card--sym" style="--accent: #7B68EE;">
-
-    <div class="nx-client-ctx" style="--client-color: #FF9F1C; --client-rgb: 255, 159, 28;">
-      <div class="nx-client-ctx__label">Client Context: Brazos Financial Group</div>
-      <div class="nx-client-ctx__body">Ray Jimenez (CTO) wants to understand what an attacker could discover about Brazos without insider access. The SEC examination is in 6 months &#8212; he needs ammunition for his security budget presentation to the board.</div>
-    </div>
-
-    <div class="nx-stakeholder-quotes">
-      <div class="nx-quote">
-        <div class="nx-quote-main">
-          <div class="nx-quote-avatar"><img src="https://jfnewsom.github.io/is3513-assets/headshots/ray-jimenez.png" alt="Ray Jimenez portrait"></div>
-          <div class="nx-quote-bubble"><p>&ldquo;I need ammunition for my budget presentation to the board. Find what an attacker could discover about us without insider access &#8212; the more concerning, the stronger my case.&rdquo;</p></div>
-        </div>
-        <div class="nx-quote-attribution">
-          <div class="nx-quote-name">Ray Jimenez</div>
-          <div class="nx-quote-title">CTO, Brazos Financial Group</div>
-        </div>
-      </div>
-    </div>
-
-  </div>
-</div>
-<div class="nx-tb-botnav"><a class="nx-tb-back" href="#plan" data-tab="plan">&larr; Back: Plan</a><a class="nx-tb-next" href="#reading" data-tab="reading">Next: Reading &rarr;</a></div>
+<div class="nx-tb-botnav"><a class="nx-tb-back" href="#action-items" data-tab="action-items">&larr; Back: Action Items</a><a class="nx-tb-next" href="#reading" data-tab="reading">Next: Reading &rarr;</a></div>
 </section>
 <section class="nx-tb-panel" id="p-reading" data-tab="reading" role="tabpanel" style="--tab-accent:#7B68EE" hidden>
 <div class="nx-section">
@@ -232,38 +310,7 @@
 
   </div>
 </div>
-<div class="nx-tb-botnav"><a class="nx-tb-back" href="#client" data-tab="client">&larr; Back: Client</a><a class="nx-tb-next" href="#skills" data-tab="skills">Next: Skills &rarr;</a></div>
-</section>
-<section class="nx-tb-panel" id="p-skills" data-tab="skills" role="tabpanel" style="--tab-accent:#7B68EE" hidden>
-<div class="nx-section">
-  <div class="nx-header" style="--accent: #7B68EE;">
-    <div class="nx-header-top">
-      <div class="nx-kw">module</div>
-      <div class="nx-sec">1</div>
-    </div>
-    <div class="nx-sub">Threat Intelligence & Reconnaissance: Skills</div>
-  </div>
-  <div class="nx-card nx-card--sym" style="--accent: #7B68EE;">
-
-    <div>
-      <div class="nx-section-label nx-section-label--green">Skills You&#8217;ll Build</div>
-      <div class="nx-skills">
-        <div class="nx-skills-col">
-          &bull; VM installation and configuration<br>
-          &bull; Port scanning with Nmap<br>
-          &bull; Service enumeration<br>
-        </div>
-        <div class="nx-skills-col">
-          &bull; OSINT methodology<br>
-          &bull; Professional documentation<br>
-          &bull; Executive report writing<br>
-        </div>
-      </div>
-    </div>
-
-  </div>
-</div>
-<div class="nx-tb-botnav"><a class="nx-tb-back" href="#reading" data-tab="reading">&larr; Back: Reading</a><a class="nx-tb-next" href="#recordings" data-tab="recordings">Next: Recordings &rarr;</a></div>
+<div class="nx-tb-botnav"><a class="nx-tb-back" href="#plan" data-tab="plan">&larr; Back: Plan</a><a class="nx-tb-next" href="#recordings" data-tab="recordings">Next: Recordings &rarr;</a></div>
 </section>
 <section class="nx-tb-panel" id="p-recordings" data-tab="recordings" role="tabpanel" style="--tab-accent:#7B68EE" hidden>
 <div class="nx-section">
@@ -300,7 +347,7 @@
 
   </div>
 </div>
-<div class="nx-tb-botnav"><a class="nx-tb-back" href="#skills" data-tab="skills">&larr; Back: Skills</a></div>
+<div class="nx-tb-botnav"><a class="nx-tb-back" href="#reading" data-tab="reading">&larr; Back: Reading</a></div>
 </section>
 </main>
 <script>

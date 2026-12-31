@@ -14,7 +14,7 @@
   <div class="nx-tb-title">module 3: Networks, Cloud &amp; Defense</div>
   <div class="nx-tb-scroller">
     <button type="button" class="nx-tb-fade l" aria-label="More tabs to the left">&lsaquo;</button>
-    <nav class="nx-tb-tabs" role="tablist" aria-label="Module sections"><a class="nx-tb-tab" role="tab" href="#overview" data-tab="overview" style="--tab:#7B68EE">Overview</a><a class="nx-tb-tab" role="tab" href="#labs" data-tab="labs" style="--tab:#7B68EE">Labs</a><a class="nx-tb-tab" role="tab" href="#client" data-tab="client" style="--tab:#7B68EE">Client</a><a class="nx-tb-tab" role="tab" href="#reading" data-tab="reading" style="--tab:#7B68EE">Reading</a><a class="nx-tb-tab" role="tab" href="#skills" data-tab="skills" style="--tab:#7B68EE">Skills</a><a class="nx-tb-tab" role="tab" href="#recordings" data-tab="recordings" style="--tab:#7B68EE">Recordings</a></nav>
+    <nav class="nx-tb-tabs" role="tablist" aria-label="Module sections"><a class="nx-tb-tab" role="tab" href="#overview" data-tab="overview" style="--tab:#7B68EE">Overview</a><a class="nx-tb-tab" role="tab" href="#labs" data-tab="labs" style="--tab:#7B68EE">Labs</a><a class="nx-tb-tab" role="tab" href="#ep" data-tab="ep" style="--tab:#7B68EE">EP</a><a class="nx-tb-tab" role="tab" href="#action-items" data-tab="action-items" style="--tab:#7B68EE">Action Items</a><a class="nx-tb-tab" role="tab" href="#reading" data-tab="reading" style="--tab:#7B68EE">Reading</a><a class="nx-tb-tab" role="tab" href="#recordings" data-tab="recordings" style="--tab:#7B68EE">Recordings</a></nav>
     <button type="button" class="nx-tb-fade r" aria-label="More tabs to the right">&rsaquo;</button>
   </div>
   <div class="nx-tb-tools">
@@ -54,11 +54,43 @@
       </div>
     </div>
 
-    <div class="nx-module-overview-block"><img class="nx-module-logo nx-logo-glow" src="https://jfnewsom.github.io/is3513-assets/branding/gulf-coast-healthcare-dark.svg" alt="Gulf Coast Healthcare Partners logo" width="160" height="160" style="width:160px;height:auto;"><p>Module 3 takes you onto the wire. You'll learn network addressing, capture and analyze packets with Wireshark, and then connect to a real Azure-hosted patient portal to perform a live network analysis &#8212; the same kind of work an OCR auditor would expect to see documented.</p></div>
+    <div class="nx-module-overview-block"><img class="nx-module-logo nx-logo-glow" src="https://jfnewsom.github.io/is3513-assets/branding/gulf-coast-healthcare-dark.svg" alt="Gulf Coast Healthcare Partners logo" width="160" height="160" style="width:160px;height:auto;">
+    <div>
+      <div class="nx-section-label" style="--accent: #7B68EE; color: #7B68EE; border-bottom-color: #7B68EE;">The client</div>
+      <p>We're going back to Gulf Coast Healthcare Partners, the Houston network with three hospitals, fifteen clinics and about 2.1 million patient records.</p>
+      <p>After their ransomware attack 18 months ago, they moved their patient portal to Microsoft Azure, hosted by a company called LoneStar DevOps. An audit by the Office for Civil Rights is coming, and their own team has flagged some odd network patterns they can't explain.</p>
+      <div class="nx-quote">
+        <div class="nx-quote-main">
+          <div class="nx-quote-avatar"><img src="https://jfnewsom.github.io/is3513-assets/headshots/jennifer-walsh.png" alt="Jennifer Walsh portrait"></div>
+          <div class="nx-quote-bubble"><p>&ldquo;The OCR auditors will ask about our cloud traffic. I need evidence that we know what's flowing to Azure. Not assumptions, evidence.&rdquo;</p></div>
+        </div>
+        <div class="nx-quote-attribution">
+          <div class="nx-quote-name">Jennifer Walsh</div>
+          <div class="nx-quote-title">CISO, Gulf Coast Healthcare</div>
+        </div>
+      </div>
+      <div class="nx-quote">
+        <div class="nx-quote-main">
+          <div class="nx-quote-avatar"><img src="https://jfnewsom.github.io/is3513-assets/headshots/thomas-kowalski.png" alt="Thomas Kowalski portrait"></div>
+          <div class="nx-quote-bubble"><p>&ldquo;After the ransomware, I moved everything I could to cloud. Tell me it was the right call, and tell me what I should be watching.&rdquo;</p></div>
+        </div>
+        <div class="nx-quote-attribution">
+          <div class="nx-quote-name">Thomas Kowalski</div>
+          <div class="nx-quote-title">VP Infrastructure, Gulf Coast Healthcare</div>
+        </div>
+      </div>
+      <p>Thomas made that call himself. Be honest with him, and be constructive.</p>
+    </div>
 
-    <div class="nx-client-ctx nx-engagement-framing" style="--client-color: #7B68EE; --client-rgb: 123, 104, 238;">
-      <div class="nx-client-ctx__label">One Engagement, Three Graded Parts</div>
-      <div class="nx-client-ctx__body">Module 3 is a single engagement for Gulf Coast Healthcare, delivered in three parts that are each graded on their own: Lab 3.1, Lab 3.2, and EP 3. Lab 3.1 and Lab 3.2 are your Training Labs, where you do the hands-on work and capture your screenshots. EP 3 is your Engagement Packet, where you compile that same evidence into one client report. Your lab screenshots are not only for the lab grade. They are what your EP is built from, so capture them carefully as you go.</div>
+    <div>
+      <div class="nx-section-label" style="--accent: #7B68EE; color: #7B68EE; border-bottom-color: #7B68EE;">What we owe them</div>
+      <p>A network traffic analysis of the portal, and a clear answer to one question: should Jennifer escalate, or stand down? You get there in three parts, each graded on its own: two training labs, then the engagement.</p>
+    </div>
+
+    <div>
+      <div class="nx-section-label" style="--accent: #7B68EE; color: #7B68EE; border-bottom-color: #7B68EE;">Ground rules</div>
+      <p>On the live portal, do what the assignment page asks and nothing beyond it. You need your Kali VM. Put every capture from all three assignments in one folder, Module3_Screenshots. Anything you capture from Kali has to show your abc123. We know it won't show up in your Wireshark screenshots, because Wireshark runs on your own computer, and that's okay here.</p>
+    </div>
     </div>
 
   </div>
@@ -76,32 +108,39 @@
   </div>
   <div class="nx-card nx-card--sym" style="--accent: #7B68EE;">
 
-    <div class="nx-week-list">
-      <div class="nx-section-label">This Module</div>
-      <div class="nx-week-row" style="--badge-color: #00D26A; --badge-text: #0A0E17;">
-        <div class="nx-week-badge">LAB 3.1</div>
-        <div class="nx-week-info">
-          <div class="nx-week-title">Lab 3.1: Network Addressing Fundamentals</div>
-          <div class="nx-week-desc">CIDR, subnetting, interface identification. Define your attack surface before you scan it.</div>
+    <div>
+      <div class="nx-section-label" style="--accent: #7B68EE; color: #7B68EE; border-bottom-color: #7B68EE;">Lab 3.1: Network Addressing Fundamentals (about 2 to 3 hours)</div>
+      <div class="nx-quote">
+        <div class="nx-quote-main">
+          <div class="nx-quote-avatar"><img src="https://jfnewsom.github.io/is3513-assets/headshots/derek-mitchell.png" alt="Derek Mitchell portrait"></div>
+          <div class="nx-quote-bubble"><p>&ldquo;CIDR isn't just math. It's how you define your attack surface.&rdquo;</p></div>
         </div>
-        <div class="nx-week-type">Internal Training</div>
-      </div>
-      <div class="nx-week-row" style="--badge-color: #00D26A; --badge-text: #0A0E17;">
-        <div class="nx-week-badge">LAB 3.2</div>
-        <div class="nx-week-info">
-          <div class="nx-week-title">Lab 3.2: Protocol Analysis Tools</div>
-          <div class="nx-week-desc">Wireshark deep dive on NEXUS training PCAPs. Display filters, TCP streams, endpoint statistics, IO graphs.</div>
+        <div class="nx-quote-attribution">
+          <div class="nx-quote-name">Derek Mitchell</div>
+          <div class="nx-quote-title">Blue Team Lead, NEXUS Security</div>
         </div>
-        <div class="nx-week-type">Internal Training</div>
       </div>
-      <div class="nx-week-row" style="--badge-color: #00BCD4; --badge-text: #ffffff;">
-        <div class="nx-week-badge">EP 3</div>
-        <div class="nx-week-info">
-          <div class="nx-week-title">Module 3 Engagement Packet: Network Analysis Engagement (Azure Live Capture)</div>
-          <div class="nx-week-desc">Client engagement. Connect from Kali to the Gulf Coast patient portal in Azure, capture live traffic, and document tiered findings.</div>
+      <p>You can't read traffic until you can read addresses.</p>
+      <ul><li><strong>Number systems:</strong> convert between decimal, binary and hexadecimal.</li><li><strong>CIDR:</strong> work out how big a network is, where it starts and where it ends.</li><li><strong>Subnetting:</strong> split a network into smaller pieces and list every one.</li><li><strong>Check your math</strong> with the MX Toolbox subnet calculator.</li><li><strong>Document your own networks:</strong> address, gateway and DNS for both your computer and Kali.</li><li><strong>Draw the path</strong> from your Kali VM to Gulf Coast's portal in Azure.</li></ul>
+      <p>This is screenshots 01 through 06, plus a Canvas quiz. Learn the method, because the quiz can ask you to calculate.</p>
+    </div>
+
+    <div>
+      <div class="nx-section-label" style="--accent: #7B68EE; color: #7B68EE; border-bottom-color: #7B68EE;">Lab 3.2: Protocol Analysis Tools (about 3 to 4 hours)</div>
+      <p>This is Wireshark. Install it on your own computer, not inside Kali. In the engagement you'll capture traffic leaving your machine, and Kali's virtual adapter won't show you that.</p>
+      <div class="nx-quote">
+        <div class="nx-quote-main">
+          <div class="nx-quote-avatar"><img src="https://jfnewsom.github.io/is3513-assets/headshots/carmen-vega.png" alt="Carmen Vega portrait"></div>
+          <div class="nx-quote-bubble"><p>&ldquo;I once captured on the wrong interface for 30 minutes. Check your interface BEFORE you start.&rdquo;</p></div>
         </div>
-        <div class="nx-week-type">Client Billable</div>
+        <div class="nx-quote-attribution">
+          <div class="nx-quote-name">Carmen Vega</div>
+          <div class="nx-quote-title">Junior Analyst, NEXUS Security</div>
+        </div>
       </div>
+      <p>You'll learn:</p>
+      <ul><li><strong>Two kinds of filters.</strong> A capture filter limits what you record. A display filter limits what you see. They use different syntax.</li><li><strong>Six protocols:</strong> TCP, UDP, HTTP, TLS, DNS and ICMP. For each, what it does, which port it uses and whether it's safe.</li><li><strong>Four techniques:</strong> follow a TCP stream, endpoint statistics, IO graphs and flow graphs.</li><li><strong>A training capture</strong> with a real problem in it. Find it, and say how you'd fix it.</li></ul>
+      <p>This is screenshots 07 through 19, and its own quiz. Take notes as you go. They become your Runbook.</p>
     </div>
 
     <div class="nx-callout nx-blue">
@@ -115,50 +154,75 @@
 
   </div>
 </div>
-<div class="nx-tb-botnav"><a class="nx-tb-back" href="#overview" data-tab="overview">&larr; Back: Overview</a><a class="nx-tb-next" href="#client" data-tab="client">Next: Client &rarr;</a></div>
+<div class="nx-tb-botnav"><a class="nx-tb-back" href="#overview" data-tab="overview">&larr; Back: Overview</a><a class="nx-tb-next" href="#ep" data-tab="ep">Next: EP &rarr;</a></div>
 </section>
-<section class="nx-tb-panel" id="p-client" data-tab="client" role="tabpanel" style="--tab-accent:#7B68EE" hidden>
+<section class="nx-tb-panel" id="p-ep" data-tab="ep" role="tabpanel" style="--tab-accent:#7B68EE" hidden>
 <div class="nx-section">
   <div class="nx-header" style="--accent: #7B68EE;">
     <div class="nx-header-top">
       <div class="nx-kw">module</div>
       <div class="nx-sec">3</div>
     </div>
-    <div class="nx-sub">Networks, Cloud &amp; Defense: Client</div>
+    <div class="nx-sub">Networks, Cloud &amp; Defense: EP</div>
   </div>
   <div class="nx-card nx-card--sym" style="--accent: #7B68EE;">
 
-    <div class="nx-client-ctx" style="--client-color: #00BCD4; --client-rgb: 0, 188, 212;">
-      <div class="nx-client-ctx__label">Client Context: Gulf Coast Healthcare Partners</div>
-      <div class="nx-client-ctx__body">Gulf Coast moved their patient portal to Azure (hosted by LoneStar DevOps) after the ransomware incident 18 months ago. With an OCR audit approaching, Jennifer Walsh (CISO) wants independent validation of the network traffic patterns to and from the portal. Thomas Kowalski (VP Infrastructure) made the call to move to cloud &#8212; he wants to see it was the right one.</div>
+    <div>
+      <div class="nx-section-label" style="--accent: #7B68EE; color: #7B68EE; border-bottom-color: #7B68EE;">EP 3: the engagement (about 4 to 5 and a half hours)</div>
+      <p>Now the traffic is real, and the time is billable.</p>
+      <p><strong>Set up the document first.</strong> Download the EP 3 template, open it in desktop Word, turn on the Navigation Pane, set your name and abc123 in the document properties, and fill in the cover page.</p>
+      <p><strong>Aim your capture.</strong> On your computer, look up the portal's address with nslookup. Start Wireshark on the adapter your traffic really leaves through, with a capture filter for that address.</p>
+      <p><strong>Then make traffic from Kali.</strong> Start capturing first, then:</p>
+      <ol><li>SSH into the portal with the account on the assignment page.</li><li>Browse it over HTTPS, then over plain HTTP.</li><li>Request the headers both ways with curl, and compare them.</li><li>Look around the server: the web folders, the Gulf Coast application files and the web server configuration.</li></ol>
+      <p><strong>Check before you stop.</strong> Protocol Hierarchy has to show SSH, HTTP and TLS. If something's missing, go back and generate it. Then save the capture file.</p>
+      <p>These are screenshots 20 through 24.</p>
+      <p><strong>Analyze it.</strong> Apply every technique to your live capture: protocol distribution, endpoints, TCP streams, IO graph and flow graph. Rank what you find as Critical, High, Medium or Low. These are screenshots 25 through 30.</p>
+      <p>If you come across sensitive data, prove you could reach it and leave it where it is. Redact anything sensitive in your evidence.</p>
     </div>
 
-    <div class="nx-stakeholder-quotes">
-      <div class="nx-quote">
-        <div class="nx-quote-main">
-          <div class="nx-quote-avatar"><img src="https://jfnewsom.github.io/is3513-assets/headshots/jennifer-walsh.png" alt="Jennifer Walsh portrait"></div>
-          <div class="nx-quote-bubble"><p>&ldquo;The OCR auditors will ask about our cloud traffic. I need evidence that we know what&#8217;s flowing to Azure &#8212; not assumptions, evidence.&rdquo;</p></div>
-        </div>
-        <div class="nx-quote-attribution">
-          <div class="nx-quote-name">Jennifer Walsh</div>
-          <div class="nx-quote-title">CISO, Gulf Coast Healthcare</div>
-        </div>
-      </div>
-      <div class="nx-quote">
-        <div class="nx-quote-main">
-          <div class="nx-quote-avatar"><img src="https://jfnewsom.github.io/is3513-assets/headshots/thomas-kowalski.png" alt="Thomas Kowalski portrait"></div>
-          <div class="nx-quote-bubble"><p>&ldquo;After the ransomware, I moved everything I could to cloud. Tell me it was the right call &#8212; and tell me what I should be watching.&rdquo;</p></div>
-        </div>
-        <div class="nx-quote-attribution">
-          <div class="nx-quote-name">Thomas Kowalski</div>
-          <div class="nx-quote-title">VP Infrastructure, Gulf Coast Healthcare</div>
-        </div>
-      </div>
+    <div>
+      <div class="nx-section-label" style="--accent: #7B68EE; color: #7B68EE; border-bottom-color: #7B68EE;">The packet</div>
+      <p>One .docx file, two parts.</p>
+      <p><strong>Part I is for us, and it's 40 percent.</strong> A timesheet with the two labs as internal training and EP 3 as billable. A Runbook entry for every tool from all three assignments. An honest Analyst Reflection.</p>
+      <p><strong>Part II is for Gulf Coast, and it's 60 percent.</strong> Executive Summary, Methodology, Findings, Risk Analysis, Recommendations and an Appendix.</p>
+      <ul><li>The <strong>Executive Summary</strong> is one page at most, for people who don't read packet captures. Answer the question: escalate or stand down.</li><li><strong>Findings</strong> are numbered and ordered by severity, each with packet or screenshot evidence and business impact.</li><li><strong>Risk Analysis</strong> weighs likelihood against impact. Rate each finding on its own merits.</li><li><strong>Recommendations</strong> separate Monday morning fixes from next quarter's budget.</li></ul>
+    </div>
+
+    <div>
+      <div class="nx-section-label" style="--accent: #7B68EE; color: #7B68EE; border-bottom-color: #7B68EE;">Where people lose points</div>
+      <ul><li><strong>References.</strong> You need at least 10, each one cited in the text. The textbook doesn't count. Collect them while you do the labs, not the night it's due.</li><li>Fewer than 20 qualifying screenshots.</li><li>A leftover duck. One costs 10 percent.</li><li>An Executive Summary that runs past one page.</li><li>A claim your own evidence doesn't support.</li><li>Hand-typed captions or references, fields not updated, or a PDF.</li></ul>
+      <p>Submit at least ten minutes early, then open the file in Canvas to confirm it's the right one. Late work is not accepted.</p>
     </div>
 
   </div>
 </div>
-<div class="nx-tb-botnav"><a class="nx-tb-back" href="#labs" data-tab="labs">&larr; Back: Labs</a><a class="nx-tb-next" href="#reading" data-tab="reading">Next: Reading &rarr;</a></div>
+<div class="nx-tb-botnav"><a class="nx-tb-back" href="#labs" data-tab="labs">&larr; Back: Labs</a><a class="nx-tb-next" href="#action-items" data-tab="action-items">Next: Action Items &rarr;</a></div>
+</section>
+<section class="nx-tb-panel" id="p-action-items" data-tab="action-items" role="tabpanel" style="--tab-accent:#7B68EE" hidden>
+<div class="nx-section">
+  <div class="nx-header" style="--accent: #7B68EE;">
+    <div class="nx-header-top">
+      <div class="nx-kw">module</div>
+      <div class="nx-sec">3</div>
+    </div>
+    <div class="nx-sub">Networks, Cloud &amp; Defense: Action Items</div>
+  </div>
+  <div class="nx-card nx-card--sym" style="--accent: #7B68EE;">
+
+    <div>
+      <div class="nx-section-label" style="--accent: #7B68EE; color: #7B68EE; border-bottom-color: #7B68EE;">Help</div>
+      <p>AI can explain a filter or decode an error. It doesn't write your report or fake your evidence. When you're stuck: #module-3-help on Discord, email for anything private, a one-on-one, or the Tuesday drop-in at 6:00 p.m. Central.</p>
+    </div>
+
+    <div>
+      <div class="nx-section-label" style="--accent: #7B68EE; color: #7B68EE; border-bottom-color: #7B68EE;">Action items</div>
+      <ol><li><strong>Get ready:</strong> confirm your Kali VM works and create Module3_Screenshots.</li><li><strong>Lab 3.1:</strong> number systems, subnetting, your network details and the diagram. Screenshots 01 through 06, then the quiz.</li><li><strong>Lab 3.2:</strong> install Wireshark on your computer, practice filters and techniques. Screenshots 07 through 19, then the quiz.</li><li><strong>EP 3 setup:</strong> download the template, set the document properties, fill in the cover.</li><li><strong>Capture:</strong> generate the traffic and check for SSH, HTTP and TLS. Screenshots 20 through 24.</li><li><strong>Analyze:</strong> apply every technique and rank your findings. Screenshots 25 through 30.</li><li><strong>Write the packet:</strong> internal section for us, client deliverable for Gulf Coast.</li><li><strong>Check and submit:</strong> references, screenshots, ducks, fields, Word format, then confirm the upload.</li></ol>
+      <p>Log your hours as you go. All three assignments land on the EP 3 timesheet.</p>
+    </div>
+
+  </div>
+</div>
+<div class="nx-tb-botnav"><a class="nx-tb-back" href="#ep" data-tab="ep">&larr; Back: EP</a><a class="nx-tb-next" href="#reading" data-tab="reading">Next: Reading &rarr;</a></div>
 </section>
 <section class="nx-tb-panel" id="p-reading" data-tab="reading" role="tabpanel" style="--tab-accent:#7B68EE" hidden>
 <div class="nx-section">
@@ -198,38 +262,7 @@
 
   </div>
 </div>
-<div class="nx-tb-botnav"><a class="nx-tb-back" href="#client" data-tab="client">&larr; Back: Client</a><a class="nx-tb-next" href="#skills" data-tab="skills">Next: Skills &rarr;</a></div>
-</section>
-<section class="nx-tb-panel" id="p-skills" data-tab="skills" role="tabpanel" style="--tab-accent:#7B68EE" hidden>
-<div class="nx-section">
-  <div class="nx-header" style="--accent: #7B68EE;">
-    <div class="nx-header-top">
-      <div class="nx-kw">module</div>
-      <div class="nx-sec">3</div>
-    </div>
-    <div class="nx-sub">Networks, Cloud &amp; Defense: Skills</div>
-  </div>
-  <div class="nx-card nx-card--sym" style="--accent: #7B68EE;">
-
-    <div>
-      <div class="nx-section-label nx-section-label--green">Skills You&#8217;ll Build</div>
-      <div class="nx-skills">
-        <div class="nx-skills-col">
-          &bull; CIDR and network addressing<br>
-          &bull; Packet capture with Wireshark<br>
-          &bull; Protocol analysis (TCP, HTTP, DNS, TLS)<br>
-        </div>
-        <div class="nx-skills-col">
-          &bull; Live traffic capture against cloud targets<br>
-          &bull; Tiered finding documentation<br>
-          &bull; Network analysis reporting<br>
-        </div>
-      </div>
-    </div>
-
-  </div>
-</div>
-<div class="nx-tb-botnav"><a class="nx-tb-back" href="#reading" data-tab="reading">&larr; Back: Reading</a><a class="nx-tb-next" href="#recordings" data-tab="recordings">Next: Recordings &rarr;</a></div>
+<div class="nx-tb-botnav"><a class="nx-tb-back" href="#action-items" data-tab="action-items">&larr; Back: Action Items</a><a class="nx-tb-next" href="#recordings" data-tab="recordings">Next: Recordings &rarr;</a></div>
 </section>
 <section class="nx-tb-panel" id="p-recordings" data-tab="recordings" role="tabpanel" style="--tab-accent:#7B68EE" hidden>
 <div class="nx-section">
@@ -266,7 +299,7 @@
 
   </div>
 </div>
-<div class="nx-tb-botnav"><a class="nx-tb-back" href="#skills" data-tab="skills">&larr; Back: Skills</a></div>
+<div class="nx-tb-botnav"><a class="nx-tb-back" href="#reading" data-tab="reading">&larr; Back: Reading</a></div>
 </section>
 </main>
 <script>

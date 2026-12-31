@@ -14,7 +14,7 @@
   <div class="nx-tb-title">module 2: Cryptography &amp; Authentication</div>
   <div class="nx-tb-scroller">
     <button type="button" class="nx-tb-fade l" aria-label="More tabs to the left">&lsaquo;</button>
-    <nav class="nx-tb-tabs" role="tablist" aria-label="Module sections"><a class="nx-tb-tab" role="tab" href="#overview" data-tab="overview" style="--tab:#7B68EE">Overview</a><a class="nx-tb-tab" role="tab" href="#labs" data-tab="labs" style="--tab:#7B68EE">Labs</a><a class="nx-tb-tab" role="tab" href="#client" data-tab="client" style="--tab:#7B68EE">Client</a><a class="nx-tb-tab" role="tab" href="#reading" data-tab="reading" style="--tab:#7B68EE">Reading</a><a class="nx-tb-tab" role="tab" href="#skills" data-tab="skills" style="--tab:#7B68EE">Skills</a><a class="nx-tb-tab" role="tab" href="#recordings" data-tab="recordings" style="--tab:#7B68EE">Recordings</a></nav>
+    <nav class="nx-tb-tabs" role="tablist" aria-label="Module sections"><a class="nx-tb-tab" role="tab" href="#overview" data-tab="overview" style="--tab:#7B68EE">Overview</a><a class="nx-tb-tab" role="tab" href="#labs" data-tab="labs" style="--tab:#7B68EE">Labs</a><a class="nx-tb-tab" role="tab" href="#ep" data-tab="ep" style="--tab:#7B68EE">EP</a><a class="nx-tb-tab" role="tab" href="#action-items" data-tab="action-items" style="--tab:#7B68EE">Action Items</a><a class="nx-tb-tab" role="tab" href="#reading" data-tab="reading" style="--tab:#7B68EE">Reading</a><a class="nx-tb-tab" role="tab" href="#recordings" data-tab="recordings" style="--tab:#7B68EE">Recordings</a></nav>
     <button type="button" class="nx-tb-fade r" aria-label="More tabs to the right">&rsaquo;</button>
   </div>
   <div class="nx-tb-tools">
@@ -54,11 +54,45 @@
       </div>
     </div>
 
-    <div class="nx-module-overview-block"><img class="nx-module-logo nx-logo-glow" src="https://jfnewsom.github.io/is3513-assets/branding/gulf-coast-healthcare-dark.svg" alt="Gulf Coast Healthcare Partners logo" width="160" height="160" style="width:160px;height:auto;"><p>Module 2 builds your cryptographic foundations. You'll understand how encryption protects data, how certificates establish trust, and how authentication systems verify identity &#8212; then fix a real certificate problem on a healthcare client's patient portal.</p></div>
+    <div class="nx-module-overview-block"><img class="nx-module-logo nx-logo-glow" src="https://jfnewsom.github.io/is3513-assets/branding/gulf-coast-healthcare-dark.svg" alt="Gulf Coast Healthcare Partners logo" width="160" height="160" style="width:160px;height:auto;">
+    <div>
+      <div class="nx-section-label" style="--accent: #7B68EE; color: #7B68EE; border-bottom-color: #7B68EE;">The client</div>
+      <p>Gulf Coast Healthcare Partners is a regional healthcare network in Houston: three hospitals, fifteen clinics and about 2.1 million patient records. A ransomware attack forced them to rebuild their infrastructure, and they are still earning back their patients' trust.</p>
+      <p>Now their patient portal's security certificate has expired. Patients are getting browser warnings, and auditors from the Office for Civil Rights, who enforce HIPAA, arrive in six weeks.</p>
+      <p>Our contacts are Jennifer Walsh, their Chief Information Security Officer, and Dr. Michael Okonkwo, their Chief Medical Information Officer.</p>
+      <div class="nx-quote">
+        <div class="nx-quote-main">
+          <div class="nx-quote-avatar"><img src="https://jfnewsom.github.io/is3513-assets/headshots/jennifer-walsh.png" alt="Jennifer Walsh portrait"></div>
+          <div class="nx-quote-bubble"><p>&ldquo;Fix it, document it, and give me evidence I can hand to HIPAA auditors. The OCR audit is on the horizon. I can't afford another finding.&rdquo;</p></div>
+        </div>
+        <div class="nx-quote-attribution">
+          <div class="nx-quote-name">Jennifer Walsh</div>
+          <div class="nx-quote-title">CISO, Gulf Coast Healthcare</div>
+        </div>
+      </div>
+      <div class="nx-quote">
+        <div class="nx-quote-main">
+          <div class="nx-quote-avatar"><img src="https://jfnewsom.github.io/is3513-assets/headshots/michael-okonkwo.png" alt="Dr. Michael Okonkwo portrait"></div>
+          <div class="nx-quote-bubble"><p>&ldquo;Every browser warning a patient sees is one more reason they distrust us. We just rebuilt that trust after the ransomware incident. Don't let us lose it again.&rdquo;</p></div>
+        </div>
+        <div class="nx-quote-attribution">
+          <div class="nx-quote-name">Dr. Michael Okonkwo</div>
+          <div class="nx-quote-title">CMIO, Gulf Coast Healthcare</div>
+        </div>
+      </div>
+      <p>Hear both of them. Jennifer needs proof. Dr. Okonkwo needs patients to feel safe.</p>
+    </div>
 
-    <div class="nx-client-ctx nx-engagement-framing" style="--client-color: #7B68EE; --client-rgb: 123, 104, 238;">
-      <div class="nx-client-ctx__label">One Engagement, Three Graded Parts</div>
-      <div class="nx-client-ctx__body">Module 2 is a single engagement for Gulf Coast Healthcare, delivered in three parts that are each graded on their own: Lab 2.1, Lab 2.2, and EP 2. Lab 2.1 and Lab 2.2 are your Training Labs, where you do the hands-on work and capture your screenshots. EP 2 is your Engagement Packet, where you compile that same evidence into one client report. Your lab screenshots are not only for the lab grade. They are what your EP is built from, so capture them carefully as you go.</div>
+    <div>
+      <div class="nx-section-label" style="--accent: #7B68EE; color: #7B68EE; border-bottom-color: #7B68EE;">What we owe them</div>
+      <p>A working certificate, and a report that shows what was wrong, what we did and that it worked. You get there in three parts, each graded on its own: two training labs, then the engagement.</p>
+    </div>
+
+    <div>
+      <div class="nx-section-label" style="--accent: #7B68EE; color: #7B68EE; border-bottom-color: #7B68EE;">Ground rules</div>
+      <p>You work only on your own virtual machine and on the Gulf Coast container running on it. You need your Kali VM from Lab 1.1 before you start.</p>
+      <p>Make one folder, Module2_Screenshots, and put every capture from all three assignments in it. Your abc123 has to show in every one.</p>
+    </div>
     </div>
 
   </div>
@@ -76,32 +110,39 @@
   </div>
   <div class="nx-card nx-card--sym" style="--accent: #7B68EE;">
 
-    <div class="nx-week-list">
-      <div class="nx-section-label">This Module</div>
-      <div class="nx-week-row" style="--badge-color: #00D26A; --badge-text: #0A0E17;">
-        <div class="nx-week-badge">LAB 2.1</div>
-        <div class="nx-week-info">
-          <div class="nx-week-title">Lab 2.1: Cryptographic Foundations</div>
-          <div class="nx-week-desc">Symmetric vs asymmetric, hashing, key exchange. Hands-on with OpenSSL.</div>
+    <div>
+      <div class="nx-section-label" style="--accent: #7B68EE; color: #7B68EE; border-bottom-color: #7B68EE;">Lab 2.1: Cryptographic Foundations (about 2 to 3 hours)</div>
+      <div class="nx-quote">
+        <div class="nx-quote-main">
+          <div class="nx-quote-avatar"><img src="https://jfnewsom.github.io/is3513-assets/headshots/maria-delgado.png" alt="Maria Delgado portrait"></div>
+          <div class="nx-quote-bubble"><p>&ldquo;Auditors don't care what you did. They care what you can prove you did.&rdquo;</p></div>
         </div>
-        <div class="nx-week-type">Internal Training</div>
-      </div>
-      <div class="nx-week-row" style="--badge-color: #00D26A; --badge-text: #0A0E17;">
-        <div class="nx-week-badge">LAB 2.2</div>
-        <div class="nx-week-info">
-          <div class="nx-week-title">Lab 2.2: Authentication Systems</div>
-          <div class="nx-week-desc">Certificates, PKI, MFA concepts. Certificate validation and chain of trust.</div>
+        <div class="nx-quote-attribution">
+          <div class="nx-quote-name">Maria Delgado</div>
+          <div class="nx-quote-title">Security Compliance Specialist, NEXUS Security</div>
         </div>
-        <div class="nx-week-type">Internal Training</div>
       </div>
-      <div class="nx-week-row" style="--badge-color: #00BCD4; --badge-text: #ffffff;">
-        <div class="nx-week-badge">EP 2</div>
-        <div class="nx-week-info">
-          <div class="nx-week-title">Module 2 Engagement Packet: Gulf Coast Certificate Remediation</div>
-          <div class="nx-week-desc">Client engagement. Diagnose and fix the expired portal certificate, then document for HIPAA evidence.</div>
+      <p>Four skills, all with OpenSSL and standard Linux tools.</p>
+      <ul><li><strong>Hashing:</strong> fingerprint a file with SHA-256, change one character and watch the whole fingerprint change. That's how you prove a record hasn't been altered.</li><li><strong>Symmetric encryption:</strong> lock and unlock a file with AES-256. One password does both.</li><li><strong>Asymmetric encryption:</strong> make an RSA key pair. The public key locks, and only the private key unlocks. This is what certificates are built on.</li><li><strong>Digital signatures:</strong> sign with the private key, verify with the public one. That proves who signed and that nothing changed.</li></ul>
+      <p>This is screenshots 01 through 09, plus a Canvas quiz about your own output. Keep the VM running while you take it.</p>
+    </div>
+
+    <div>
+      <div class="nx-section-label" style="--accent: #7B68EE; color: #7B68EE; border-bottom-color: #7B68EE;">Lab 2.2: Authentication Systems (about 2 to 3 hours)</div>
+      <div class="nx-quote">
+        <div class="nx-quote-main">
+          <div class="nx-quote-avatar"><img src="https://jfnewsom.github.io/is3513-assets/headshots/derek-mitchell.png" alt="Derek Mitchell portrait"></div>
+          <div class="nx-quote-bubble"><p>&ldquo;Attackers have to be right once. Defenders have to be right every time.&rdquo;</p></div>
         </div>
-        <div class="nx-week-type">Client Billable</div>
+        <div class="nx-quote-attribution">
+          <div class="nx-quote-name">Derek Mitchell</div>
+          <div class="nx-quote-title">Blue Team Lead, NEXUS Security</div>
+        </div>
       </div>
+      <p>This is how you prove who you are to a server.</p>
+      <ul><li><strong>SSH keys:</strong> generate an RSA key and an ED25519 key, and compare them.</li><li><strong>File permissions:</strong> make a copy of a private key readable by everyone, watch another user read it, then lock it down and watch that user get refused.</li><li><strong>SSH configuration:</strong> set up the authorized keys file and a shortcut in your SSH config.</li><li><strong>Multi-factor authentication:</strong> require both your key and your password to log in. Something you have plus something you know.</li></ul>
+      <p>One trap: if the Brazos container from Module 1 is still running, stop it. It holds the SSH port, and you'll end up logging into Brazos instead of your own machine.</p>
+      <p>This is screenshots 10 through 17, and its own Canvas quiz.</p>
     </div>
 
     <div class="nx-callout nx-blue">
@@ -115,50 +156,87 @@
 
   </div>
 </div>
-<div class="nx-tb-botnav"><a class="nx-tb-back" href="#overview" data-tab="overview">&larr; Back: Overview</a><a class="nx-tb-next" href="#client" data-tab="client">Next: Client &rarr;</a></div>
+<div class="nx-tb-botnav"><a class="nx-tb-back" href="#overview" data-tab="overview">&larr; Back: Overview</a><a class="nx-tb-next" href="#ep" data-tab="ep">Next: EP &rarr;</a></div>
 </section>
-<section class="nx-tb-panel" id="p-client" data-tab="client" role="tabpanel" style="--tab-accent:#7B68EE" hidden>
+<section class="nx-tb-panel" id="p-ep" data-tab="ep" role="tabpanel" style="--tab-accent:#7B68EE" hidden>
 <div class="nx-section">
   <div class="nx-header" style="--accent: #7B68EE;">
     <div class="nx-header-top">
       <div class="nx-kw">module</div>
       <div class="nx-sec">2</div>
     </div>
-    <div class="nx-sub">Cryptography & Authentication: Client</div>
+    <div class="nx-sub">Cryptography & Authentication: EP</div>
   </div>
   <div class="nx-card nx-card--sym" style="--accent: #7B68EE;">
 
-    <div class="nx-client-ctx" style="--client-color: #00BCD4; --client-rgb: 0, 188, 212;">
-      <div class="nx-client-ctx__label">Client Context: Gulf Coast Healthcare Partners</div>
-      <div class="nx-client-ctx__body">Patients are seeing browser security warnings when accessing the portal. Dr. Okonkwo (CMIO) is concerned about patient trust. Jennifer Walsh (CISO) needs the certificate issue diagnosed and fixed &#8212; with documentation suitable for HIPAA compliance records.</div>
+    <div>
+      <div class="nx-section-label" style="--accent: #7B68EE; color: #7B68EE; border-bottom-color: #7B68EE;">EP 2: the engagement (about 4 to 5 hours)</div>
+      <p>Now we work for Gulf Coast, and this time is billable.</p>
+      <p><strong>Set up the document first.</strong> Download the EP 2 template, open it in desktop Word, turn on the Navigation Pane, set your name and abc123 in the document properties, and fill in the cover page.</p>
+      <p><strong>Stand up the portal.</strong> Pull and run the Docker image jfnewsom/gulfcoast-portal, with web on port 443 and SSH on port 2222. Copy the command from the page. If it says the port is taken, Brazos is still running.</p>
+      <p><strong>Capture the broken state before you touch anything.</strong></p>
+      <div class="nx-quote">
+        <div class="nx-quote-main">
+          <div class="nx-quote-avatar"><img src="https://jfnewsom.github.io/is3513-assets/headshots/maria-delgado.png" alt="Maria Delgado portrait"></div>
+          <div class="nx-quote-bubble"><p>&ldquo;Auditors want before-and-after evidence.&rdquo;</p></div>
+        </div>
+        <div class="nx-quote-attribution">
+          <div class="nx-quote-name">Maria Delgado</div>
+          <div class="nx-quote-title">Security Compliance Specialist, NEXUS Security</div>
+        </div>
+      </div>
+      <p>Open the portal in Firefox and view the certificate. Then check its dates with OpenSSL from your terminal. If you fix it first, you've destroyed your own proof.</p>
+      <p><strong>Fix it.</strong> SSH into the container and read the README the last administrator left. Then:</p>
+      <ol><li>Create a certificate signing request using the existing private key.</li><li>Sign it with Gulf Coast's certificate authority, good for one year.</li><li>Install the new certificate.</li><li>Restart the web server. That drops your connection and may stop the container, so start it again.</li><li>Verify the new dates with OpenSSL and in the browser.</li></ol>
+      <p>Firefox will still warn you afterward. That's expected: it doesn't trust Gulf Coast's internal certificate authority. The dates are what prove your fix.</p>
+      <p>Inside the container, the prompt doesn't show your abc123. Keep your Kali command line or the VM window title in the frame. These are screenshots 18 through 25.</p>
+      <p><strong>Go looking for more.</strong> Check the private key's permissions, the certificate authority's signature algorithm and expiration, and which TLS versions the server allows. Anything concerning becomes its own finding. You don't have to fix it.</p>
     </div>
 
-    <div class="nx-stakeholder-quotes">
-      <div class="nx-quote">
-        <div class="nx-quote-main">
-          <div class="nx-quote-avatar"><img src="https://jfnewsom.github.io/is3513-assets/headshots/jennifer-walsh.png" alt="Jennifer Walsh portrait"></div>
-          <div class="nx-quote-bubble"><p>&ldquo;Fix it, document it, and give me evidence I can hand to HIPAA auditors. The OCR audit is on the horizon &#8212; I can&#8217;t afford another finding.&rdquo;</p></div>
-        </div>
-        <div class="nx-quote-attribution">
-          <div class="nx-quote-name">Jennifer Walsh</div>
-          <div class="nx-quote-title">CISO, Gulf Coast Healthcare</div>
-        </div>
-      </div>
-      <div class="nx-quote">
-        <div class="nx-quote-main">
-          <div class="nx-quote-avatar"><img src="https://jfnewsom.github.io/is3513-assets/headshots/michael-okonkwo.png" alt="Dr. Michael Okonkwo portrait"></div>
-          <div class="nx-quote-bubble"><p>&ldquo;Every browser warning a patient sees is one more reason they distrust us. We just rebuilt that trust after the ransomware incident. Don&#8217;t let us lose it again.&rdquo;</p></div>
-        </div>
-        <div class="nx-quote-attribution">
-          <div class="nx-quote-name">Dr. Michael Okonkwo</div>
-          <div class="nx-quote-title">CMIO, Gulf Coast Healthcare</div>
-        </div>
-      </div>
+    <div>
+      <div class="nx-section-label" style="--accent: #7B68EE; color: #7B68EE; border-bottom-color: #7B68EE;">The packet</div>
+      <p>One .docx file, two parts.</p>
+      <p><strong>Part I is for us, and it's 40 percent.</strong> A timesheet with the two labs as internal training and EP 2 as billable. A Runbook entry for every tool from all three assignments. An honest Analyst Reflection.</p>
+      <p><strong>Part II is for Gulf Coast, and it's 60 percent.</strong> Executive Summary, Methodology, Findings, Risk Analysis, Recommendations and an Appendix.</p>
+      <ul><li>The <strong>Executive Summary</strong> is one page at most. Jennifer reads it, so tie every line to patient trust, HIPAA exposure or keeping the portal running.</li><li><strong>Findings</strong> are numbered and ordered by severity, each with evidence and business impact.</li><li><strong>Risk Analysis</strong> weighs likelihood against impact for a healthcare provider facing an audit.</li><li><strong>Recommendations</strong> separate Monday morning fixes from next quarter's budget, and respect that Jennifer's team is small.</li></ul>
+      <p>Good news: if you wrote notes and captioned screenshots during the labs, much of this is already written.</p>
+    </div>
+
+    <div>
+      <div class="nx-section-label" style="--accent: #7B68EE; color: #7B68EE; border-bottom-color: #7B68EE;">Where people lose points</div>
+      <ul><li>Fewer than 20 qualifying screenshots. You'll have 25 to draw from.</li><li>Fewer than 10 references, each one cited in the text. The textbook doesn't count.</li><li>A leftover duck. One costs 10 percent.</li><li>An Executive Summary that runs past one page. That's another 10 percent.</li><li>Hand-typed captions, references or Table of Contents. Let Word build them and update every field.</li><li>A PDF. Word format only, or it earns zero.</li></ul>
+      <p>Submit at least ten minutes early, then open the file in Canvas to confirm it's the right one. Late work is not accepted. Unlike the first packet, there is no resubmission after the deadline, so get it right this time.</p>
     </div>
 
   </div>
 </div>
-<div class="nx-tb-botnav"><a class="nx-tb-back" href="#labs" data-tab="labs">&larr; Back: Labs</a><a class="nx-tb-next" href="#reading" data-tab="reading">Next: Reading &rarr;</a></div>
+<div class="nx-tb-botnav"><a class="nx-tb-back" href="#labs" data-tab="labs">&larr; Back: Labs</a><a class="nx-tb-next" href="#action-items" data-tab="action-items">Next: Action Items &rarr;</a></div>
+</section>
+<section class="nx-tb-panel" id="p-action-items" data-tab="action-items" role="tabpanel" style="--tab-accent:#7B68EE" hidden>
+<div class="nx-section">
+  <div class="nx-header" style="--accent: #7B68EE;">
+    <div class="nx-header-top">
+      <div class="nx-kw">module</div>
+      <div class="nx-sec">2</div>
+    </div>
+    <div class="nx-sub">Cryptography & Authentication: Action Items</div>
+  </div>
+  <div class="nx-card nx-card--sym" style="--accent: #7B68EE;">
+
+    <div>
+      <div class="nx-section-label" style="--accent: #7B68EE; color: #7B68EE; border-bottom-color: #7B68EE;">Help</div>
+      <p>AI can explain a command or decode an error. It doesn't write your report or fake your evidence. When you're stuck: #module-2-help on Discord, email for anything private, a one-on-one, or the Tuesday drop-in at 6:00 p.m. Central.</p>
+    </div>
+
+    <div>
+      <div class="nx-section-label" style="--accent: #7B68EE; color: #7B68EE; border-bottom-color: #7B68EE;">Action items</div>
+      <ol><li><strong>Get ready:</strong> confirm your Kali VM works and create Module2_Screenshots.</li><li><strong>Lab 2.1:</strong> hashing, both kinds of encryption, signatures. Screenshots 01 through 09, then the quiz.</li><li><strong>Lab 2.2:</strong> SSH keys, permissions, configuration, multi-factor login. Screenshots 10 through 17, then the quiz.</li><li><strong>EP 2 setup:</strong> download the template, set the document properties, fill in the cover.</li><li><strong>Before evidence:</strong> start the portal and capture the expired certificate.</li><li><strong>Fix and verify:</strong> request, sign, install, restart, confirm. Screenshots 18 through 25.</li><li><strong>Investigate:</strong> look for additional findings.</li><li><strong>Write the packet:</strong> internal section for us, client deliverable for Gulf Coast.</li><li><strong>Check and submit:</strong> screenshots, references, ducks, fields, Word format, then confirm the upload.</li></ol>
+      <p>Log your hours as you go. All three assignments land on the EP 2 timesheet.</p>
+    </div>
+
+  </div>
+</div>
+<div class="nx-tb-botnav"><a class="nx-tb-back" href="#ep" data-tab="ep">&larr; Back: EP</a><a class="nx-tb-next" href="#reading" data-tab="reading">Next: Reading &rarr;</a></div>
 </section>
 <section class="nx-tb-panel" id="p-reading" data-tab="reading" role="tabpanel" style="--tab-accent:#7B68EE" hidden>
 <div class="nx-section">
@@ -191,38 +269,7 @@
 
   </div>
 </div>
-<div class="nx-tb-botnav"><a class="nx-tb-back" href="#client" data-tab="client">&larr; Back: Client</a><a class="nx-tb-next" href="#skills" data-tab="skills">Next: Skills &rarr;</a></div>
-</section>
-<section class="nx-tb-panel" id="p-skills" data-tab="skills" role="tabpanel" style="--tab-accent:#7B68EE" hidden>
-<div class="nx-section">
-  <div class="nx-header" style="--accent: #7B68EE;">
-    <div class="nx-header-top">
-      <div class="nx-kw">module</div>
-      <div class="nx-sec">2</div>
-    </div>
-    <div class="nx-sub">Cryptography & Authentication: Skills</div>
-  </div>
-  <div class="nx-card nx-card--sym" style="--accent: #7B68EE;">
-
-    <div>
-      <div class="nx-section-label nx-section-label--green">Skills You&#8217;ll Build</div>
-      <div class="nx-skills">
-        <div class="nx-skills-col">
-          &bull; Encryption concepts (symmetric/asymmetric)<br>
-          &bull; Hashing and integrity verification<br>
-          &bull; OpenSSL command line usage<br>
-        </div>
-        <div class="nx-skills-col">
-          &bull; Certificate analysis and validation<br>
-          &bull; PKI and chain of trust<br>
-          &bull; Certificate remediation<br>
-        </div>
-      </div>
-    </div>
-
-  </div>
-</div>
-<div class="nx-tb-botnav"><a class="nx-tb-back" href="#reading" data-tab="reading">&larr; Back: Reading</a><a class="nx-tb-next" href="#recordings" data-tab="recordings">Next: Recordings &rarr;</a></div>
+<div class="nx-tb-botnav"><a class="nx-tb-back" href="#action-items" data-tab="action-items">&larr; Back: Action Items</a><a class="nx-tb-next" href="#recordings" data-tab="recordings">Next: Recordings &rarr;</a></div>
 </section>
 <section class="nx-tb-panel" id="p-recordings" data-tab="recordings" role="tabpanel" style="--tab-accent:#7B68EE" hidden>
 <div class="nx-section">
@@ -259,7 +306,7 @@
 
   </div>
 </div>
-<div class="nx-tb-botnav"><a class="nx-tb-back" href="#skills" data-tab="skills">&larr; Back: Skills</a></div>
+<div class="nx-tb-botnav"><a class="nx-tb-back" href="#reading" data-tab="reading">&larr; Back: Reading</a></div>
 </section>
 </main>
 <script>

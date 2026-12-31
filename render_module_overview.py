@@ -12,7 +12,7 @@ Usage:
 Source filename convention: module_N_overview.json
 Output filename convention: Module_N.html
 """
-import json, sys, os, glob
+import json, sys, os, glob, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from render_recordings import render_module_recordings_block
 from nx_deadline import render_deadline_callout  # single-source deadline callout
@@ -259,6 +259,54 @@ def render_lesson_plan(plan, module_num, accent):
     </div>"""
 
 
+BRIEFING_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "pages", "support", "json", "module_overviews")
+
+
+def _inline(text):
+    text = text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+    return re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", text)
+
+
+def load_briefing(module_num, accent):
+    """The kickoff briefing (module_N_briefing.md) replaces the old overview
+    narrative when the file exists. Returns {tab name: html} or None.
+
+    Markup: "## Heading", paragraphs, "- " and "1. " lists, **bold**, and
+    "@portrait-slug|Name|Title|Quote" for a character quote bubble."""
+    path = os.path.join(BRIEFING_DIR, f"module_{module_num}_briefing.md")
+    if not os.path.isfile(path):
+        return None
+    with open(path, encoding="utf-8") as f:
+        sections = re.split(r"(?m)^## ", f.read())[1:]
+
+    tabs = {"Overview": [], "Labs": [], "EP": [], "Action Items": []}
+    for section in sections:
+        heading, _, text = section.partition("\n")
+        if heading.startswith(("The client", "What we owe", "Ground rules")):
+            tab = "Overview"
+        elif heading.startswith("Lab "):
+            tab = "Labs"
+        elif heading.startswith(("EP ", "The packet", "Where people")):
+            tab = "EP"
+        else:
+            tab = "Action Items"
+        out = [f'      <div class="nx-section-label" style="--accent: {accent}; color: {accent}; border-bottom-color: {accent};">{_inline(heading)}</div>']
+        for block in re.split(r"\n\s*\n", text.strip()):
+            lines = block.split("\n")
+            if block.startswith("@"):
+                slug, name, title, quote = block[1:].split("|", 3)
+                out.append(render_stakeholder_quote({"name": name, "title": title.replace("&", "&amp;"),
+                           "portrait": f"headshots/{slug}.png", "concern": _inline(quote)}))
+            elif block.startswith("- ") or re.match(r"\d+\. ", block):
+                tag = "ul" if block.startswith("- ") else "ol"
+                items = "".join(f"<li>{_inline(re.sub(r'^(- |[0-9]+[.] )', '', l))}</li>" for l in lines)
+                out.append(f"      <{tag}>{items}</{tag}>")
+            else:
+                out.append(f"      <p>{_inline(block)}</p>")
+        tabs[tab].append("    <div>\n" + "\n".join(out) + "\n    </div>")
+    return {k: "\n\n".join(v) for k, v in tabs.items()}
+
+
 def render(data):
     accent       = data["accentColor"]
     client_color = data["clientColor"]
@@ -379,12 +427,21 @@ def render(data):
     # Client . Reading . Skills . Recordings. The deadline reminder rides with
     # the Labs tab; the footer closes the last tab. Empty tabs are dropped.
     hero = render_hero(data.get("heroImage"))
+    brief = load_briefing(n, accent)
+    if brief:
+        # The briefing replaces overview text, lab breakdown, client context,
+        # skills and notices. Lesson plan, reading and recordings stay.
+        overview = f'    <div class="nx-module-overview-block">{logo_html}\n{brief["Overview"]}\n    </div>'
+        notice_html = framing_html = client_ctx = skills_section = ""
+        week_section = brief["Labs"]
     if not nx_tabbed.wanted(data):   # classic single-page layout (tabs are opt-in)
         body = "\n\n".join(filter(None, [info_bar, overview, notice_html, framing_html, week_section, plan_section, client_ctx, readings_section, skills_section, recordings_section, deadline_section, footer]))
         return shell(n, title, accent, body, hero)
     groups = [
         ("Overview",   [hero, info_bar, overview, notice_html, framing_html]),
         ("Labs",       [week_section, deadline_section]),
+        ("EP",         [brief["EP"] if brief else ""]),
+        ("Action Items", [brief["Action Items"] if brief else ""]),
         ("Plan",       [plan_section]),
         ("Client",     [client_ctx]),
         ("Reading",    [readings_section]),
@@ -397,7 +454,7 @@ def render(data):
     tabs = []
     for i, (name, body) in enumerate(groups):
         sub = title if i == 0 else f"{title}: {name}"
-        tabs.append({"id": name.lower(), "name": name, "body": body,
+        tabs.append({"id": name.lower().replace(" ", "-"), "name": name, "body": body,
                      "header": nx_tabbed.header_row("module", n, sub, accent)})
     return nx_tabbed.page(f"Module {n}: {title} &#8211; IS3513", f"module {n}: {title}", tabs, accent,
                           aria="Module sections", doc_dir_css=CSS_PATH)

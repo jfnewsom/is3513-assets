@@ -14,7 +14,7 @@
   <div class="nx-tb-title">module 4: Threats &amp; Attacks</div>
   <div class="nx-tb-scroller">
     <button type="button" class="nx-tb-fade l" aria-label="More tabs to the left">&lsaquo;</button>
-    <nav class="nx-tb-tabs" role="tablist" aria-label="Module sections"><a class="nx-tb-tab" role="tab" href="#overview" data-tab="overview" style="--tab:#7B68EE">Overview</a><a class="nx-tb-tab" role="tab" href="#labs" data-tab="labs" style="--tab:#7B68EE">Labs</a><a class="nx-tb-tab" role="tab" href="#client" data-tab="client" style="--tab:#7B68EE">Client</a><a class="nx-tb-tab" role="tab" href="#reading" data-tab="reading" style="--tab:#7B68EE">Reading</a><a class="nx-tb-tab" role="tab" href="#skills" data-tab="skills" style="--tab:#7B68EE">Skills</a><a class="nx-tb-tab" role="tab" href="#recordings" data-tab="recordings" style="--tab:#7B68EE">Recordings</a></nav>
+    <nav class="nx-tb-tabs" role="tablist" aria-label="Module sections"><a class="nx-tb-tab" role="tab" href="#overview" data-tab="overview" style="--tab:#7B68EE">Overview</a><a class="nx-tb-tab" role="tab" href="#labs" data-tab="labs" style="--tab:#7B68EE">Labs</a><a class="nx-tb-tab" role="tab" href="#ep" data-tab="ep" style="--tab:#7B68EE">EP</a><a class="nx-tb-tab" role="tab" href="#action-items" data-tab="action-items" style="--tab:#7B68EE">Action Items</a><a class="nx-tb-tab" role="tab" href="#reading" data-tab="reading" style="--tab:#7B68EE">Reading</a><a class="nx-tb-tab" role="tab" href="#recordings" data-tab="recordings" style="--tab:#7B68EE">Recordings</a></nav>
     <button type="button" class="nx-tb-fade r" aria-label="More tabs to the right">&rsaquo;</button>
   </div>
   <div class="nx-tb-tools">
@@ -54,16 +54,44 @@
       </div>
     </div>
 
-    <div class="nx-module-overview-block"><img class="nx-module-logo nx-logo-glow" src="https://jfnewsom.github.io/is3513-assets/branding/alamo-industries-dark.svg" alt="Alamo Industries logo" width="160" height="160" style="width:160px;height:auto;"><p>Module 4 is where you go on offense, carefully. You'll learn how attackers target credentials, crack password hashes using industry-standard tools, and analyze what those results mean for an organization's security posture. Your client is Alamo Industries, assessed across two very different environments. Lab 4.1 cracks Windows (NTLM) hashes from Alamo's corporate office. Lab 4.2 moves to Linux (SHA-512) hashes from the plant floor. In EP 4 you deliver one password security assessment to Alamo comparing the two.</p></div>
-
-    <div class="nx-client-ctx" style="--client-color: #E63946; --client-rgb: 230, 57, 70;">
-      <span class="nx-client-ctx__label">&#9888;&#65039; Offensive Techniques Module:</span>
-      <span class="nx-client-ctx__body"> These skills are for authorized security assessments only. Never use password cracking tools without explicit written permission. Everything here is on NEXUS-authorized client systems.</span>
+    <div class="nx-module-overview-block"><img class="nx-module-logo nx-logo-glow" src="https://jfnewsom.github.io/is3513-assets/branding/alamo-industries-dark.svg" alt="Alamo Industries logo" width="160" height="160" style="width:160px;height:auto;">
+    <div>
+      <div class="nx-section-label" style="--accent: #7B68EE; color: #7B68EE; border-bottom-color: #7B68EE;">The client</div>
+      <p>Alamo Industries is a San Antonio aerospace and defense manufacturer with about 2,500 employees. To keep their Department of Defense contracts, they need CMMC Level 2 certification, and passwords are going to come up.</p>
+      <p>They run two very different environments: a Windows corporate office and a Linux plant floor.</p>
+      <div class="nx-quote">
+        <div class="nx-quote-main">
+          <div class="nx-quote-avatar"><img src="https://jfnewsom.github.io/is3513-assets/headshots/elena-vasquez.png" alt="Elena Vasquez portrait"></div>
+          <div class="nx-quote-bubble"><p>&ldquo;I own both the corporate domain and the plant-floor systems, and I already know they are not in the same shape. Show me the gap and tell me what to fix first for CMMC.&rdquo;</p></div>
+        </div>
+        <div class="nx-quote-attribution">
+          <div class="nx-quote-name">Elena Vasquez</div>
+          <div class="nx-quote-title">IT Manager, Alamo Industries</div>
+        </div>
+      </div>
+      <div class="nx-quote">
+        <div class="nx-quote-main">
+          <div class="nx-quote-avatar"><img src="https://jfnewsom.github.io/is3513-assets/headshots/bobby-alamo.png" alt="Bobby Alamo III portrait"></div>
+          <div class="nx-quote-bubble"><p>&ldquo;We can't afford a production-floor incident. Show me where the credential gaps are and what fixing them costs.&rdquo;</p></div>
+        </div>
+        <div class="nx-quote-attribution">
+          <div class="nx-quote-name">Bobby Alamo III</div>
+          <div class="nx-quote-title">President &amp; CEO, Alamo Industries</div>
+        </div>
+      </div>
+      <p>Elena needs priorities. Bobby needs to know what it costs him.</p>
     </div>
 
-    <div class="nx-client-ctx nx-engagement-framing" style="--client-color: #7B68EE; --client-rgb: 123, 104, 238;">
-      <div class="nx-client-ctx__label">One Engagement, Three Graded Parts</div>
-      <div class="nx-client-ctx__body">Module 4 is a single engagement for Alamo Industries, delivered in three parts that are each graded on their own: Lab 4.1, Lab 4.2, and EP 4. Lab 4.1 and Lab 4.2 are your Training Labs, where you do the hands-on cracking and capture your screenshots. EP 4 is your Engagement Packet, where you compile that same evidence into one client report. Your lab screenshots are not only for the lab grade. They are what your EP is built from, so capture them carefully as you go.</div>
+    <div>
+      <div class="nx-section-label" style="--accent: #7B68EE; color: #7B68EE; border-bottom-color: #7B68EE;">What we owe them</div>
+      <p>A password security assessment: which accounts fall, why they fall, how the two environments compare and what to fix first. You get there in three parts, each graded on its own: two training labs, then the engagement.</p>
+    </div>
+
+    <div>
+      <div class="nx-section-label" style="--accent: #7B68EE; color: #7B68EE; border-bottom-color: #7B68EE;">Ground rules</div>
+      <p>This is offense. These tools are for authorized work only, with written permission. In this module you crack the Alamo hash files we give you and nothing else. Never a real account, not even a friend's who asked you to.</p>
+      <p>You need your Kali VM. Put every capture in one folder, Module4_Screenshots. Your abc123 has to show in them.</p>
+    </div>
     </div>
 
   </div>
@@ -81,32 +109,34 @@
   </div>
   <div class="nx-card nx-card--sym" style="--accent: #7B68EE;">
 
-    <div class="nx-week-list">
-      <div class="nx-section-label">This Module</div>
-      <div class="nx-week-row" style="--badge-color: #00D26A; --badge-text: #0A0E17;">
-        <div class="nx-week-badge">LAB 4.1</div>
-        <div class="nx-week-info">
-          <div class="nx-week-title">Lab 4.1: Windows Password Cracking</div>
-          <div class="nx-week-desc">Crack NTLM hashes from Alamo Industries' Windows corporate office using John the Ripper and Hashcat. Learn why unsalted hashes are a structural weakness.</div>
+    <div>
+      <div class="nx-section-label" style="--accent: #7B68EE; color: #7B68EE; border-bottom-color: #7B68EE;">Lab 4.1: Windows Password Cracking (about 2 and a half to 4 hours)</div>
+      <p>Systems don't store your password. They store a fingerprint of it, called a hash. Cracking means guessing words, hashing each guess and looking for a match.</p>
+      <p>Windows NTLM hashes have no salt, so the same password always produces the same hash. That makes them fast to attack.</p>
+      <div class="nx-quote">
+        <div class="nx-quote-main">
+          <div class="nx-quote-avatar"><img src="https://jfnewsom.github.io/is3513-assets/headshots/maya-rodriguez.png" alt="Maya Rodriguez portrait"></div>
+          <div class="nx-quote-bubble"><p>&ldquo;People are predictable. Sports teams, kids' names, graduation years.&rdquo;</p></div>
         </div>
-        <div class="nx-week-type">Internal Training</div>
-      </div>
-      <div class="nx-week-row" style="--badge-color: #00D26A; --badge-text: #0A0E17;">
-        <div class="nx-week-badge">LAB 4.2</div>
-        <div class="nx-week-info">
-          <div class="nx-week-title">Lab 4.2: Linux Password Cracking</div>
-          <div class="nx-week-desc">Crack SHA-512 hashes from Alamo's Linux plant floor. Compare salted Linux hashes to NTLM: the difference is dramatic.</div>
+        <div class="nx-quote-attribution">
+          <div class="nx-quote-name">Maya Rodriguez</div>
+          <div class="nx-quote-title">Senior Penetration Tester, NEXUS Security</div>
         </div>
-        <div class="nx-week-type">Internal Training</div>
       </div>
-      <div class="nx-week-row" style="--badge-color: #FF9F1C; --badge-text: #ffffff;">
-        <div class="nx-week-badge">EP 4</div>
-        <div class="nx-week-info">
-          <div class="nx-week-title">Module 4 Engagement Packet: Password Security Assessment</div>
-          <div class="nx-week-desc">Client engagement. Compile your findings into one password security report for Alamo, comparing its two environments and recommending what to fix first.</div>
-        </div>
-        <div class="nx-week-type">Client Billable</div>
-      </div>
+      <p>You'll do this:</p>
+      <ol><li>Download the corporate hash file, eight accounts, and unzip the rockyou wordlist if it's still compressed.</li><li>Attack it with John the Ripper. Tell it the format is NT.</li><li>Attack it again with Hashcat, mode 1000. Hashcat wants bare hashes, so cut out the fourth field first.</li><li>Build a results table for all eight, cracked or not.</li></ol>
+      <p>Not every password will crack. That's by design, and a survivor is a finding too. If nothing cracks quickly, something is set up wrong.</p>
+      <p>This is screenshots 01 through 10, plus a Canvas quiz about your own results.</p>
+    </div>
+
+    <div>
+      <div class="nx-section-label" style="--accent: #7B68EE; color: #7B68EE; border-bottom-color: #7B68EE;">Lab 4.2: Linux Password Cracking (about 3 to 4 hours)</div>
+      <p>Now the plant floor. Linux uses SHA-512 with a salt: random text mixed into each password before hashing. It's also built to be slow.</p>
+      <ol><li>Look at the hash format and pick out its three parts: algorithm, salt and hash.</li><li>Read the two manual pages the lab asks for.</li><li>Run John. It recognizes the format on its own.</li><li>Run Hashcat in mode 1800, and tell it the file has usernames.</li><li>Build the results table for these eight accounts, and mark which are individual, shared or service accounts.</li></ol>
+      <p>Your speeds will drop from millions or billions of guesses a second to thousands. Nothing is broken. That's the lesson.</p>
+      <p><strong>Write down all four speeds:</strong> John and Hashcat, on both Windows and Linux. You'll need every one.</p>
+      <p>This is screenshots 11 through 20, and its own quiz.</p>
+      <p><strong>Optional bonus:</strong> our OSINT analyst, Carmen Vega, built dossiers on Alamo's employees. Build your own wordlist from them and see who else falls.</p>
     </div>
 
     <div class="nx-callout nx-blue">
@@ -120,50 +150,81 @@
 
   </div>
 </div>
-<div class="nx-tb-botnav"><a class="nx-tb-back" href="#overview" data-tab="overview">&larr; Back: Overview</a><a class="nx-tb-next" href="#client" data-tab="client">Next: Client &rarr;</a></div>
+<div class="nx-tb-botnav"><a class="nx-tb-back" href="#overview" data-tab="overview">&larr; Back: Overview</a><a class="nx-tb-next" href="#ep" data-tab="ep">Next: EP &rarr;</a></div>
 </section>
-<section class="nx-tb-panel" id="p-client" data-tab="client" role="tabpanel" style="--tab-accent:#7B68EE" hidden>
+<section class="nx-tb-panel" id="p-ep" data-tab="ep" role="tabpanel" style="--tab-accent:#7B68EE" hidden>
 <div class="nx-section">
   <div class="nx-header" style="--accent: #7B68EE;">
     <div class="nx-header-top">
       <div class="nx-kw">module</div>
       <div class="nx-sec">4</div>
     </div>
-    <div class="nx-sub">Threats & Attacks: Client</div>
+    <div class="nx-sub">Threats & Attacks: EP</div>
   </div>
   <div class="nx-card nx-card--sym" style="--accent: #7B68EE;">
 
-    <div class="nx-client-ctx" style="--client-color: #E63946; --client-rgb: 230, 57, 70;">
-      <div class="nx-client-ctx__label">Client Context: Alamo Industries</div>
-      <div class="nx-client-ctx__body">Alamo Industries, a San Antonio aerospace and defense manufacturer pursuing CMMC Level 2, runs two very different environments: a Windows corporate office and a Linux plant floor. Elena Vasquez, the IT Manager, owns both and already knows they are not in the same shape. Bobby Alamo III, the CEO, is the executive sponsor. Your cracking results show them exactly where each environment stands and what to fix first.</div>
+    <div>
+      <div class="nx-section-label" style="--accent: #7B68EE; color: #7B68EE; border-bottom-color: #7B68EE;">EP 4: the engagement (about 3 to 4 and a half hours)</div>
+      <p>This time is billable. There's no new cracking. This is where you turn results into advice.</p>
+      <p><strong>Set up the document first.</strong> Download the EP 4 template, open it in desktop Word, turn on the Navigation Pane, set your name and abc123 in the document properties, and fill in the cover page.</p>
+      <p><strong>Bring in your lab work.</strong> Then compare the two environments: a speed table from your own numbers, and how many times faster Windows cracked. Then answer four questions.</p>
+      <ul><li>Why did NTLM crack faster?</li><li>What protects Linux that NTLM doesn't have?</li><li>Which environment is at greater risk, and why? Look at the passwords people chose, not just the algorithm.</li><li>What should each one fix first?</li></ul>
+      <p><strong>Recommend by environment.</strong> The office can push a password policy tomorrow. The plant floor has shared accounts, old service accounts and a man named Frank who fights every change. Give Elena the evidence.</p>
     </div>
 
-    <div class="nx-stakeholder-quotes">
+    <div>
+      <div class="nx-section-label" style="--accent: #7B68EE; color: #7B68EE; border-bottom-color: #7B68EE;">The packet</div>
       <div class="nx-quote">
         <div class="nx-quote-main">
-          <div class="nx-quote-avatar"><img src="https://jfnewsom.github.io/is3513-assets/headshots/elena-vasquez.png" alt="Elena Vasquez portrait"></div>
-          <div class="nx-quote-bubble"><p>&ldquo;I own both the corporate domain and the plant-floor systems, and I already know they are not in the same shape. Show me the gap and tell me what to fix first for CMMC.&rdquo;</p></div>
+          <div class="nx-quote-avatar"><img src="https://jfnewsom.github.io/is3513-assets/headshots/marcus-chen.png" alt="Marcus Chen portrait"></div>
+          <div class="nx-quote-bubble"><p>&ldquo;Your executive summary has to make the gap between them obvious.&rdquo;</p></div>
         </div>
         <div class="nx-quote-attribution">
-          <div class="nx-quote-name">Elena Vasquez</div>
-          <div class="nx-quote-title">IT Manager, Alamo Industries</div>
+          <div class="nx-quote-name">Marcus Chen</div>
+          <div class="nx-quote-title">Founder, NEXUS Security</div>
         </div>
       </div>
-      <div class="nx-quote">
-        <div class="nx-quote-main">
-          <div class="nx-quote-avatar"><img src="https://jfnewsom.github.io/is3513-assets/headshots/bobby-alamo.png" alt="Bobby Alamo III portrait"></div>
-          <div class="nx-quote-bubble"><p>&ldquo;CMMC auditors are going to ask about our password policies. We&#8217;ve got shop floor accounts older than some of our employees. Show me what we&#8217;re actually working with.&rdquo;</p></div>
-        </div>
-        <div class="nx-quote-attribution">
-          <div class="nx-quote-name">Bobby Alamo III</div>
-          <div class="nx-quote-title">President & CEO, Alamo Industries</div>
-        </div>
-      </div>
+      <p>One .docx file, two parts.</p>
+      <p><strong>Part I is for us, and it's 40 percent.</strong> A timesheet with the two labs as internal training and EP 4 as billable, with a subtotal for each. A Runbook entry for every tool. An honest Analyst Reflection.</p>
+      <p><strong>Part II is for Alamo, and it's 60 percent.</strong> Executive Summary, Methodology, Findings, Risk Analysis, Recommendations and an Appendix.</p>
+      <ul><li>The <strong>Executive Summary</strong> is one page at most. No hashes and no jargon.</li><li><strong>Findings</strong> are numbered, highest severity first, each naming the environment, the crack time and the method that worked. The platform comparison goes after your last numbered finding.</li><li><strong>Risk Analysis</strong> weighs likelihood against impact under Alamo's CMMC obligations.</li><li><strong>Recommendations</strong> separate Monday morning from next quarter, and office from plant floor.</li></ul>
+    </div>
+
+    <div>
+      <div class="nx-section-label" style="--accent: #7B68EE; color: #7B68EE; border-bottom-color: #7B68EE;">Where people lose points</div>
+      <ul><li><strong>Claiming a crack you can't show.</strong> Every password you report has to appear in a John or Hashcat capture. A table you typed is not proof.</li><li>Fewer than 20 qualifying screenshots. The labs give you exactly 20, so you have none to spare.</li><li>Fewer than 10 references, each cited in the text. The textbook doesn't count.</li><li>A leftover duck. One costs 10 percent.</li><li>Hand-typed captions or references, fields not updated, or a PDF.</li></ul>
+      <p>Submit at least ten minutes early, then open the file in Canvas to confirm it's the right one. Late work is not accepted.</p>
     </div>
 
   </div>
 </div>
-<div class="nx-tb-botnav"><a class="nx-tb-back" href="#labs" data-tab="labs">&larr; Back: Labs</a><a class="nx-tb-next" href="#reading" data-tab="reading">Next: Reading &rarr;</a></div>
+<div class="nx-tb-botnav"><a class="nx-tb-back" href="#labs" data-tab="labs">&larr; Back: Labs</a><a class="nx-tb-next" href="#action-items" data-tab="action-items">Next: Action Items &rarr;</a></div>
+</section>
+<section class="nx-tb-panel" id="p-action-items" data-tab="action-items" role="tabpanel" style="--tab-accent:#7B68EE" hidden>
+<div class="nx-section">
+  <div class="nx-header" style="--accent: #7B68EE;">
+    <div class="nx-header-top">
+      <div class="nx-kw">module</div>
+      <div class="nx-sec">4</div>
+    </div>
+    <div class="nx-sub">Threats & Attacks: Action Items</div>
+  </div>
+  <div class="nx-card nx-card--sym" style="--accent: #7B68EE;">
+
+    <div>
+      <div class="nx-section-label" style="--accent: #7B68EE; color: #7B68EE; border-bottom-color: #7B68EE;">Help</div>
+      <p>AI can explain a flag or decode an error. It doesn't write your report or fake your results. When you're stuck: #module-4-help on Discord, email for anything private, a one-on-one, or the Tuesday drop-in at 6:00 p.m. Central.</p>
+    </div>
+
+    <div>
+      <div class="nx-section-label" style="--accent: #7B68EE; color: #7B68EE; border-bottom-color: #7B68EE;">Action items</div>
+      <ol><li><strong>Get ready:</strong> confirm your Kali VM works and create Module4_Screenshots.</li><li><strong>Lab 4.1:</strong> crack the corporate hashes with John and Hashcat. Screenshots 01 through 10, then the quiz.</li><li><strong>Lab 4.2:</strong> crack the plant hashes and record all four speeds. Screenshots 11 through 20, then the quiz.</li><li><strong>EP 4 setup:</strong> download the template, set the document properties, fill in the cover.</li><li><strong>Compare:</strong> speed table and four questions.</li><li><strong>Advise:</strong> findings, risk and recommendations for each environment.</li><li><strong>Write the packet:</strong> internal section for us, client deliverable for Alamo.</li><li><strong>Check and submit:</strong> every crack backed by a capture, references, ducks, fields, Word format, then confirm the upload.</li></ol>
+      <p>Log your hours as you go. All three assignments land on the EP 4 timesheet.</p>
+    </div>
+
+  </div>
+</div>
+<div class="nx-tb-botnav"><a class="nx-tb-back" href="#ep" data-tab="ep">&larr; Back: EP</a><a class="nx-tb-next" href="#reading" data-tab="reading">Next: Reading &rarr;</a></div>
 </section>
 <section class="nx-tb-panel" id="p-reading" data-tab="reading" role="tabpanel" style="--tab-accent:#7B68EE" hidden>
 <div class="nx-section">
@@ -196,38 +257,7 @@
 
   </div>
 </div>
-<div class="nx-tb-botnav"><a class="nx-tb-back" href="#client" data-tab="client">&larr; Back: Client</a><a class="nx-tb-next" href="#skills" data-tab="skills">Next: Skills &rarr;</a></div>
-</section>
-<section class="nx-tb-panel" id="p-skills" data-tab="skills" role="tabpanel" style="--tab-accent:#7B68EE" hidden>
-<div class="nx-section">
-  <div class="nx-header" style="--accent: #7B68EE;">
-    <div class="nx-header-top">
-      <div class="nx-kw">module</div>
-      <div class="nx-sec">4</div>
-    </div>
-    <div class="nx-sub">Threats & Attacks: Skills</div>
-  </div>
-  <div class="nx-card nx-card--sym" style="--accent: #7B68EE;">
-
-    <div>
-      <div class="nx-section-label nx-section-label--green">Skills You&#8217;ll Build</div>
-      <div class="nx-skills">
-        <div class="nx-skills-col">
-          &bull; NTLM hash cracking (Windows)<br>
-          &bull; SHA-512 hash cracking (Linux)<br>
-          &bull; John the Ripper fundamentals<br>
-        </div>
-        <div class="nx-skills-col">
-          &bull; Hashcat wordlist and rule attacks<br>
-          &bull; OSINT-informed password guessing<br>
-          &bull; Credential security reporting<br>
-        </div>
-      </div>
-    </div>
-
-  </div>
-</div>
-<div class="nx-tb-botnav"><a class="nx-tb-back" href="#reading" data-tab="reading">&larr; Back: Reading</a><a class="nx-tb-next" href="#recordings" data-tab="recordings">Next: Recordings &rarr;</a></div>
+<div class="nx-tb-botnav"><a class="nx-tb-back" href="#action-items" data-tab="action-items">&larr; Back: Action Items</a><a class="nx-tb-next" href="#recordings" data-tab="recordings">Next: Recordings &rarr;</a></div>
 </section>
 <section class="nx-tb-panel" id="p-recordings" data-tab="recordings" role="tabpanel" style="--tab-accent:#7B68EE" hidden>
 <div class="nx-section">
@@ -264,7 +294,7 @@
 
   </div>
 </div>
-<div class="nx-tb-botnav"><a class="nx-tb-back" href="#skills" data-tab="skills">&larr; Back: Skills</a></div>
+<div class="nx-tb-botnav"><a class="nx-tb-back" href="#reading" data-tab="reading">&larr; Back: Reading</a></div>
 </section>
 </main>
 <script>

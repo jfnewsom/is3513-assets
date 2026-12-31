@@ -14,7 +14,7 @@
   <div class="nx-tb-title">module 5: Infrastructure, Risk &amp; Resilience</div>
   <div class="nx-tb-scroller">
     <button type="button" class="nx-tb-fade l" aria-label="More tabs to the left">&lsaquo;</button>
-    <nav class="nx-tb-tabs" role="tablist" aria-label="Module sections"><a class="nx-tb-tab" role="tab" href="#overview" data-tab="overview" style="--tab:#7B68EE">Overview</a><a class="nx-tb-tab" role="tab" href="#labs" data-tab="labs" style="--tab:#7B68EE">Labs</a><a class="nx-tb-tab" role="tab" href="#client" data-tab="client" style="--tab:#7B68EE">Client</a><a class="nx-tb-tab" role="tab" href="#reading" data-tab="reading" style="--tab:#7B68EE">Reading</a><a class="nx-tb-tab" role="tab" href="#skills" data-tab="skills" style="--tab:#7B68EE">Skills</a><a class="nx-tb-tab" role="tab" href="#recordings" data-tab="recordings" style="--tab:#7B68EE">Recordings</a></nav>
+    <nav class="nx-tb-tabs" role="tablist" aria-label="Module sections"><a class="nx-tb-tab" role="tab" href="#overview" data-tab="overview" style="--tab:#7B68EE">Overview</a><a class="nx-tb-tab" role="tab" href="#labs" data-tab="labs" style="--tab:#7B68EE">Labs</a><a class="nx-tb-tab" role="tab" href="#ep" data-tab="ep" style="--tab:#7B68EE">EP</a><a class="nx-tb-tab" role="tab" href="#action-items" data-tab="action-items" style="--tab:#7B68EE">Action Items</a><a class="nx-tb-tab" role="tab" href="#reading" data-tab="reading" style="--tab:#7B68EE">Reading</a><a class="nx-tb-tab" role="tab" href="#recordings" data-tab="recordings" style="--tab:#7B68EE">Recordings</a></nav>
     <button type="button" class="nx-tb-fade r" aria-label="More tabs to the right">&rsaquo;</button>
   </div>
   <div class="nx-tb-tools">
@@ -54,16 +54,43 @@
       </div>
     </div>
 
-    <div class="nx-module-overview-block"><img class="nx-module-logo nx-logo-glow" src="https://jfnewsom.github.io/is3513-assets/branding/lonestar-devops-dark.svg" alt="LoneStar DevOps logo" width="160" height="160" style="width:160px;height:auto;"><p>Module 5 brings the full assessment lifecycle together. You'll deploy a simulated client environment, discover and score vulnerabilities, build a risk matrix, and compile everything into a professional Engagement Packet &#8212; the same deliverable a real security consultant hands to a client.</p></div>
-
-    <div class="nx-client-ctx" style="--client-color: #7B68EE; --client-rgb: 123, 104, 238;">
-      <span class="nx-client-ctx__label">&#127919; Capstone Module:</span>
-      <span class="nx-client-ctx__body"> This is the complete engagement workflow in two labs: discover, score, prioritize, and report. You'll draw on skills from every previous module &#8212; reconnaissance methodology, network scanning, cryptographic concepts, and attack awareness &#8212; and apply them to a real risk management deliverable.</span>
+    <div class="nx-module-overview-block"><img class="nx-module-logo nx-logo-glow" src="https://jfnewsom.github.io/is3513-assets/branding/lonestar-devops-dark.svg" alt="LoneStar DevOps logo" width="160" height="160" style="width:160px;height:auto;">
+    <div>
+      <div class="nx-section-label" style="--accent: #7B68EE; color: #7B68EE; border-bottom-color: #7B68EE;">The client</div>
+      <p>LoneStar DevOps is an 85-person software company in Austin with about 12 million dollars in annual recurring revenue. They're preparing for a Series B investment, and a large prospective customer won't sign without a third-party security assessment.</p>
+      <p>Their infrastructure was set up by a developer who left six months ago.</p>
+      <div class="nx-quote">
+        <div class="nx-quote-main">
+          <div class="nx-quote-avatar"><img src="https://jfnewsom.github.io/is3513-assets/headshots/amanda-nguyen.png" alt="Amanda Nguyen portrait"></div>
+          <div class="nx-quote-bubble"><p>&ldquo;Longhorn Ventures wants a security report before they wire the Series B. I need confidence statements and timeframes I can actually defend in a board meeting. Not a list of CVEs.&rdquo;</p></div>
+        </div>
+        <div class="nx-quote-attribution">
+          <div class="nx-quote-name">Amanda Nguyen</div>
+          <div class="nx-quote-title">CEO &amp; Co-Founder, LoneStar DevOps</div>
+        </div>
+      </div>
+      <div class="nx-quote">
+        <div class="nx-quote-main">
+          <div class="nx-quote-avatar"><img src="https://jfnewsom.github.io/is3513-assets/headshots/sarah-martinez.png" alt="Sarah Martinez portrait"></div>
+          <div class="nx-quote-bubble"><p>&ldquo;I've got two engineers, no staging environment, and a developer who left six months ago took half the institutional knowledge with him. Give me a remediation roadmap I can actually execute.&rdquo;</p></div>
+        </div>
+        <div class="nx-quote-attribution">
+          <div class="nx-quote-name">Sarah Martinez</div>
+          <div class="nx-quote-title">Senior DevOps Engineer, LoneStar DevOps</div>
+        </div>
+      </div>
+      <p>Two readers, two needs. Amanda needs to explain the risk. Sarah needs to fix it.</p>
     </div>
 
-    <div class="nx-client-ctx nx-engagement-framing" style="--client-color: #7B68EE; --client-rgb: 123, 104, 238;">
-      <div class="nx-client-ctx__label">One Engagement, Two Graded Parts</div>
-      <div class="nx-client-ctx__body">Module 5 is a single engagement for LoneStar DevOps, delivered in two parts that are each graded on their own: Lab 5.1 and EP 5. Lab 5.1 is your Training Lab, where you do the hands-on work and capture your screenshots. EP 5 is your Engagement Packet, where you compile that evidence into one client report. Your lab screenshots are not only for the lab grade. They are what your EP is built from, so capture them carefully as you go.</div>
+    <div>
+      <div class="nx-section-label" style="--accent: #7B68EE; color: #7B68EE; border-bottom-color: #7B68EE;">What we owe them</div>
+      <p>A risk and vulnerability assessment: what's wrong, how bad it is, what it means for the business and what to do in what order. This is the capstone, and you'll use something from every module before it. There are two parts, each graded on its own: one training lab, then the engagement.</p>
+    </div>
+
+    <div>
+      <div class="nx-section-label" style="--accent: #7B68EE; color: #7B68EE; border-bottom-color: #7B68EE;">Ground rules</div>
+      <p>You scan only the LoneStar container running on your own computer. You need your Kali VM. Put every capture in one folder, Module5_Screenshots, with your abc123 visible.</p>
+    </div>
     </div>
 
   </div>
@@ -81,24 +108,48 @@
   </div>
   <div class="nx-card nx-card--sym" style="--accent: #7B68EE;">
 
-    <div class="nx-week-list">
-      <div class="nx-section-label">This Module</div>
-      <div class="nx-week-row" style="--badge-color: #00D26A; --badge-text: #0A0E17;">
-        <div class="nx-week-badge">LAB 5.1</div>
-        <div class="nx-week-info">
-          <div class="nx-week-title">Lab 5.1: Vulnerability Assessment & Risk Analysis (merged)</div>
-          <div class="nx-week-desc">Deploy LoneStar DevOps infrastructure, conduct vulnerability scanning, score top 10 findings with CVSS 3.1, build risk matrix and remediation roadmap.</div>
+    <div>
+      <div class="nx-section-label" style="--accent: #7B68EE; color: #7B68EE; border-bottom-color: #7B68EE;">Lab 5.1: Assessment and Risk Analysis (about 3 to 3 and a half hours)</div>
+      <p>This one is longer than a usual lab, and it does most of the engagement's work. Don't start it the night it's due.</p>
+      <div class="nx-quote">
+        <div class="nx-quote-main">
+          <div class="nx-quote-avatar"><img src="https://jfnewsom.github.io/is3513-assets/headshots/maya-rodriguez.png" alt="Maya Rodriguez portrait"></div>
+          <div class="nx-quote-bubble"><p>&ldquo;A scanner output is worthless without context.&rdquo;</p></div>
         </div>
-        <div class="nx-week-type">Internal Training</div>
-      </div>
-      <div class="nx-week-row" style="--badge-color: #7B68EE; --badge-text: #ffffff;">
-        <div class="nx-week-badge">EP 5</div>
-        <div class="nx-week-info">
-          <div class="nx-week-title">Module 5 Engagement Packet: Risk & Vulnerability Assessment Report</div>
-          <div class="nx-week-desc">Compile findings into a professional Engagement Packet. Executive summary for Amanda Nguyen (investors), technical runbook and remediation roadmap for Sarah Martinez.</div>
+        <div class="nx-quote-attribution">
+          <div class="nx-quote-name">Maya Rodriguez</div>
+          <div class="nx-quote-title">Senior Penetration Tester, NEXUS Security</div>
         </div>
-        <div class="nx-week-type">Client Billable</div>
       </div>
+      <p><strong>Stand up the target.</strong> Pull the image jfnewsom/lonestar-startup and run it as a container named lonestar. Inside are four services: a WordPress customer portal on port 8080, a MySQL database on 3306, a development API on 3000 and SSH on 2222. Copy the run command from the page.</p>
+      <p><strong>Scan it.</strong> Find the container on the Docker network, then run nmap with version detection and default scripts across every port. Run the vulnerability scripts too. Scans can take 10 to 15 minutes, so write while you wait.</p>
+      <div class="nx-quote">
+        <div class="nx-quote-main">
+          <div class="nx-quote-avatar"><img src="https://jfnewsom.github.io/is3513-assets/headshots/carmen-vega.png" alt="Carmen Vega portrait"></div>
+          <div class="nx-quote-bubble"><p>&ldquo;Run a full port scan at least once.&rdquo;</p></div>
+        </div>
+        <div class="nx-quote-attribution">
+          <div class="nx-quote-name">Carmen Vega</div>
+          <div class="nx-quote-title">Junior Security Analyst, NEXUS Security</div>
+        </div>
+      </div>
+      <p><strong>Go after each application.</strong></p>
+      <ul><li>Run WPScan against WordPress.</li><li>Try the common default passwords on the database.</li><li>Check whether the former employee's account, jdavis, still answers on SSH.</li><li>Audit the API's dependencies.</li></ul>
+      <p>That's screenshots 01 through 11.</p>
+      <p><strong>Score your top ten.</strong> Use the CVSS calculator linked on the page, and use that one, so everyone's scores compare fairly. Say why you picked each finding.</p>
+      <p><strong>Plot the risk.</strong> Rate likelihood and impact from 1 to 5, multiply them and place all ten on a five by five grid. Then draft the roadmap: quick wins first, hard items sequenced.</p>
+      <div class="nx-quote">
+        <div class="nx-quote-main">
+          <div class="nx-quote-avatar"><img src="https://jfnewsom.github.io/is3513-assets/headshots/marcus-chen.png" alt="Marcus Chen portrait"></div>
+          <div class="nx-quote-bubble"><p>&ldquo;Select findings that tell a story about LoneStar's actual risk, not just the highest numbers.&rdquo;</p></div>
+        </div>
+        <div class="nx-quote-attribution">
+          <div class="nx-quote-name">Marcus Chen</div>
+          <div class="nx-quote-title">Founder, NEXUS Security</div>
+        </div>
+      </div>
+      <p>A default database password can score lower than a flashy web flaw and still matter far more, because it opens all the customer data.</p>
+      <p>That's screenshots 12 through 20, then the Canvas quiz.</p>
     </div>
 
     <div class="nx-callout nx-blue">
@@ -112,50 +163,72 @@
 
   </div>
 </div>
-<div class="nx-tb-botnav"><a class="nx-tb-back" href="#overview" data-tab="overview">&larr; Back: Overview</a><a class="nx-tb-next" href="#client" data-tab="client">Next: Client &rarr;</a></div>
+<div class="nx-tb-botnav"><a class="nx-tb-back" href="#overview" data-tab="overview">&larr; Back: Overview</a><a class="nx-tb-next" href="#ep" data-tab="ep">Next: EP &rarr;</a></div>
 </section>
-<section class="nx-tb-panel" id="p-client" data-tab="client" role="tabpanel" style="--tab-accent:#7B68EE" hidden>
+<section class="nx-tb-panel" id="p-ep" data-tab="ep" role="tabpanel" style="--tab-accent:#7B68EE" hidden>
 <div class="nx-section">
   <div class="nx-header" style="--accent: #7B68EE;">
     <div class="nx-header-top">
       <div class="nx-kw">module</div>
       <div class="nx-sec">5</div>
     </div>
-    <div class="nx-sub">Infrastructure, Risk & Resilience: Client</div>
+    <div class="nx-sub">Infrastructure, Risk & Resilience: EP</div>
   </div>
   <div class="nx-card nx-card--sym" style="--accent: #7B68EE;">
 
-    <div class="nx-client-ctx" style="--client-color: #7B68EE; --client-rgb: 123, 104, 238;">
-      <div class="nx-client-ctx__label">Client Context: LoneStar DevOps (Austin, TX)</div>
-      <div class="nx-client-ctx__body">LoneStar is an 85-person SaaS startup with $12M ARR and a Series B on the horizon. Their infrastructure was set up by a developer who left six months ago. An enterprise prospect requires a third-party security assessment before signing. Amanda Nguyen (CEO) needs a report she can hand to Longhorn Ventures investors. Sarah Martinez (Senior DevOps) needs a roadmap she can actually execute with two engineers and no staging environment.</div>
+    <div>
+      <div class="nx-section-label" style="--accent: #7B68EE; color: #7B68EE; border-bottom-color: #7B68EE;">EP 5: the engagement (about 4 to 6 hours)</div>
+      <p>This time is billable. No new scanning. You turn your work into two things people can use.</p>
+      <p><strong>Set up the document first.</strong> Download the EP 5 template, open it in desktop Word, turn on the Navigation Pane, set your name and abc123 in the document properties, and fill in the cover page.</p>
+      <p><strong>Write for Amanda.</strong> The Executive Summary is one page at most, the page she hands to investors. State the risk posture, count the findings by severity, give two or three top recommendations. No jargon, no CVE numbers, no first person.</p>
+      <p><strong>Write for Sarah.</strong> Ten findings, highest severity first, each with its score and vector, the service affected, evidence, business impact and a one-line fix.</p>
+      <p><strong>Build the roadmap</strong> inside four weeks:</p>
+      <ul><li><strong>Week 1:</strong> quick wins and critical items, like disabling jdavis and changing default passwords.</li><li><strong>Weeks 2 and 3:</strong> the high-priority fixes.</li><li><strong>Week 4 and beyond:</strong> medium items and hardening.</li></ul>
+      <p>For each fix, say the effort, how to test it and what downtime it needs. The customer portal has to stay up, and there are only two engineers.</p>
     </div>
 
-    <div class="nx-stakeholder-quotes">
-      <div class="nx-quote">
-        <div class="nx-quote-main">
-          <div class="nx-quote-avatar"><img src="https://jfnewsom.github.io/is3513-assets/headshots/amanda-nguyen.png" alt="Amanda Nguyen portrait"></div>
-          <div class="nx-quote-bubble"><p>&ldquo;Longhorn Ventures wants a security report before they wire the Series B. I need confidence statements and timeframes I can actually defend in a board meeting &#8212; not a list of CVEs.&rdquo;</p></div>
-        </div>
-        <div class="nx-quote-attribution">
-          <div class="nx-quote-name">Amanda Nguyen</div>
-          <div class="nx-quote-title">CEO & Co-Founder, LoneStar DevOps</div>
-        </div>
-      </div>
-      <div class="nx-quote">
-        <div class="nx-quote-main">
-          <div class="nx-quote-avatar"><img src="https://jfnewsom.github.io/is3513-assets/headshots/sarah-martinez.png" alt="Sarah Martinez portrait"></div>
-          <div class="nx-quote-bubble"><p>&ldquo;I&#8217;ve got two engineers, no staging environment, and a developer who left six months ago took half the institutional knowledge with him. Give me a remediation roadmap I can actually execute.&rdquo;</p></div>
-        </div>
-        <div class="nx-quote-attribution">
-          <div class="nx-quote-name">Sarah Martinez</div>
-          <div class="nx-quote-title">Senior DevOps Engineer, LoneStar DevOps</div>
-        </div>
-      </div>
+    <div>
+      <div class="nx-section-label" style="--accent: #7B68EE; color: #7B68EE; border-bottom-color: #7B68EE;">The packet</div>
+      <p>One .docx file, two parts.</p>
+      <p><strong>Part I is for us, and it's 40 percent.</strong> A timesheet with the lab as internal training and EP 5 as billable. A Runbook another analyst could follow to repeat the assessment. An honest Analyst Reflection, including how you used AI and how you checked it.</p>
+      <p><strong>Part II is for LoneStar, and it's 60 percent.</strong> Executive Summary, Methodology, Findings, Risk Analysis, Recommendations and an Appendix.</p>
+    </div>
+
+    <div>
+      <div class="nx-section-label" style="--accent: #7B68EE; color: #7B68EE; border-bottom-color: #7B68EE;">Where people lose points</div>
+      <ul><li>Fewer than 20 qualifying screenshots. The lab gives you exactly 20, so you have none to spare. If something fails, capture it and explain it, because that counts.</li><li>Fewer than 10 references, each cited in the text. The textbook doesn't count.</li><li>A severity label that doesn't match its score.</li><li>An Executive Summary that runs past one page. That's 10 percent.</li><li>A leftover duck. One costs 10 percent.</li><li>Hand-typed captions or references, fields not updated, or a PDF.</li></ul>
+      <p>Submit at least ten minutes early, then open the file in Canvas to confirm it's the right one. Late work is not accepted.</p>
     </div>
 
   </div>
 </div>
-<div class="nx-tb-botnav"><a class="nx-tb-back" href="#labs" data-tab="labs">&larr; Back: Labs</a><a class="nx-tb-next" href="#reading" data-tab="reading">Next: Reading &rarr;</a></div>
+<div class="nx-tb-botnav"><a class="nx-tb-back" href="#labs" data-tab="labs">&larr; Back: Labs</a><a class="nx-tb-next" href="#action-items" data-tab="action-items">Next: Action Items &rarr;</a></div>
+</section>
+<section class="nx-tb-panel" id="p-action-items" data-tab="action-items" role="tabpanel" style="--tab-accent:#7B68EE" hidden>
+<div class="nx-section">
+  <div class="nx-header" style="--accent: #7B68EE;">
+    <div class="nx-header-top">
+      <div class="nx-kw">module</div>
+      <div class="nx-sec">5</div>
+    </div>
+    <div class="nx-sub">Infrastructure, Risk & Resilience: Action Items</div>
+  </div>
+  <div class="nx-card nx-card--sym" style="--accent: #7B68EE;">
+
+    <div>
+      <div class="nx-section-label" style="--accent: #7B68EE; color: #7B68EE; border-bottom-color: #7B68EE;">Help</div>
+      <p>AI can help you understand a scoring term or decode an error. It doesn't score your findings for you, write your report or fake your results. When you're stuck: #module-5-help on Discord, email for anything private, a one-on-one, or the Tuesday drop-in at 6:00 p.m. Central.</p>
+    </div>
+
+    <div>
+      <div class="nx-section-label" style="--accent: #7B68EE; color: #7B68EE; border-bottom-color: #7B68EE;">Action items</div>
+      <ol><li><strong>Get ready:</strong> confirm your Kali VM works and create Module5_Screenshots.</li><li><strong>Lab 5.1, discover:</strong> start the container and scan it. Screenshots 01 through 11.</li><li><strong>Lab 5.1, analyze:</strong> score ten findings, build the matrix and draft the roadmap. Screenshots 12 through 20, then the quiz.</li><li><strong>Clean up:</strong> stop and remove the lonestar container.</li><li><strong>EP 5 setup:</strong> download the template, set the document properties, fill in the cover.</li><li><strong>Amanda's page:</strong> write the Executive Summary.</li><li><strong>Sarah's plan:</strong> findings, risk analysis and a phased roadmap.</li><li><strong>Check and submit:</strong> screenshots, references, ducks, fields, Word format, then confirm the upload.</li></ol>
+      <p>Log your hours as you go. Both assignments land on the EP 5 timesheet.</p>
+    </div>
+
+  </div>
+</div>
+<div class="nx-tb-botnav"><a class="nx-tb-back" href="#ep" data-tab="ep">&larr; Back: EP</a><a class="nx-tb-next" href="#reading" data-tab="reading">Next: Reading &rarr;</a></div>
 </section>
 <section class="nx-tb-panel" id="p-reading" data-tab="reading" role="tabpanel" style="--tab-accent:#7B68EE" hidden>
 <div class="nx-section">
@@ -188,38 +261,7 @@
 
   </div>
 </div>
-<div class="nx-tb-botnav"><a class="nx-tb-back" href="#client" data-tab="client">&larr; Back: Client</a><a class="nx-tb-next" href="#skills" data-tab="skills">Next: Skills &rarr;</a></div>
-</section>
-<section class="nx-tb-panel" id="p-skills" data-tab="skills" role="tabpanel" style="--tab-accent:#7B68EE" hidden>
-<div class="nx-section">
-  <div class="nx-header" style="--accent: #7B68EE;">
-    <div class="nx-header-top">
-      <div class="nx-kw">module</div>
-      <div class="nx-sec">5</div>
-    </div>
-    <div class="nx-sub">Infrastructure, Risk & Resilience: Skills</div>
-  </div>
-  <div class="nx-card nx-card--sym" style="--accent: #7B68EE;">
-
-    <div>
-      <div class="nx-section-label nx-section-label--green">Skills You&#8217;ll Build</div>
-      <div class="nx-skills">
-        <div class="nx-skills-col">
-          &bull; Docker container deployment<br>
-          &bull; Nmap service enumeration<br>
-          &bull; NSE vulnerability scripting<br>
-        </div>
-        <div class="nx-skills-col">
-          &bull; CVSS 3.1 scoring<br>
-          &bull; Risk matrix construction<br>
-          &bull; Executive risk communication<br>
-        </div>
-      </div>
-    </div>
-
-  </div>
-</div>
-<div class="nx-tb-botnav"><a class="nx-tb-back" href="#reading" data-tab="reading">&larr; Back: Reading</a><a class="nx-tb-next" href="#recordings" data-tab="recordings">Next: Recordings &rarr;</a></div>
+<div class="nx-tb-botnav"><a class="nx-tb-back" href="#action-items" data-tab="action-items">&larr; Back: Action Items</a><a class="nx-tb-next" href="#recordings" data-tab="recordings">Next: Recordings &rarr;</a></div>
 </section>
 <section class="nx-tb-panel" id="p-recordings" data-tab="recordings" role="tabpanel" style="--tab-accent:#7B68EE" hidden>
 <div class="nx-section">
@@ -252,7 +294,7 @@
 
   </div>
 </div>
-<div class="nx-tb-botnav"><a class="nx-tb-back" href="#skills" data-tab="skills">&larr; Back: Skills</a></div>
+<div class="nx-tb-botnav"><a class="nx-tb-back" href="#reading" data-tab="reading">&larr; Back: Reading</a></div>
 </section>
 </main>
 <script>
