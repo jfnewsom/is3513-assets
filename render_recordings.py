@@ -23,8 +23,7 @@ Visual model:
     show both Chapter Notes + Lab Walkthrough buttons.
   - Engagement labs (X.3, 5.2) render with a colored left-border (the module's
     themeColor) and show ONLY the Lab Walkthrough button — no Chapter Notes
-    slot at all. The engagement row also gets a small "Engagement" tag so its
-    different role is visible at a glance.
+    slot at all.
 """
 import json
 import os
@@ -76,7 +75,7 @@ def _render_row(row, theme_color="#FF9F1C"):
       Thin left border in the module color.
 
     Engagement rows (X.3, Lab 5.2):
-      [Lab label] [Engagement tag]  [Lab Walkthrough btn]
+      [Lab label]  [Lab Walkthrough btn]
       Colored left border using the module's themeColor.
       No Chapter Notes slot at all — the engagement lab is compilation
       and client-facing work, not new chapter content.
@@ -91,16 +90,11 @@ def _render_row(row, theme_color="#FF9F1C"):
     walkthrough_btn = _render_button(row.get("lab_walkthrough_url"), "Lab Walkthrough")
 
     if is_engagement:
-        tag_html = (
-            f'<span class="nx-rec-tag" '
-            f'style="--tag-color: {theme_color}; --tag-rgb: {rgb};">Engagement</span>'
-        )
         return (
             f'      <div class="nx-rec-row nx-rec-row--engagement" '
             f'style="--row-color: {theme_color}; --row-rgb: {rgb};">\n'
             f'        <div class="nx-rec-lab-label">{row["labLabel"]}{sub_html}</div>\n'
             f'        {walkthrough_btn}\n'
-            f'        {tag_html}\n'
             f'      </div>'
         )
 
