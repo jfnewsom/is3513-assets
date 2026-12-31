@@ -108,7 +108,7 @@ def page(doc_title, bar_title, tabs, accent, aria="Page sections", doc_dir_css="
 <body class="nx-tabbed{(" " + body_class) if body_class else ""}">
 <h1 class="nx-sr-only">{t0}</h1>
 <div class="nx-tb-bar">
-  <div class="nx-tb-title">{t0}</div>
+  <div class="nx-tb-title" style="color:{accent}">{t0}</div>
   <div class="nx-tb-scroller">
     <button type="button" class="nx-tb-fade l" aria-label="More tabs to the left">&lsaquo;</button>
     <nav class="nx-tb-tabs" role="tablist" aria-label="{H.escape(aria)}">{buttons}</nav>

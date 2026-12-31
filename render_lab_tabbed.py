@@ -365,7 +365,7 @@ def page(data, tabs):
 <body class="nx-tabbed">
 <h1 class="nx-sr-only">{full}: {meta["title"]}</h1>
 <div class="nx-tb-bar">
-  <div class="nx-tb-title">{full}: {meta["title"]}</div>
+  <div class="nx-tb-title" style="color:{tabs[0][2]}">{full}: {meta["title"]}</div>
   <div class="nx-tb-scroller">
     <button type="button" class="nx-tb-fade l" aria-label="More tabs to the left">&lsaquo;</button>
     <nav class="nx-tb-tabs" role="tablist" aria-label="Lab sections">{buttons}</nav>

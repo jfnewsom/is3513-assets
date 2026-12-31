@@ -68,31 +68,17 @@ def render_image(image):
 
 
 def render_video_story(sec):
-    """TV-news-style welcome video teaser.
+    """Welcome teaser: headline, play button and caption on the open page.
 
-    Two-column layout: video on the left (~25% width), text on the right.
-    Stacks on mobile. Used as the first section of StartHere (and reused
-    on Home via render_home.py). The iframe markup itself lives in the
-    JSON so the embed code can be regenerated/replaced from Panopto
-    without touching this renderer.
+    No box and no embedded player (John, 2026-12-31): the page art floats
+    beside the text and the button opens the video in Panopto.
     """
-    kicker   = sec["kicker"]
-    headline = sec["headline"]
-    dek      = sec["dek"]
-    embed    = sec["embed"]
-    caption  = sec["caption"]
-    return f"""  <div class="nx-video-story">
-    <div class="nx-video-story__media">
-      <div class="nx-video-embed">
-        {embed}
-      </div>
-    </div>
-    <div class="nx-video-story__text">
-      <div class="nx-video-story__kicker">{kicker}</div>
-      <h1 class="nx-video-story__headline">{headline}</h1>
-      <p class="nx-video-story__dek">{dek}</p>
-      <p class="nx-video-story__caption">{caption}</p>
-    </div>
+    return f"""  <div class="nx-welcome">
+    <div class="nx-video-story__kicker">{sec["kicker"]}</div>
+    <h1 class="nx-video-story__headline">{sec["headline"]}</h1>
+    <p class="nx-video-story__dek">{sec["dek"]}</p>
+    <p class="nx-watch"><a class="nx-rec-btn nx-rec-btn--active nx-watch__btn" href="{sec["video_url"]}" target="_blank" rel="noopener"><span class="material-icons nx-rec-btn__icon" aria-hidden="true">play_circle</span>{sec["video_label"]}<span class="nx-sr-only"> (opens in a new tab)</span></a></p>
+    <p class="nx-video-story__caption">{sec["caption"]}</p>
   </div>"""
 
 
@@ -799,7 +785,10 @@ def render_tabbed(data, accent, keyword, secondary, subtitle, hero):
         body = render_sections(secs[a:b + 1])
         if i == 0:
             head = nx_tabbed.header_row(keyword, secondary, subtitle, accent)
-            body = hero + body
+            if hero and any(x.get("type") == "video_story" for x in secs[a:b + 1]):   # art floats right beside the welcome
+                body = f'<div class="nx-ov-top">\n{hero}{body}\n</div>'
+            else:
+                body = hero + body
         else:
             head = nx_tabbed.header_row(keyword, secondary, t.get("title", t["name"]), accent)
         tabs.append({"id": nx_tabbed.slug(t["name"], used), "name": t["name"], "header": head,
