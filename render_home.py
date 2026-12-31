@@ -25,7 +25,7 @@ def render_cta(cta):
     return f'    <a href="{cta["href"]}" class="nx-cta-btn">{cta["text"]}</a>'
 
 
-def render_video_story(story):
+def render_video_story(story, art=None):
     """TV-news-style welcome video teaser.
 
     Two-column layout: video on the left (~25% width), text on the right.
@@ -39,7 +39,9 @@ def render_video_story(story):
     embed = story.get("embed", "")
     image = story.get("image", "")
     link  = story.get("link", "")
-    if embed:
+    if art:
+        media_inner = render_hero(art).strip()
+    elif embed:
         media_inner = f"""<div class="nx-video-embed">
           {embed}
         </div>"""
@@ -49,6 +51,11 @@ def render_video_story(story):
         media_inner = f'<a href="{link}">{img_tag}</a>' if link else img_tag
     else:
         media_inner = ""
+    play = ""
+    if story.get("video_url"):
+        play = (f'<p class="nx-watch"><a class="nx-rec-btn nx-rec-btn--active nx-watch__btn" href="{story["video_url"]}" '
+                f'target="_blank" rel="noopener"><span class="material-icons nx-rec-btn__icon" aria-hidden="true">play_circle</span>'
+                f'{story["video_label"]}<span class="nx-sr-only"> (opens in a new tab)</span></a></p>')
     return f"""    <div class="nx-video-story">
       <div class="nx-video-story__media">
         {media_inner}
@@ -57,6 +64,7 @@ def render_video_story(story):
         <div class="nx-video-story__kicker">{story['kicker']}</div>
         <h1 class="nx-video-story__headline">{story['headline']}</h1>
         <p class="nx-video-story__dek">{story['dek']}</p>
+        {play}
         <p class="nx-video-story__caption">{story['caption']}</p>
       </div>
     </div>"""
@@ -82,9 +90,8 @@ def render_narrative_intro(intro):
     </div>"""
 
 
-def render_course_lead(intro, hero):
-    """"This course is structured..." text, with the logo and the NEXUS skyline
-    art stacked against the right border."""
+def render_course_lead(intro):
+    """"This course is structured..." text, with the logo against the right border."""
     logo_url = f'{ASSETS}/{intro["logo"]}'
     return f"""    <div class="nx-home-lead">
       <div class="nx-home-lead__text nx-narrative-intro">
@@ -93,7 +100,6 @@ def render_course_lead(intro, hero):
       </div>
       <div class="nx-home-lead__art">
         <img class="nx-home-lead__logo nx-logo-glow" src="{logo_url}" alt="{intro['logoAlt']}">
-        {render_hero(hero)}
       </div>
     </div>"""
 
@@ -271,8 +277,8 @@ def render(data):
 
     parts = [
         render_cta(data["cta"]),
-        render_course_lead(data["narrativeIntro"], data.get("heroImage")),
-        render_video_story(data["videoStory"]),
+        render_course_lead(data["narrativeIntro"]),
+        render_video_story(data["videoStory"], art=data.get("heroImage")),
         render_video_story(data["epStory"]),
         render_client_showcase(data["clientShowcase"]),
         f"""    <div class="nx-home-row">
@@ -302,7 +308,7 @@ def render(data):
     hero = render_hero(data.get("heroImage"))
     if not nx_tabbed.wanted(data):   # classic single-page layout (tabs are opt-in)
         body = "\n\n".join(filter(None, parts))
-        hero = ""  # the art now sits beside the course text
+        hero = ""  # the art now sits in the welcome story
         return f"""<!DOCTYPE html>
 <html lang="en">
 <head>

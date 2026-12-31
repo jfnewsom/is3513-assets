@@ -2942,7 +2942,7 @@ body:not(.nx-showall) .nx-tb-panel[hidden], body:not(.nx-showall) .nx-tb-cardpan
 .nx-home-lead { display: flex; gap: 24px; align-items: flex-start; margin-bottom: 24px; border-bottom: 1px solid #2a2f3e; }
 .nx-home-lead__text.nx-narrative-intro { flex: 1 1 auto; min-width: 0; border-bottom: 0; margin-bottom: 0; }
 .nx-home-lead__art { flex: 0 0 20%; display: flex; flex-direction: column; align-items: center; gap: 16px; padding-bottom: 24px; }
-.nx-home-lead__art .nx-home-lead__logo { width: 80%; height: auto; }
+.nx-home-lead__art .nx-home-lead__logo { width: 100%; height: auto; }
 .nx-home-lead__art img:not(.nx-home-lead__logo) { width: 100%; max-width: 100%; height: auto; }
 .nx-home-lead__art > * { max-width: 100%; margin-left: 0; margin-right: 0; }
 .nx-module-card__blurb { color: #B0B8C4; font-size: 12px; line-height: 1.45; margin-top: 8px; text-align: left; }
@@ -2980,3 +2980,5 @@ body:not(.nx-showall) .nx-tb-panel[hidden], body:not(.nx-showall) .nx-tb-cardpan
 .nx-watch a.nx-watch__btn { font-size: 14px; padding: 13px 22px; border-width: 2px; }
 .nx-watch__btn .nx-rec-btn__icon { font-size: 24px; }
 @media (max-width: 700px) { .nx-ov-top .nx-page-hero { width: 34%; margin-left: 14px; } }
+.nx-video-story__media .nx-page-hero { margin: 0; padding: 0; }
+.nx-video-story__media .nx-page-hero img { display: block; width: 100%; height: auto; }
