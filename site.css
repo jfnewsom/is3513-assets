@@ -2963,3 +2963,11 @@ body:not(.nx-showall) .nx-tb-panel[hidden], body:not(.nx-showall) .nx-tb-cardpan
   .nx-tabbed.nx-worksheet-body .nx-header.nx-checkpoint .nx-sec { font-size: 24px; }
   .nx-tabbed.nx-worksheet-body .nx-header.nx-checkpoint .nx-sub { font-size: 18px; }
 }
+/* ── Module cards use the client-card type; both left-justified ── */
+.nx-client-card, .nx-module-card { text-align: left; align-items: stretch; }
+.nx-client-card__name { justify-content: flex-start; }
+.nx-module-card a.nx-module-card__title { display: block; font-family: 'Roboto Slab', serif; font-weight: 700; font-size: 14px; line-height: 1.2; margin-bottom: 8px; color: #4169E1; text-decoration: none; }
+.nx-module-card a.nx-module-card__title:hover { text-decoration: underline; }
+.nx-module-card__topic { font-family: 'Roboto Mono', monospace; font-size: 10px; color: #888; text-transform: uppercase; letter-spacing: 1px; line-height: 1.4; min-height: 28px; margin-bottom: 10px; }
+.nx-module-card p.nx-module-card__blurb { font-family: 'Roboto', sans-serif; font-size: 12px; color: #B0B8C4; line-height: 1.8; margin: 0; text-align: left; }
+.nx-client-card p.nx-client-card__engagement { text-align: left; }

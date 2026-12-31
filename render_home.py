@@ -252,11 +252,9 @@ def render_modules(modules, accent):
     for m in modules:
         cards.append(
             f"""      <div class="nx-module-card">
-        <a href="{m['href']}">
-          <div class="nx-module-card__title">{m['number']}</div>
-          <div class="nx-info-stat__label">{m['title']}</div>
-          <div class="nx-module-card__blurb">{m.get('blurb', '')}</div>
-        </a>
+        <a class="nx-module-card__title" href="{m['href']}">{m['number']}</a>
+        <div class="nx-module-card__topic">{m['title']}</div>
+        <p class="nx-module-card__blurb">{m.get('blurb', '')}</p>
       </div>"""
         )
     return f"""    <div class="nx-section-label" style="--accent: {accent};">Modules</div>
