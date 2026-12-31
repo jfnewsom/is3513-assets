@@ -91,7 +91,7 @@ One .docx file, two parts.
 
 ## Where people lose points
 
-- Fewer than 20 qualifying screenshots. Qualifying means readable, from this module, showing your abc123, and placed next to the text that mentions it. The labs give you 21, so you have one to spare.
+- Fewer than 20 qualifying screenshots. Qualifying means readable, from this module, showing your abc123, and placed next to the text that mentions it. Labs 1.1 and 1.2 and EP 1 give you 21 between them, so you have one to spare.
 - Fewer than 10 references, in APA format, each one cited in the text. The textbook doesn't count.
 - A leftover duck. The template marks its placeholders with ducks, and one survivor costs 10 percent.
 - A hand-typed Table of Contents, figure numbers or reference list. Let Word build them, then update every field before you submit.

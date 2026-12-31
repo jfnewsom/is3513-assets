@@ -1,10 +1,10 @@
 {
   "_meta": {
     "purpose": "Single source of truth for Panopto recording links across IS3513. Drives the Recordings section on Home.html (aggregated, all 5 modules) and on each Module_N.html (just that module's rows). Set chapter_notes_url and lab_walkthrough_url to the Panopto Viewer URL when a recording is posted; leave null for placeholders.",
-    "lastEdited": "2026-07-05",
-    "schemaNotes": "Engagement labs (type: 'engagement') intentionally have no Chapter Notes column at all — the final lab in each module is compilation/client-facing, not new chapter content. Only Training Labs (type: 'foundation') carry chapter slots. A foundation row normally uses the single-slot keys (chapter_notes_label / chapter_notes_url); when one lab covers multiple chapters (Module 5's compressed Lab 5.1 covers Chapters 10 & 20), use a `chapter_notes` LIST of {label, url} objects instead — buttons render in list order, before Lab Walkthrough. Set url to the Panopto Viewer URL when posted; leave null for a placeholder."
+    "lastEdited": "2026-12-31",
+    "schemaNotes": "Each module has overview_url, a chapters list (num, title, topics, url) and lab rows. Foundation and engagement rows use lab_walkthrough_url. Leave a url null for a placeholder. The old chapter_notes keys are kept for reference and are no longer shown."
   },
-  "homeIntro_html": "<p>Recordings are posted here as they&rsquo;re produced. Same buttons live on each module overview page.</p>",
+  "homeIntro_html": "<p>Module overviews come first, then each module&rsquo;s chapter videos, lab walkthroughs and Engagement Packet. The same buttons appear on each module page.</p>",
   "moduleIntro_html": "<p>Recordings for this module are posted here as they&rsquo;re produced.</p>",
   "modules": [
     {
@@ -12,6 +12,12 @@
       "title": "Threat Intelligence &amp; Reconnaissance",
       "themeColor": "#FEC52E",
       "rows": [
+        {
+          "labLabel": "Lab 1.0",
+          "labTitle": "Document Standards",
+          "type": "foundation",
+          "lab_walkthrough_url": null
+        },
         {
           "labLabel": "Lab 1.1",
           "labTitle": "Kali Environment Setup",
@@ -33,6 +39,21 @@
           "labTitle": "Brazos Engagement",
           "type": "engagement",
           "lab_walkthrough_url": "https://utsa.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=2f703442-b907-476a-9860-b46000d12387"
+        }
+      ],
+      "overview_url": null,
+      "chapters": [
+        {
+          "num": 1,
+          "title": "Introduction and Security Trends",
+          "topics": "Threats, threat actors, security trends, targets and attacks, ethics",
+          "url": null
+        },
+        {
+          "num": 2,
+          "title": "General Security Concepts",
+          "topics": "Security principles, policies, control types, identification and authorization",
+          "url": null
         }
       ]
     },
@@ -63,6 +84,21 @@
           "type": "engagement",
           "lab_walkthrough_url": "https://utsa.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=b9f36fb0-2a6b-4f47-a5f1-b46900fd03cd"
         }
+      ],
+      "overview_url": null,
+      "chapters": [
+        {
+          "num": 6,
+          "title": "Applied Cryptography",
+          "topics": "Symmetric and asymmetric encryption, hashing, digital signatures, PKI",
+          "url": null
+        },
+        {
+          "num": 11,
+          "title": "Authentication and Remote Access",
+          "topics": "Authentication factors, passwords, tokens, biometrics, multifactor",
+          "url": null
+        }
       ]
     },
     {
@@ -91,6 +127,27 @@
           "labTitle": "Azure Live Capture",
           "type": "engagement",
           "lab_walkthrough_url": "https://utsa.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=92e3df0d-f4d1-4897-9a02-b470010352d6"
+        }
+      ],
+      "overview_url": null,
+      "chapters": [
+        {
+          "num": 9,
+          "title": "Network Fundamentals",
+          "topics": "TCP/IP, addressing and subnetting, network devices, wireless",
+          "url": null
+        },
+        {
+          "num": 13,
+          "title": "IDS and Network Security",
+          "topics": "Intrusion detection models, signatures, false positives and negatives",
+          "url": null
+        },
+        {
+          "num": 18,
+          "title": "Cloud Computing",
+          "topics": "Service and deployment models, cloud security challenges, containers",
+          "url": null
         }
       ]
     },
@@ -121,6 +178,21 @@
           "type": "engagement",
           "lab_walkthrough_url": "https://utsa.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=05240cba-856b-4514-8f3f-b47c0161abe0"
         }
+      ],
+      "overview_url": null,
+      "chapters": [
+        {
+          "num": 15,
+          "title": "Types of Attacks and Malicious Software",
+          "topics": "System, password and network attacks, social engineering, malware",
+          "url": null
+        },
+        {
+          "num": 16,
+          "title": "Security Tools and Techniques",
+          "topics": "Vulnerability scanning, penetration testing, password auditing, log analysis",
+          "url": null
+        }
       ]
     },
     {
@@ -149,6 +221,21 @@
           "labTitle": "Risk &amp; Vulnerability Report",
           "type": "engagement",
           "lab_walkthrough_url": "https://utsa.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=89443abd-6ba7-4187-875d-b47e010eb226"
+        }
+      ],
+      "overview_url": null,
+      "chapters": [
+        {
+          "num": 10,
+          "title": "Infrastructure Security",
+          "topics": "Server and device security, virtualization, firewalls, monitoring",
+          "url": null
+        },
+        {
+          "num": 20,
+          "title": "Risk Management",
+          "topics": "Risk vocabulary and response, security controls, business impact, assessment",
+          "url": null
         }
       ]
     }

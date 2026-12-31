@@ -104,27 +104,49 @@ def _render_row(row, theme_color="#FF9F1C"):
             f'      </div>'
         )
 
-    # Multi-chapter support: a foundation row may carry a `chapter_notes`
-    # LIST of {label, url} objects when one lab covers more than one chapter
-    # (Module 5's compressed Lab 5.1 covers Chapters 10 & 20). Buttons render
-    # in list order, before the Lab Walkthrough button. Rows without the list
-    # fall back to the legacy single-slot keys unchanged.
-    notes_list = row.get("chapter_notes")
-    if notes_list:
-        chapter_btns = "\n        ".join(
-            _render_button(n.get("url"), n.get("label", "Chapter Notes"))
-            for n in notes_list
-        )
-    else:
-        chapter_label = row.get("chapter_notes_label", "Chapter Notes")
-        chapter_btns = _render_button(row.get("chapter_notes_url"), chapter_label)
     return (
         f'      <div class="nx-rec-row">\n'
         f'        <div class="nx-rec-lab-label">{row["labLabel"]}{sub_html}</div>\n'
-        f'        {chapter_btns}\n'
         f'        {walkthrough_btn}\n'
         f'      </div>'
     )
+
+
+def _sub_label(text):
+    return f'      <div class="nx-rec-sublabel">{text}</div>'
+
+
+def _render_chapter_row(ch):
+    return (f'      <div class="nx-rec-row nx-rec-row--chapter">\n'
+            f'        <div class="nx-rec-lab-label">Chapter {ch["num"]}: {ch["title"]}'
+            f'<span class="nx-rec-lab-label__sub">{ch["topics"]}</span></div>\n'
+            f'        {_render_button(ch.get("url"), "Chapter Video")}\n'
+            f'      </div>')
+
+
+def _render_module_rows(module):
+    """Chapters, then Training Labs, then the Engagement Packet."""
+    color = module.get("themeColor", "#FF9F1C")
+    rows = module.get("rows", [])
+    out = []
+    if module.get("chapters"):
+        out.append(_sub_label("Chapters"))
+        out += [_render_chapter_row(c) for c in module["chapters"]]
+    for label, kind in (("Labs", "foundation"), ("Engagement Packet", "engagement")):
+        picked = [r for r in rows if r.get("type") == kind]
+        if picked:
+            out.append(_sub_label(label))
+            out += [_render_row(r, color) for r in picked]
+    return out
+
+
+def _render_overview_strip(modules):
+    """The five module overview videos, first thing on the Home tab."""
+    rows = [(f'      <div class="nx-rec-row">\n'
+             f'        <div class="nx-rec-lab-label">Module {m["num"]}<span class="nx-rec-lab-label__sub">{m["title"]}</span></div>\n'
+             f'        {_render_button(m.get("overview_url"), "Module Overview")}\n'
+             f'      </div>') for m in modules]
+    return "\n".join([_sub_label("Module Overviews")] + rows)
 
 
 def _render_module_header(module):
@@ -164,12 +186,14 @@ def render_module_recordings_block(module_num, accent="#FF9F1C", base_dir=None):
     if not module or not module.get("rows"):
         return ""
 
-    theme_color = module.get("themeColor", "#FF9F1C")
     intro_html = data.get(
         "moduleIntro_html",
         "<p>Recordings for this module are posted here as they&rsquo;re produced.</p>",
     )
-    rows_html = "\n".join(_render_row(r, theme_color) for r in module["rows"])
+    rows = [_sub_label("Module Overview"),
+            f'      <div class="nx-rec-row"><div class="nx-rec-lab-label">{module["title"]}</div>\n'
+            f'        {_render_button(module.get("overview_url"), "Module Overview")}</div>']
+    rows_html = "\n".join(rows + _render_module_rows(module))
 
     return f"""    <div class="nx-recordings-block">
       <div class="nx-section-label nx-section-label--orange">Recordings</div>
@@ -202,12 +226,10 @@ def render_home_recordings_block(base_dir=None):
         "Same buttons live on each module overview page.</p>",
     )
 
-    blocks = []
+    blocks = [_render_overview_strip(modules)]
     for module in modules:
         blocks.append(_render_module_header(module))
-        theme_color = module.get("themeColor", "#FF9F1C")
-        for row in module.get("rows", []):
-            blocks.append(_render_row(row, theme_color))
+        blocks += _render_module_rows(module)
 
     rows_html = "\n".join(blocks)
 

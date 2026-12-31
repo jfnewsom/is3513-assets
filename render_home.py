@@ -82,6 +82,22 @@ def render_narrative_intro(intro):
     </div>"""
 
 
+def render_course_lead(intro, hero):
+    """"This course is structured..." text, with the logo and the NEXUS skyline
+    art stacked against the right border."""
+    logo_url = f'{ASSETS}/{intro["logo"]}'
+    return f"""    <div class="nx-home-lead">
+      <div class="nx-home-lead__text nx-narrative-intro">
+        <div class="nx-narrative-intro__tagline">{intro['tagline']}</div>
+        <div class="nx-narrative-intro__body">{intro['body']}</div>
+      </div>
+      <div class="nx-home-lead__art">
+        <img class="nx-home-lead__logo nx-logo-glow" src="{logo_url}" alt="{intro['logoAlt']}">
+        {render_hero(hero)}
+      </div>
+    </div>"""
+
+
 def render_client_showcase(showcase):
     """2x2 grid of client cards: logo + name + modules + engagement summary.
 
@@ -239,6 +255,7 @@ def render_modules(modules, accent):
         <a href="{m['href']}">
           <div class="nx-module-card__title">{m['number']}</div>
           <div class="nx-info-stat__label">{m['title']}</div>
+          <div class="nx-module-card__blurb">{m.get('blurb', '')}</div>
         </a>
       </div>"""
         )
@@ -256,9 +273,9 @@ def render(data):
 
     parts = [
         render_cta(data["cta"]),
-        render_video_story(data["epStory"]),
+        render_course_lead(data["narrativeIntro"], data.get("heroImage")),
         render_video_story(data["videoStory"]),
-        render_narrative_intro(data["narrativeIntro"]),
+        render_video_story(data["epStory"]),
         render_client_showcase(data["clientShowcase"]),
         f"""    <div class="nx-home-row">
 
@@ -287,6 +304,7 @@ def render(data):
     hero = render_hero(data.get("heroImage"))
     if not nx_tabbed.wanted(data):   # classic single-page layout (tabs are opt-in)
         body = "\n\n".join(filter(None, parts))
+        hero = ""  # the art now sits beside the course text
         return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -322,15 +340,15 @@ def render(data):
 <script src="{ASSETS}/nav.js"></script>
 </body>
 </html>"""
-    groups = [("Overview", hero + "\n\n".join(filter(None, parts[0:4]))),
+    groups = [("Overview", "\n\n".join(filter(None, parts[0:4]))),
               ("Clients", "\n\n".join(filter(None, parts[4:5]))),
-              ("Course", "\n\n".join(filter(None, parts[5:8]))),
-              ("Modules", "\n\n".join(filter(None, parts[8:11]))),
+              ("Course", "\n\n".join(filter(None, parts[5:8] + [parts[9]]))),
+              ("Modules", "\n\n".join(filter(None, [parts[8], parts[10]]))),
               ("Recordings", "\n\n".join(filter(None, parts[11:12])))]
     groups = [(n, b) for n, b in groups if b.strip()]
     groups[-1] = (groups[-1][0], groups[-1][1] + "\n\n" + parts[12])
     tabs = [{"id": n.lower(), "name": n, "body": b,
-             "header": nx_tabbed.header_row(course_code, title.replace("&amp; Security", "<br>&amp; Security") if k == 0 else "SP27", term.replace(" &mdash; ", "<br>", 1) + " &bull; John Newsom" if k == 0 else f"{title}: {n}", accent)}
+             "header": nx_tabbed.header_row(course_code, title.replace("&amp; Security", "<br>&amp; Security") if k == 0 else "SP27", term.replace(" &mdash; ", "<br>", 1) if k == 0 else f"{title}: {n}", accent)}
             for k, (n, b) in enumerate(groups)]
     return nx_tabbed.page(f"{course_code} - Information Assurance and Security", f"{course_code} {title}",
                           tabs, accent, aria="Home sections", doc_dir_css=CSS_PATH)

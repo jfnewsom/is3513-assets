@@ -7,7 +7,7 @@
   },
   "title": "Information Assurance &amp; Security",
   "courseCode": "IS3513",
-  "term": "UT San Antonio &mdash; Fall 2026",
+  "term": "UT San Antonio &mdash; Spring 2027",
   "accent": "#4169E1",
   "cta": {
     "text": "New to the course? Complete Start Here first &rarr;",
@@ -165,7 +165,7 @@
     },
     {
       "label": "Training Labs",
-      "value": "9",
+      "value": "10",
       "color": "green"
     },
     {
@@ -181,7 +181,7 @@
   ],
   "cycleCallout": {
     "title": "Module Structure",
-    "body": "Each module has two <strong>Training Labs</strong>, which are your internal training, and one <strong>Engagement Packet</strong>, where you deliver the work to the client. See <a href=\"Grading_Info.html\">Grading Info</a> for details."
+    "body": "Each module has <strong>Training Labs</strong>, which are your internal training, and one <strong>Engagement Packet</strong>, where you deliver the work to the client. There are 10 Training Labs in all, counting Lab 1.0, the document orientation. See <a href=\"Grading_Info.html\">Grading Info</a> for details."
   },
   "resourceCards": [
     {
@@ -257,27 +257,32 @@
     {
       "number": "Module 1",
       "title": "Reconnaissance",
-      "href": "Module_1.html"
+      "href": "Module_1.html",
+      "blurb": "Find out what an outsider can learn about Brazos Financial before its SEC examination. You build your Kali machine, learn six reconnaissance tools and deliver your first packet."
     },
     {
       "number": "Module 2",
       "title": "Crypto &amp; Auth",
-      "href": "Module_2.html"
+      "href": "Module_2.html",
+      "blurb": "Learn how encryption, hashing and certificates protect data and prove identity. Then fix a certificate problem on the Gulf Coast Healthcare patient portal."
     },
     {
       "number": "Module 3",
       "title": "Networks, Cloud &amp; Defense",
-      "href": "Module_3.html"
+      "href": "Module_3.html",
+      "blurb": "Work with network addressing, packet captures and layered defenses. Then analyze live traffic for Gulf Coast ahead of its HIPAA audit."
     },
     {
       "number": "Module 4",
       "title": "Threats",
-      "href": "Module_4.html"
+      "href": "Module_4.html",
+      "blurb": "Crack Windows and Linux passwords to see how weak credentials fail. Then assess password security for Alamo Industries and show what needs to change."
     },
     {
       "number": "Module 5",
       "title": "Risk Mgmt",
-      "href": "Module_5.html"
+      "href": "Module_5.html",
+      "blurb": "Scan for vulnerabilities and rank them by business risk. Then tell LoneStar DevOps what to fix first and why."
     }
   ],
   "footer": "Questions? Ask in <a href=\"Discord.html\" class=\"nx-link--discord\">Discord</a> or <a href=\"https://calendly.com/john-newsom-utsa\" target=\"_blank\" class=\"nx-link--cyan\">schedule office hours</a>.",
