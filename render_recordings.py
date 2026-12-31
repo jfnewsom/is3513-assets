@@ -140,13 +140,13 @@ def _render_module_rows(module):
     return out
 
 
-def _render_overview_strip(modules):
-    """The five module overview videos, first thing on the Home tab."""
-    rows = [(f'      <div class="nx-rec-row">\n'
-             f'        <div class="nx-rec-lab-label">Module {m["num"]}<span class="nx-rec-lab-label__sub">{m["title"]}</span></div>\n'
-             f'        {_render_button(m.get("overview_url"), "Module Overview")}\n'
-             f'      </div>') for m in modules]
-    return "\n".join([_sub_label("Module Overviews")] + rows)
+def _overview_rows(module):
+    """The module overview video, first row inside its own module."""
+    return [_sub_label("Module Overview"),
+            (f'      <div class="nx-rec-row">\n'
+             f'        <div class="nx-rec-lab-label">Module {module["num"]} Overview<span class="nx-rec-lab-label__sub">{module["title"]}</span></div>\n'
+             f'        {_render_button(module.get("overview_url"), "Module Overview")}\n'
+             f'      </div>')]
 
 
 def _render_module_header(module):
@@ -190,10 +190,7 @@ def render_module_recordings_block(module_num, accent="#FF9F1C", base_dir=None):
         "moduleIntro_html",
         "<p>Recordings for this module are posted here as they&rsquo;re produced.</p>",
     )
-    rows = [_sub_label("Module Overview"),
-            f'      <div class="nx-rec-row"><div class="nx-rec-lab-label">{module["title"]}</div>\n'
-            f'        {_render_button(module.get("overview_url"), "Module Overview")}</div>']
-    rows_html = "\n".join(rows + _render_module_rows(module))
+    rows_html = "\n".join(_overview_rows(module) + _render_module_rows(module))
 
     return f"""    <div class="nx-recordings-block">
       <div class="nx-section-label nx-section-label--orange">Recordings</div>
@@ -226,10 +223,10 @@ def render_home_recordings_block(base_dir=None):
         "Same buttons live on each module overview page.</p>",
     )
 
-    blocks = [_render_overview_strip(modules)]
+    blocks = []
     for module in modules:
         blocks.append(_render_module_header(module))
-        blocks += _render_module_rows(module)
+        blocks += _overview_rows(module) + _render_module_rows(module)
 
     rows_html = "\n".join(blocks)
 
