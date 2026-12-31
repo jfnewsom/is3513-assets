@@ -2988,3 +2988,5 @@ body:not(.nx-showall) .nx-tb-panel[hidden], body:not(.nx-showall) .nx-tb-cardpan
 .nx-welcome { margin-bottom: 24px; }
 /* Tab labels at the same size as the top menu in nav.js (John, 2026-12-31) */
 .nx-tabbed .nx-tb-tab { font-size: 13px; }
+/* Body text one step down from the 16px browser default (John, 2026-12-31). Screen only. */
+@media screen { body, body.nx-tabbed { font-size: 14px; } }
