@@ -214,6 +214,51 @@ def render_readings_block(chapter_nums, accent):
     </div>"""
 
 
+def render_lesson_plan(plan, module_num, accent):
+    """Optional one-table lesson plan: Read, Do, Watch, Log, Why (one row per lab).
+
+    "Watch" links are pulled from recordings.json by labLabel so they stay
+    single-sourced. A lab with no posted recording shows "Coming soon".
+    """
+    if not plan:
+        return ""
+    base = os.path.dirname(os.path.abspath(__file__))
+    with open(os.path.join(base, "pages", "support", "json", "support_pages", "recordings.json")) as f:
+        modules = json.load(f).get("modules", [])
+    recs = {r["labLabel"]: r for m in modules if m.get("num") == module_num for r in m.get("rows", [])}
+
+    def watch(label):
+        r = recs.get(label, {})
+        links = [(r.get("chapter_notes_url"), r.get("chapter_notes_label", "Chapter Notes")),
+                 (r.get("lab_walkthrough_url"), "Lab Walkthrough")]
+        out = [f'<a href="{u}" target="_blank" rel="noopener">{t}</a>' for u, t in links if u]
+        return "<br>".join(out) or "Coming soon"
+
+    rows = "\n".join(
+        f"""          <tr>
+            <td style="white-space: nowrap;"><strong>{r['lab']}</strong></td>
+            <td>{r['read']}</td>
+            <td>{r['do']}</td>
+            <td style="white-space: nowrap;">{watch(r['lab'])}</td>
+            <td>{r['log']}</td>
+            <td>{r['why']}</td>
+          </tr>"""
+        for r in plan["rows"]
+    )
+    return f"""    <div>
+      <div class="nx-section-label" style="--accent: {accent}; color: {accent}; border-bottom-color: {accent};">Lesson Plan</div>
+      <p>{plan['intro']}</p>
+      <div style="overflow-x: auto;">
+        <table class="nx-data-table">
+          <thead><tr><th>Lab</th><th>Read</th><th>Do</th><th>Watch</th><th>Log</th><th>Why</th></tr></thead>
+          <tbody>
+{rows}
+          </tbody>
+        </table>
+      </div>
+    </div>"""
+
+
 def render(data):
     accent       = data["accentColor"]
     client_color = data["clientColor"]
@@ -303,6 +348,9 @@ def render(data):
     # Reading Assignments (between Client Context and Skills)
     readings_section = render_readings_block(data.get("readings", []), accent)
 
+    # Lesson plan (optional; only modules whose JSON carries "lessonPlan")
+    plan_section = render_lesson_plan(data.get("lessonPlan"), n, accent)
+
     # Skills
     skills_left  = "\n          ".join(f"&bull; {s}<br>" for s in data["skills"]["left"])
     skills_right = "\n          ".join(f"&bull; {s}<br>" for s in data["skills"]["right"])
@@ -332,11 +380,12 @@ def render(data):
     # the Labs tab; the footer closes the last tab. Empty tabs are dropped.
     hero = render_hero(data.get("heroImage"))
     if not nx_tabbed.wanted(data):   # classic single-page layout (tabs are opt-in)
-        body = "\n\n".join(filter(None, [info_bar, overview, notice_html, framing_html, week_section, client_ctx, readings_section, skills_section, recordings_section, deadline_section, footer]))
+        body = "\n\n".join(filter(None, [info_bar, overview, notice_html, framing_html, week_section, plan_section, client_ctx, readings_section, skills_section, recordings_section, deadline_section, footer]))
         return shell(n, title, accent, body, hero)
     groups = [
         ("Overview",   [hero, info_bar, overview, notice_html, framing_html]),
         ("Labs",       [week_section, deadline_section]),
+        ("Plan",       [plan_section]),
         ("Client",     [client_ctx]),
         ("Reading",    [readings_section]),
         ("Skills",     [skills_section]),

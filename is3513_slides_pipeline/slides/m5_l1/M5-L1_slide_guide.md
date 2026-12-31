@@ -359,25 +359,25 @@ Checkpoint four is about judgment. Review every finding from the scans and the a
 - `title`: "Score With CVSS"
 - `subhead`: "A common language for severity"
 - `section_kicker`: "CHECKPOINT 4"
-- `card_heading`: "Score each finding in the 3.1 calculator."
+- `card_heading`: "Score each finding in the CVSS calculator."
 - `lead`: "C V S S gives teams, vendors and clients one way to talk about how severe a flaw is."
 - (bullets below)
 
 ### Bullets
-- Score each of the ten in the version 3.1 calculator.
+- Score each of the ten in the CVSS calculator.
 - Record attack vector, complexity, privileges, interaction, scope and impact.
 - Look up one C V E in the national database and compare it with yours.
 - Build a table: finding, score, severity, one-line reason.
 
 ### Video Script
-Now you score. For each finding, use the C V S S version three point one calculator and record the metrics: the attack vector, which is where the attacker has to be; the attack complexity, which is how hard the exploit is; privileges required; user interaction; scope; and the impact on confidentiality, integrity and availability. People confuse the first two, so remember that vector is where, and complexity is how hard. Use version three point one every time, because older entries may show the older scoring. C V S S is an open framework for communicating the characteristics and severity of vulnerabilities, with base scores from zero to ten. Capture the calculator with a high severity finding fully scored, then a second one with a modest score but high business impact. Look up one of your C V Es in the national vulnerability database and compare its published score with yours. Finish with your summary table of all ten.
+Now you score. For each finding, use the C V S S calculator linked in the lab and record the metrics: the attack vector, which is where the attacker has to be; the attack complexity, which is how hard the exploit is; privileges required; user interaction; scope; and the impact on confidentiality, integrity and availability. People confuse the first two, so remember that vector is where, and complexity is how hard. Use that same calculator every time, because older entries may show the older scoring. C V S S is an open framework for communicating the characteristics and severity of vulnerabilities, with base scores from zero to ten. Capture the calculator with a high severity finding fully scored, then a second one with a modest score but high business impact. Look up one of your C V Es in the national vulnerability database and compare its published score with yours. Finish with your summary table of all ten.
 
 ### Key Terms
 - Base score: the C V S S rating of a flaw's intrinsic qualities.
 - Attack vector: where the attacker must be, from network to physical.
 
 ### Think About This
-1. Why must you use the same version of the calculator every time?
+1. Why must you use the same calculator every time?
 2. Why compare your score with the published one?
 
 **Source:** https://www.first.org/cvss/v3.1/specification-document

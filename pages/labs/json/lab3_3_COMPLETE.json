@@ -49,7 +49,7 @@
     "type": "warning",
     "title": "Minimum Requirements",
     "icon": "warning",
-    "body": "Your Engagement Packet must include: all required sections in order, screenshots 20 through 30 from this packet plus your screenshots from Labs 3.1 and 3.2, VM hostname visible in every screenshot, and a minimum of 10 references. RFCs, man pages, CVE entries, and vendor/NIST documentation all count. Your textbook does NOT count. Use it to find primary sources, then cite those. See the Citations page."
+    "body": "Your Engagement Packet must include: all required sections in order, screenshots 20 through 30 from this packet plus your screenshots from Labs 3.1 and 3.2, VM hostname visible in every screenshot taken from Kali, and a minimum of 10 references. RFCs, man pages, CVE entries, and vendor/NIST documentation all count. Your textbook does NOT count. Use it to find primary sources, then cite those. See the Citations page. Your Wireshark screenshots come from your host, so your abc123 will not show in them, and that is okay."
    },
    {
     "type": "warning",
@@ -844,7 +844,7 @@
        "whatThisDoes": null
       },
       {
-       "text": "<strong>Look at every screenshot at full size.</strong> Legible, cropped to what matters, abc123 visible in the prompt. A screenshot nobody can read is evidence of nothing.",
+       "text": "<strong>Look at every screenshot at full size.</strong> Legible, cropped to what matters, abc123 visible in the prompt on Kali captures (Wireshark captures from your host will not show it, and that is okay). A screenshot nobody can read is evidence of nothing.",
        "command": null,
        "whatThisDoes": null
       },

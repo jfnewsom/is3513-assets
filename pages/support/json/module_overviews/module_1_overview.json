@@ -56,6 +56,14 @@
       "concern": "I need ammunition for my budget presentation to the board. Find what an attacker could discover about us without insider access &#8212; the more concerning, the stronger my case."
     }
   ],
+  "lessonPlan": {
+    "intro": "Work the rows from top to bottom. Times are estimates.",
+    "rows": [
+      {"lab": "Lab 1.1", "read": "Chapters 1 and 2", "do": "Build your Kali workstation (6 checkpoints, 85 to 140 minutes)", "log": "Internal training", "why": "Every lab after this runs on this workstation, and your documented setup feeds your Runbook."},
+      {"lab": "Lab 1.2", "read": "Chapters 1 and 2", "do": "Practice six reconnaissance tools on authorized targets (90 to 120 minutes)", "log": "Internal training", "why": "These are the tools you will use on Brazos in EP 1, so learn them here first."},
+      {"lab": "EP 1", "read": "Your Lab 1.1 and 1.2 materials", "do": "Run reconnaissance on the Brazos container and write your Engagement Packet (4 to 5 hours)", "log": "Client billable (Brazos)", "why": "Ray Jimenez takes what you find to his board."}
+    ]
+  },
   "skills": {
     "left": [
       "VM installation and configuration",
