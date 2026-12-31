@@ -381,7 +381,7 @@
           "type": "callout",
           "calloutType": "tip",
           "title": "What About npm audit?",
-          "text": "The Node.js container supports dependency auditing via <code>docker exec -it dev-api npm audit</code>. This is a real tool used in production environments, worth knowing it exists. It&#8217;s not required for this lab, but if you run it, any high/critical findings are fair game for your Checkpoint 4 CVSS selection."
+          "text": "The development API is a Node.js service inside the <code>lonestar</code> container, with its files in <code>/opt/dev-api</code>. Dependency auditing with <code>docker exec -w /opt/dev-api lonestar npm audit</code> is a real check used on production software. The <code>-w</code> option sets the folder the command runs in. Any high or critical findings are fair game for your Checkpoint 4 CVSS selection."
         },
         {
           "type": "callout",
@@ -413,7 +413,7 @@
           "number": 11,
           "description": "npm audit of the dev-api dependencies",
           "filename": "11-npm-audit.png",
-          "body": "Take Screenshot 11. Run <code>docker exec -it dev-api npm audit</code> and capture any high or critical dependency findings. These are fair game for your Checkpoint 4 CVSS selection."
+          "body": "Take Screenshot 11. Run <code>docker exec -w /opt/dev-api lonestar npm audit</code> and capture any high or critical dependency findings, including the summary line at the bottom. These are fair game for your Checkpoint 4 CVSS selection. You may see a notice that an audit endpoint is being retired; that is expected. If the audit returns an error instead of a report, capture the error and explain it."
         },
         {
           "type": "callout",
