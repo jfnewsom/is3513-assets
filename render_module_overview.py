@@ -228,7 +228,8 @@ def render_lesson_plan(plan, module_num, accent):
     recs = {r["labLabel"]: r for m in modules if m.get("num") == module_num for r in m.get("rows", [])}
 
     def watch(label):
-        r = recs.get(label, {})
+        # plan rows say "EP 1"; the recordings page spells it out
+        r = recs.get(label) or recs.get(label.replace("EP ", "Engagement Packet "), {})
         links = [(r.get("chapter_notes_url"), r.get("chapter_notes_label", "Chapter Notes")),
                  (r.get("lab_walkthrough_url"), "Lab Walkthrough")]
         out = [f'<a href="{u}" target="_blank" rel="noopener">{t}</a>' for u, t in links if u]
