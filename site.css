@@ -3002,3 +3002,6 @@ body:not(.nx-showall) .nx-tb-panel[hidden], body:not(.nx-showall) .nx-tb-cardpan
   .nx-page-hero { width: 34%; margin-left: 14px; }
   .nx-video-story__media .nx-page-hero { width: 100%; margin-left: 0; }
 }
+/* Name line above the tabs removed as redundant with the page header (John, 2026-12-31).
+   Replaces the 2026-11-27 pinned-name ruling. */
+.nx-tabbed .nx-tb-title { display: none; }
