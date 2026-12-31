@@ -44,7 +44,7 @@ Brazos Financial Group is a wealth management firm in Dallas. They manage 2.8 bi
 - He wants the view from outside
 - What matters, and why
 ### Video Script
-Here's Ray. "I need ammunition for my budget presentation to the board. Find what an attacker could discover about us without insider access. The more concerning, the stronger my case." And then this. "I've got a list of 50 things to fix and budget for 10. Help me pick the right 10." Listen to that second one. Ray doesn't need the longest list you can produce. He needs you to tell him what matters, and why.
+Here's Ray. [ray] I need ammunition for my budget presentation to the board. Find what an attacker could discover about us without insider access. The more concerning, the stronger my case. [john] And then this. [ray] I've got a list of 50 things to fix and budget for 10. Help me pick the right 10. [john] Listen to that second one. Ray doesn't need the longest list you can produce. He needs you to tell him what matters, and why.
 
 ## Slide 4: What we owe him
 **Layout:** concept
@@ -96,7 +96,7 @@ Ground rules before you touch anything. You scan only what you're authorized to 
 - Citations and document properties
 - Graded by the Canvas quiz
 ### Video Script
-Lab 1.0 is Document Standards, about 55 to 85 minutes. Maya Rodriguez, our senior penetration tester, puts it this way: "Nobody outside this building sees your terminal. They see the report." You start by checking that your computer can carry this course: memory, free disk, processor type, and on Windows, whether virtualization is turned on. Do that first. If there's a problem, you want to know while there is time to fix it. Then you practice on a sandbox document: heading styles and the Table of Contents, automatic captions, cross-references, Word's citation manager, and document properties. You'll repair five planted faults. Use desktop Word, not Word for the web or Google Docs. The sandbox is never submitted. The grade is the Canvas quiz, with unlimited attempts, so take the 100.
+Lab 1.0 is Document Standards, about 55 to 85 minutes. Maya Rodriguez, our senior penetration tester, puts it this way: [maya] Nobody outside this building sees your terminal. They see the report. [john] You start by checking that your computer can carry this course: memory, free disk, processor type, and on Windows, whether virtualization is turned on. Do that first. If there's a problem, you want to know while there is time to fix it. Then you practice on a sandbox document: heading styles and the Table of Contents, automatic captions, cross-references, Word's citation manager, and document properties. You'll repair five planted faults. Use desktop Word, not Word for the web or Google Docs. The sandbox is never submitted. The grade is the Canvas quiz, with unlimited attempts, so take the 100.
 
 ## Slide 7: Lab 1.1
 **Layout:** concept
@@ -113,7 +113,7 @@ Lab 1.0 is Document Standards, about 55 to 85 minutes. Maya Rodriguez, our senio
 - 80 GB disk that grows, NAT or Shared Network
 - abc123 as both VM name and hostname
 ### Video Script
-Lab 1.1 builds the workstation you'll use all term: Kali Linux, running in a virtual machine. It takes about 85 to 140 minutes. You choose the hypervisor that fits your computer, with help from an A I assistant. No preference? VirtualBox is free. Whatever you pick, the machine needs the installer that matches your processor, at least 4 gigabytes of memory, 8 if you can spare it, 2 or more processor cores, an 80 gigabyte disk that grows as it fills, and N A T networking, which some hypervisors call Shared Network. And your A B C one two three is both the VM name and the hostname.
+Lab 1.1 builds the workstation you'll use all term: Kali Linux, running in a virtual machine. It takes about 85 to 140 minutes. You choose the hypervisor that fits your computer, with help from an AI assistant. No preference? VirtualBox is free. Whatever you pick, the machine needs the installer that matches your processor, at least 4 gigabytes of memory, 8 if you can spare it, 2 or more processor cores, an 80 gigabyte disk that grows as it fills, and N A T networking, which some hypervisors call Shared Network. And your A B C one two three is both the VM name and the hostname.
 
 ## Slide 8: Lab 1.1 evidence
 **Layout:** concept
@@ -220,7 +220,7 @@ Run all six tools. Start with a full nmap scan of localhost and let the results 
 - Findings and Risk Analysis
 - Recommendations and Appendix
 ### Video Script
-The packet is one Word file in two parts. Part one is for us, and it's 40 percent: a timesheet with Labs 1.1 and 1.2 logged as internal training and E P 1 as billable to Brazos, a Runbook with an entry for every tool, and an honest Analyst Reflection, including how you used A I. Part two is for Ray, and it's 60 percent: Executive Summary, Methodology, Findings, Risk Analysis, Recommendations and an Appendix.
+The packet is one Word file in two parts. Part one is for us, and it's 40 percent: a timesheet with Labs 1.1 and 1.2 logged as internal training and E P 1 as billable to Brazos, a Runbook with an entry for every tool, and an honest Analyst Reflection, including how you used AI. Part two is for Ray, and it's 60 percent: Executive Summary, Methodology, Findings, Risk Analysis, Recommendations and an Appendix.
 
 ## Slide 14: Writing for Ray
 **Layout:** policy
@@ -284,7 +284,7 @@ After you upload, open the file in Canvas and make sure it's the right one. Subm
 - One-on-one | Book a time
 - Drop-in | Tuesdays, 6:00 p.m. Central
 ### Video Script
-A I can explain a flag, troubleshoot an error or proofread. It does not write your report or fake your evidence. It's a tutor, not a ghostwriter. When you're stuck, post in the module 1 help channel on Discord, email me for anything private, book a one-on-one, or come to the Tuesday drop-in at 6 p.m. Central. The assignment pages have every command, and the walkthrough videos go step by step if you want more help.
+Use AI to explain a flag, troubleshoot an error or proofread. It does not write your report or fake your evidence. It's a tutor, not a ghostwriter. When you're stuck, post in the module 1 help channel on Discord, email me for anything private, book a one-on-one, or come to the Tuesday drop-in at 6 p.m. Central. The assignment pages have every command, and the walkthrough videos go step by step if you want more help.
 
 ## Slide 18: Action items
 **Layout:** two_column
