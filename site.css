@@ -2990,3 +2990,15 @@ body:not(.nx-showall) .nx-tb-panel[hidden], body:not(.nx-showall) .nx-tb-cardpan
 .nx-tabbed .nx-tb-tab { font-size: 13px; }
 /* Body text one step down from the 16px browser default (John, 2026-12-31). Screen only. */
 @media screen { body, body.nx-tabbed { font-size: 14px; } }
+/* Page art on every page: floats in the right 20%, text to its left (John, 2026-12-31).
+   Home is different: there the art sits in the welcome story's media slot. */
+@media screen {
+  .nx-page-hero { float: right; width: 20%; margin: 0 0 14px 22px; padding: 0; }
+  .nx-page-hero img { width: 100%; height: auto; max-height: none; border-radius: 8px; }
+  :has(> .nx-page-hero) { display: flow-root; }
+  .nx-video-story__media .nx-page-hero { float: none; width: 100%; margin: 0; }
+}
+@media screen and (max-width: 700px) {
+  .nx-page-hero { width: 34%; margin-left: 14px; }
+  .nx-video-story__media .nx-page-hero { width: 100%; margin-left: 0; }
+}
