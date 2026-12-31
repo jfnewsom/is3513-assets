@@ -705,7 +705,7 @@ summary {
   gap: 12px;
   padding: 10px 14px;
   background: #11151f;
-  border-left: 3px solid rgba(255, 255, 255, 0.08);
+  border-left: 1px solid var(--row-color, rgba(255, 255, 255, 0.08));
   border-radius: 0 4px 4px 0;
   margin-bottom: 8px;
   flex-wrap: wrap;
@@ -722,7 +722,7 @@ summary {
 }
 
 .nx-rec-lab-label {
-  flex-shrink: 0;
+  flex: 0 0 62%;   /* one width for every row, so the video buttons share a column */
   min-width: 220px;
   font-family: 'Roboto Slab', serif;
   font-weight: 600;

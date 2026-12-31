@@ -73,7 +73,7 @@ def _render_row(row, theme_color="#FF9F1C"):
 
     Foundation rows:
       [Lab label]  [Chapter Notes btn]  [Lab Walkthrough btn]
-      Neutral left border.
+      Thin left border in the module color.
 
     Engagement rows (X.3, Lab 5.2):
       [Lab label] [Engagement tag]  [Lab Walkthrough btn]
@@ -99,8 +99,8 @@ def _render_row(row, theme_color="#FF9F1C"):
             f'      <div class="nx-rec-row nx-rec-row--engagement" '
             f'style="--row-color: {theme_color}; --row-rgb: {rgb};">\n'
             f'        <div class="nx-rec-lab-label">{row["labLabel"]}{sub_html}</div>\n'
-            f'        {tag_html}\n'
             f'        {walkthrough_btn}\n'
+            f'        {tag_html}\n'
             f'      </div>'
         )
 
@@ -149,6 +149,13 @@ def _overview_rows(module):
              f'      </div>')]
 
 
+def _module_group(module):
+    """All of one module's rows, sharing its accent for the thin left border."""
+    color = module.get("themeColor", "#FF9F1C")
+    rows = "\n".join(_overview_rows(module) + _render_module_rows(module))
+    return f'      <div class="nx-rec-group" style="--row-color: {color};">\n{rows}\n      </div>'
+
+
 def _render_module_header(module):
     """Big, color-coded module header for the Home page's aggregated section.
 
@@ -190,7 +197,7 @@ def render_module_recordings_block(module_num, accent="#FF9F1C", base_dir=None):
         "moduleIntro_html",
         "<p>Recordings for this module are posted here as they&rsquo;re produced.</p>",
     )
-    rows_html = "\n".join(_overview_rows(module) + _render_module_rows(module))
+    rows_html = _module_group(module)
 
     return f"""    <div class="nx-recordings-block">
       <div class="nx-section-label nx-section-label--orange">Recordings</div>
@@ -226,7 +233,7 @@ def render_home_recordings_block(base_dir=None):
     blocks = []
     for module in modules:
         blocks.append(_render_module_header(module))
-        blocks += _overview_rows(module) + _render_module_rows(module)
+        blocks.append(_module_group(module))
 
     rows_html = "\n".join(blocks)
 
