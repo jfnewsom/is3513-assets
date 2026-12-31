@@ -1,8 +1,8 @@
 {
   "_meta": {
-    "purpose": "Single source of truth for Panopto recording links across IS3513. Drives the Recordings section on Home.html (aggregated, all 5 modules) and on each Module_N.html (just that module's rows). Set chapter_notes_url and lab_walkthrough_url to the Panopto Viewer URL when a recording is posted; leave null for placeholders.",
+    "purpose": "Single source of truth for Panopto recording links across IS3513. Drives the Recordings section on Home.html (aggregated, all 5 modules) and on each Module_N.html (just that module's rows). Set lab_walkthrough_url to the Panopto Viewer URL when a recording is posted; leave null for placeholders.",
     "lastEdited": "2026-12-31",
-    "schemaNotes": "Each module has overview_url, a chapters list (num, title, topics, url) and lab rows. Foundation and engagement rows use lab_walkthrough_url. Leave a url null for a placeholder. The old chapter_notes keys are kept for reference and are no longer shown."
+    "schemaNotes": "Each module has overview_url, a chapters list (num, title, topics, url) and lab rows. Foundation and engagement rows use lab_walkthrough_url. Leave a url null for a placeholder."
   },
   "homeIntro_html": "<p>Each module starts with its overview, then its chapter videos, lab walkthroughs and Engagement Packet. The same buttons appear on each module page.</p>",
   "moduleIntro_html": "<p>Recordings for this module are posted here as they&rsquo;re produced.</p>",
@@ -22,16 +22,12 @@
           "labLabel": "Lab 1.1",
           "labTitle": "Kali Environment Setup",
           "type": "foundation",
-          "chapter_notes_label": "Chapter Notes",
-          "chapter_notes_url": "https://utsa.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=fc0ee69c-a372-4e90-8e29-b45800eac5be",
           "lab_walkthrough_url": "https://utsa.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=026be60c-6285-4e34-a90c-b53100fdc974"
         },
         {
           "labLabel": "Lab 1.2",
           "labTitle": "Reconnaissance Tools",
           "type": "foundation",
-          "chapter_notes_label": "Chapter Notes",
-          "chapter_notes_url": "https://utsa.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=cff457b6-bc32-496c-b154-b45e014f0d07",
           "lab_walkthrough_url": "https://utsa.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=6ae59428-8d83-421a-93ce-b53100fdcb00"
         },
         {
@@ -66,16 +62,12 @@
           "labLabel": "Lab 2.1",
           "labTitle": "Cryptographic Foundations",
           "type": "foundation",
-          "chapter_notes_label": "Chapter Notes",
-          "chapter_notes_url": "https://utsa.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=ca0eec84-e0ec-45ef-b394-b46700f31f91",
           "lab_walkthrough_url": "https://utsa.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=f6179323-e96d-4d90-b03f-b53100fe1294"
         },
         {
           "labLabel": "Lab 2.2",
           "labTitle": "Authentication Systems",
           "type": "foundation",
-          "chapter_notes_label": "Chapter Notes",
-          "chapter_notes_url": "https://utsa.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=53dc0dfc-8921-41b1-80fa-b468017ab5e0",
           "lab_walkthrough_url": "https://utsa.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=36b2af07-f133-4bcf-983e-b53100fe2982"
         },
         {
@@ -110,16 +102,12 @@
           "labLabel": "Lab 3.1",
           "labTitle": "Network Addressing",
           "type": "foundation",
-          "chapter_notes_label": "Chapter Notes",
-          "chapter_notes_url": "https://utsa.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=3fdcab51-7524-4732-a6cc-b46f01791d7b",
           "lab_walkthrough_url": "https://utsa.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=048ffded-289d-4fe3-999e-b53100feb5f7"
         },
         {
           "labLabel": "Lab 3.2",
           "labTitle": "Protocol Analysis",
           "type": "foundation",
-          "chapter_notes_label": "Chapter Notes",
-          "chapter_notes_url": "https://utsa.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=d74fafc4-3e7d-48f1-8133-b46f01791da3",
           "lab_walkthrough_url": "https://utsa.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=2d22570e-dd96-47bf-9c0a-b53100fed1f3"
         },
         {
@@ -160,16 +148,12 @@
           "labLabel": "Lab 4.1",
           "labTitle": "Windows Password Cracking",
           "type": "foundation",
-          "chapter_notes_label": "Chapter Notes",
-          "chapter_notes_url": "https://utsa.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=ce85a186-6c09-4394-b648-b47c0161abdf",
           "lab_walkthrough_url": "https://utsa.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=6c4c11fd-3e8a-4af3-929e-b53100ff4bd9"
         },
         {
           "labLabel": "Lab 4.2",
           "labTitle": "Linux Password Cracking",
           "type": "foundation",
-          "chapter_notes_label": "Chapter Notes",
-          "chapter_notes_url": "https://utsa.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=f78e34c1-bb2d-4c49-b08f-b47c0161b437",
           "lab_walkthrough_url": "https://utsa.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=38da9f1a-5499-4206-8a02-b53100ff6299"
         },
         {
@@ -204,16 +188,6 @@
           "labLabel": "Lab 5.1",
           "labTitle": "Vulnerability &amp; Risk Analysis",
           "type": "foundation",
-          "chapter_notes": [
-            {
-              "label": "Chapter 10 Notes",
-              "url": "https://utsa.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=21e5bb38-a025-4951-9d8c-b47e010eb226"
-            },
-            {
-              "label": "Chapter 20 Notes",
-              "url": "https://utsa.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=2271ce5f-2bb8-4cd9-9e73-b47e010eb22d"
-            }
-          ],
           "lab_walkthrough_url": "https://utsa.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=16ae9391-f6e7-4e49-8341-b53100ffe2cf"
         },
         {
