@@ -218,17 +218,34 @@ def hours_callout(data):
 
 
 def watch_first(meta):
-    """Top-of-sheet link to this lab's walkthrough recording. recordings.json
-    stays the single source: edit a URL there and re-render."""
+    """Big play button for this lab's walkthrough recording, styled like the
+    buttons in the Recordings tab. recordings.json stays the single source:
+    edit a URL there and re-render."""
     label, row = _recording_row(meta)
     url = (row or {}).get("lab_walkthrough_url")
     if not url:
         return ""
-    body = (
-        f'        <p><a href="{url}" target="_blank" rel="noopener">Watch the {label} walkthrough video'
-        f'<span class="nx-sr-only"> (opens in a new tab)</span></a> before you start.</p>\n'
+    return (
+        f'      <p class="nx-watch"><a class="nx-rec-btn nx-rec-btn--active nx-watch__btn" href="{url}" '
+        f'target="_blank" rel="noopener">'
+        f'<span class="material-icons nx-rec-btn__icon" aria-hidden="true">play_circle</span>'
+        f'Watch the {label} Walkthrough<span class="nx-sr-only"> (opens in a new tab)</span></a></p>\n'
     )
-    return R.callout("nx-cyan", "smart_display", "Watch First", body)
+
+
+def overview_top(intro_html, hero, meta):
+    """The Overview leads the sheet, with the art floated beside it and the
+    video button under it. Returns (top block, the rest of the intro)."""
+    label = re.search(r'[ \t]*<p class="nx-module-label">.*?</p>\n', intro_html)
+    over = re.search(r'[ \t]*<h2>Overview</h2>\s*<p>.*?</p>\n', intro_html, re.S)
+    if not over:
+        raise ValueError("lab %s has no Overview block" % meta.get("labId"))
+    top = (label.group(0) if label else "") + over.group(0)
+    rest = intro_html
+    for m in (label, over):
+        if m:
+            rest = rest.replace(m.group(0), "", 1)
+    return f'    <div class="nx-ov-top">\n{hero}{top}{watch_first(meta)}    </div>\n', rest
 
 
 def build(data):
@@ -242,7 +259,8 @@ def build(data):
     # the Time Guide behind a card.
     _, intro_sec = R.render_intro(data)
     hero = nx_hero.render_hero(meta["heroImage"], rel="../../") if meta.get("heroImage") else ""
-    ov = hero + hours_callout(data) + watch_first(meta) + module_banner(meta, lab_col) + card_inner(intro_sec)
+    top, rest = overview_top(card_inner(intro_sec), hero, meta)
+    ov = top + hours_callout(data) + module_banner(meta, lab_col) + rest
     if is_eng:
         yah = R.render_you_already_have(data)
         if yah:
