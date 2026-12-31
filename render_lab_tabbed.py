@@ -183,7 +183,7 @@ def _recording_row(meta):
         with open(path) as f:
             _REC_CACHE = _json.load(f)
     mod, unit = (str(meta.get("labId", "")).split("_") + ["0"])[:2]
-    label = f"EP {mod}" if meta.get("labType") == "engagement" else f"Lab {mod}.{unit}"
+    label = f"Engagement Packet {mod}" if meta.get("labType") == "engagement" else f"Lab {mod}.{unit}"
     for m in _REC_CACHE.get("modules", []):
         for row in m.get("rows", []):
             if row.get("labLabel") == label:
