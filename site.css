@@ -3005,3 +3005,6 @@ body:not(.nx-showall) .nx-tb-panel[hidden], body:not(.nx-showall) .nx-tb-cardpan
 /* Name line above the tabs removed as redundant with the page header (John, 2026-12-31).
    Replaces the 2026-11-27 pinned-name ruling. */
 .nx-tabbed .nx-tb-title { display: none; }
+/* Same space left and right as above the first line (John, 2026-12-31). Callout icons
+   hang 16px left of the content, so they still fit inside this padding. */
+@media screen { .nx-tabbed .nx-card { padding: 30px; } }
