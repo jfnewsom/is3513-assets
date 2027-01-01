@@ -432,7 +432,10 @@ def render(data):
     if brief:
         # The briefing replaces overview text, lab breakdown, client context,
         # skills and notices. Lesson plan, reading and recordings stay.
-        overview = f'    <div class="nx-module-overview-block">{logo_html}\n{brief["Overview"]}\n    </div>'
+        # Logo goes under the first heading so it never sits on the heading's rule.
+        head, sep, rest = brief["Overview"].partition("</div>\n")
+        body_html = head + sep + logo_html + rest if sep and "nx-section-label" in head else logo_html + brief["Overview"]
+        overview = f'    <div class="nx-module-overview-block">\n{body_html}\n    </div>'
         notice_html = framing_html = client_ctx = skills_section = ""
         week_section = brief["Labs"]
     if not nx_tabbed.wanted(data):   # classic single-page layout (tabs are opt-in)

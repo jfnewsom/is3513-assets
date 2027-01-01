@@ -524,8 +524,8 @@ summary {
 
 /* ── Module overview: floated client logo + stakeholder bubbles ─── */
 .nx-module-overview-block {
-  /* Float-containment so the floated logo doesn't bleed into the next section */
-  overflow: hidden;
+  /* No overflow:hidden here: it boxes the whole block beside the page art, so
+     the text stays narrow all the way down. ::after below contains the logo. */
   margin-bottom: 8px;
 }
 .nx-module-overview-block::after {
@@ -542,11 +542,15 @@ summary {
   box-shadow: none;
   border-radius: 0;
   float: right;
+  clear: right;          /* drop below the page art, not on top of it */
   margin: 4px 0 14px 24px;
 }
+/* Heading rules stop beside the art and logo instead of running behind them */
+.nx-module-overview-block .nx-section-label { display: flow-root; }
 /* Stacked logos (e.g. Module 4 dual-client): float the wrapper, not each img */
 .nx-module-logo-stack {
   float: right;
+  clear: right;
   margin: 4px 0 14px 24px;
   display: flex;
   flex-direction: column;
