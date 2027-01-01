@@ -1,14 +1,27 @@
 {
   "type": "support_page",
+  "layout": "tabs",
   "title": "Sample Engagement – IS3513",
   "htmlTitle": "Sample Engagement – IS3513",
   "accentColor": "#2E75B6",
   "headerKeyword": "sample",
   "headerSecondary": "engagement",
   "headerSubtitle": "Mission Grounds Coffee Co., Store 07",
+  "heroImage": {
+    "src": "art/web/pg-sample-engagement.webp",
+    "alt": "Three pages from a finished Engagement Packet: the cover in front, with findings and screenshots fanned behind it."
+  },
+  "tabs": [
+    {"name": "Overview", "sections": [0, 1]},
+    {"name": "Score It First", "sections": [2, 3]},
+    {"name": "Finished Packet", "sections": [4, 5]},
+    {"name": "How It Was Made", "sections": [6, 6]},
+    {"name": "91 to 100", "sections": [7, 9]}
+  ],
   "sections": [
     {
       "type": "intro",
+      "watch": [{"label": "Watch the Walkthrough (shows where the nine points went)", "url": "https://utsa.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=de963ef6-329b-45aa-9056-b532012c7fa1"}],
       "html": "This is one of <strong style=\"color:#ffffff;\">Carmen Vega&#8217;s</strong> Engagement Packets from when she took this course, written for <strong style=\"color:#ffffff;\">Mission Grounds Coffee Co.</strong> It shows what a finished packet looks like: the internal packet, the client report, and the evidence behind both, built around a Snort review of one store&#8217;s network capture."
     },
     {
@@ -24,7 +37,7 @@
       "color": "#FF9F1C",
       "label": "Score It First",
       "paragraphs": [
-        "Before you read the finished packet, grade the first draft. It scored a 91, so there are nine points to find. Use the point values on the <a href=\"Grading_Info.html\">Grading Information</a> page, write down what you would take off and why, then check your answers at the bottom of this page."
+        "Before you read the finished packet, grade the first draft. It scored a 91, so there are nine points to find. Use the point values on the <a href=\"Grading_Info.html\">Grading Information</a> page, write down what you would take off and why, then check your answers on the 91 to 100 tab."
       ]
     },
     {
@@ -52,18 +65,6 @@
         {
           "label": "Capture File (.pcap)",
           "href": "https://jfnewsom.github.io/is3513-assets/pcaps/MG-store07-2026-11-04.pcap",
-          "color": "#184D3A"
-        }
-      ]
-    },
-    {
-      "type": "button_row",
-      "label": "Walkthrough Video (shows where the nine points went)",
-      "labelColor": "#00D26A",
-      "buttons": [
-        {
-          "label": "&#9654; Watch the Walkthrough",
-          "href": "https://utsa.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=de963ef6-329b-45aa-9056-b532012c7fa1",
           "color": "#184D3A"
         }
       ]
