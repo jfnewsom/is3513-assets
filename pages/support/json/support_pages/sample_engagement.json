@@ -1,0 +1,55 @@
+{
+  "type": "support_page",
+  "title": "Sample Engagement – IS3513",
+  "htmlTitle": "Sample Engagement – IS3513",
+  "accentColor": "#2E75B6",
+  "headerKeyword": "sample",
+  "headerSecondary": "engagement",
+  "headerSubtitle": "Mission Grounds Coffee Co., Store 07",
+  "sections": [
+    {
+      "type": "intro",
+      "html": "This is a complete Engagement Packet for <strong style=\"color:#ffffff;\">Mission Grounds Coffee Co.</strong>, a fictional client. It shows what a finished packet looks like: the internal packet, the client report, and the evidence behind both, built around a Snort review of one store&#8217;s network capture."
+    },
+    {
+      "type": "callout_bar",
+      "color": "#FF9F1C",
+      "colorRgb": "255, 159, 28",
+      "label": "An example, not an answer key:",
+      "icon": "info",
+      "html": "This demonstration was prepared with AI assistance. The client, the people and the network traffic are all invented. Your engagements use different clients and different evidence, so read it for how a packet is organized and supported. Text or screenshots copied from it are not your work."
+    },
+    {
+      "type": "button_row",
+      "label": "Download",
+      "labelColor": "#2E75B6",
+      "buttons": [
+        {
+          "label": "Sample Engagement Packet (.docx)",
+          "href": "https://jfnewsom.github.io/is3513-assets/samples/IS3513_Sample_Engagement_Packet.docx",
+          "color": "#2E75B6"
+        },
+        {
+          "label": "Capture File (.pcap)",
+          "href": "https://jfnewsom.github.io/is3513-assets/pcaps/MG-store07-2026-11-04.pcap",
+          "color": "#184D3A"
+        }
+      ]
+    },
+    {
+      "type": "named_section",
+      "color": "#00D26A",
+      "label": "Walk It Yourself",
+      "paragraphs": [
+        "There are no separate lab instructions for this one. The Runbook inside the packet is the instruction set: if a runbook is written well, someone else can recreate the work from it. Start with a Kali VM and the capture file, then follow the entries in order.",
+        "Confirm you have the same capture before you start:",
+        "<code>sha256sum MG-store07-2026-11-04.pcap</code>",
+        "<code>506dc7977b6626c96db58f31d2455517ebe544f2adc655ce14682e642e4151cc</code>"
+      ]
+    },
+    {
+      "type": "footer",
+      "html": "Read the Runbook like you are the next analyst on the job."
+    }
+  ]
+}
