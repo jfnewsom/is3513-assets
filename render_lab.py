@@ -541,7 +541,7 @@ def render_image_block(block):
         hint = f' &rarr; save as <code>{h(planned)}</code>' if planned else ""
         banner = ('      <div class="nx-figure-ph-banner">'
                   '<span class="material-icons" aria-hidden="true">warning</span>'
-                  f'PLACEHOLDER &mdash; build the screencap and replace before publishing{hint}</div>\n')
+                  f'PLACEHOLDER. Build the screencap and replace before publishing{hint}</div>\n')
     figcap = f'      <figcaption class="nx-figcaption">{caption}</figcaption>\n' if caption else ""
     return (f'    <figure class="{cls}">\n'
             f'{banner}'

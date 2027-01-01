@@ -12,7 +12,7 @@
   },
   "intro": {
     "title": "How to Use This Worksheet",
-    "body": "This worksheet covers everything you need for the Module 5 Exam&mdash;plus additional Security+ concepts that will serve you well beyond this course. If you work through this honestly, you&rsquo;ll be prepared. If you skip it, you&rsquo;re gambling. Your call."
+    "body": "This worksheet covers everything you need for the Module 5 Exam, plus additional Security+ concepts that will serve you well beyond this course. If you work through this honestly, you&rsquo;ll be prepared. If you skip it, you&rsquo;re gambling. Your call."
   },
   "sections": [
     {
@@ -29,14 +29,14 @@
         {
           "type": "bullet_list",
           "items": [
-            "Risk &mdash; possibility of suffering harm or loss",
-            "Threat &mdash; potential cause of unwanted incident",
-            "Vulnerability &mdash; weakness that can be exploited",
-            "Asset &mdash; anything of value to organization",
-            "Impact &mdash; actual damage when threat exploits vulnerability",
-            "Likelihood &mdash; probability threat will exploit vulnerability",
-            "Attack vector &mdash; path attacker uses to reach target",
-            "Threat vector &mdash; method threat uses to gain access"
+            "Risk: possibility of suffering harm or loss",
+            "Threat: potential cause of unwanted incident",
+            "Vulnerability: weakness that can be exploited",
+            "Asset: anything of value to organization",
+            "Impact: actual damage when threat exploits vulnerability",
+            "Likelihood: probability threat will exploit vulnerability",
+            "Attack vector: path attacker uses to reach target",
+            "Threat vector: method threat uses to gain access"
           ]
         },
         {
@@ -55,7 +55,7 @@
         {
           "type": "bullet_list",
           "items": [
-            "Risk cannot be completely eliminated &mdash; it&rsquo;s absolute",
+            "Risk cannot be completely eliminated: it&rsquo;s absolute",
             "Not every risk needs to be mitigated",
             "Risk management must balance cost vs. benefit",
             "Qualitative and quantitative approaches both have value"
@@ -88,12 +88,12 @@
         {
           "type": "bullet_list",
           "items": [
-            "TCO (Total Cost of Ownership) &mdash; all costs over asset lifetime",
-            "ROI (Return on Investment) &mdash; benefit vs. cost ratio",
-            "MTBF (Mean Time Between Failures) &mdash; average time before failure",
-            "MTTR (Mean Time to Repair) &mdash; average time to restore",
-            "RTO (Recovery Time Objective) &mdash; maximum acceptable downtime",
-            "RPO (Recovery Point Objective) &mdash; maximum acceptable data loss"
+            "TCO (Total Cost of Ownership): all costs over asset lifetime",
+            "ROI (Return on Investment): benefit vs. cost ratio",
+            "MTBF (Mean Time Between Failures): average time before failure",
+            "MTTR (Mean Time to Repair): average time to restore",
+            "RTO (Recovery Time Objective): maximum acceptable downtime",
+            "RPO (Recovery Point Objective): maximum acceptable data loss"
           ]
         },
         {
@@ -119,8 +119,8 @@
           "items": [
             "Uses professional judgment and experience",
             "Categorizes risks as High/Medium/Low",
-            "Risk matrix &mdash; plots likelihood vs. impact",
-            "5&times;5 matrix &mdash; more granular than 3&times;3",
+            "Risk matrix: plots likelihood vs. impact",
+            "5&times;5 matrix: more granular than 3&times;3",
             "Faster than quantitative, less precise",
             "Subjective but valuable for prioritization"
           ]
@@ -132,12 +132,12 @@
         {
           "type": "bullet_list",
           "items": [
-            "Risk register &mdash; documented list of identified risks",
-            "Risk owner &mdash; person accountable for managing specific risk",
-            "Risk appetite &mdash; level of risk organization willing to accept",
-            "Risk tolerance &mdash; acceptable deviation from risk appetite",
-            "Residual risk &mdash; risk remaining after controls implemented",
-            "Inherent risk &mdash; risk before any controls"
+            "Risk register: documented list of identified risks",
+            "Risk owner: person accountable for managing specific risk",
+            "Risk appetite: level of risk organization willing to accept",
+            "Risk tolerance: acceptable deviation from risk appetite",
+            "Residual risk: risk remaining after controls implemented",
+            "Inherent risk: risk before any controls"
           ]
         }
       ],
@@ -153,10 +153,10 @@
         {
           "type": "bullet_list",
           "items": [
-            "Mitigate/Reduce &mdash; implement controls to reduce likelihood or impact",
-            "Transfer &mdash; shift risk to third party (insurance, outsourcing)",
-            "Accept &mdash; acknowledge risk and continue without action",
-            "Avoid &mdash; eliminate risk by discontinuing activity"
+            "Mitigate/Reduce: implement controls to reduce likelihood or impact",
+            "Transfer: shift risk to third party (insurance, outsourcing)",
+            "Accept: acknowledge risk and continue without action",
+            "Avoid: eliminate risk by discontinuing activity"
           ]
         },
         {
@@ -170,11 +170,11 @@
             "Accept when control costs exceed risk impact",
             "Transfer when risk is outside core competency",
             "Avoid when risk is unacceptable and no reasonable control exists",
-            "Cyber insurance &mdash; example of risk transfer"
+            "Cyber insurance: example of risk transfer"
           ]
         }
       ],
-      "subtitle": "Mitigate, transfer, accept, avoid — and when each applies"
+      "subtitle": "Mitigate, transfer, accept, avoid, and when each applies"
     },
     {
       "title": "Vulnerability Management",
@@ -186,11 +186,11 @@
         {
           "type": "bullet_list",
           "items": [
-            "CVE (Common Vulnerabilities and Exposures) &mdash; standardized IDs",
-            "NVD (National Vulnerability Database) &mdash; NIST-maintained database",
-            "Exploit-DB &mdash; public exploit database",
-            "Vendor advisories &mdash; Microsoft, Cisco, etc.",
-            "Bug bounty programs &mdash; crowdsourced vulnerability discovery"
+            "CVE (Common Vulnerabilities and Exposures): standardized IDs",
+            "NVD (National Vulnerability Database): NIST-maintained database",
+            "Exploit-DB: public exploit database",
+            "Vendor advisories: Microsoft, Cisco, etc.",
+            "Bug bounty programs: crowdsourced vulnerability discovery"
           ]
         },
         {
@@ -212,12 +212,12 @@
         {
           "type": "bullet_list",
           "items": [
-            "Credentialed scan &mdash; authenticates to target, more thorough",
-            "Non-credentialed scan &mdash; external perspective only",
-            "Active scanning &mdash; sends probes to target",
-            "Passive scanning &mdash; observes traffic without probing",
-            "False positive &mdash; reported vulnerability that doesn&rsquo;t exist",
-            "False negative &mdash; missed actual vulnerability"
+            "Credentialed scan: authenticates to target, more thorough",
+            "Non-credentialed scan: external perspective only",
+            "Active scanning: sends probes to target",
+            "Passive scanning: observes traffic without probing",
+            "False positive: reported vulnerability that doesn&rsquo;t exist",
+            "False negative: missed actual vulnerability"
           ]
         }
       ],
@@ -233,11 +233,11 @@
         {
           "type": "bullet_list",
           "items": [
-            "Firewall &mdash; implicit deny, rule-based filtering",
-            "Next-gen firewall (NGFW) &mdash; application awareness, IPS, deep inspection",
-            "WAF (Web Application Firewall) &mdash; protects web apps",
-            "UTM (Unified Threat Management) &mdash; multiple security functions",
-            "NAC (Network Access Control) &mdash; verifies device compliance"
+            "Firewall: implicit deny, rule-based filtering",
+            "Next-gen firewall (NGFW): application awareness, IPS, deep inspection",
+            "WAF (Web Application Firewall): protects web apps",
+            "UTM (Unified Threat Management): multiple security functions",
+            "NAC (Network Access Control): verifies device compliance"
           ]
         },
         {
@@ -247,12 +247,12 @@
         {
           "type": "bullet_list",
           "items": [
-            "DLP (Data Loss Prevention) &mdash; prevents unauthorized data transfer",
-            "Encryption at rest &mdash; stored data encrypted",
-            "Encryption in transit &mdash; data encrypted during transmission",
-            "Data classification &mdash; categorizing data by sensitivity",
-            "Data masking &mdash; obscuring sensitive data",
-            "Tokenization &mdash; replacing sensitive data with tokens"
+            "DLP (Data Loss Prevention): prevents unauthorized data transfer",
+            "Encryption at rest: stored data encrypted",
+            "Encryption in transit: data encrypted during transmission",
+            "Data classification: categorizing data by sensitivity",
+            "Data masking: obscuring sensitive data",
+            "Tokenization: replacing sensitive data with tokens"
           ]
         },
         {
@@ -262,11 +262,11 @@
         {
           "type": "bullet_list",
           "items": [
-            "Hypervisor &mdash; Type 1 (bare metal) vs. Type 2 (hosted)",
-            "VM escape &mdash; breaking out of VM to host",
-            "VM sprawl &mdash; uncontrolled VM proliferation",
-            "Snapshot &mdash; point-in-time VM state",
-            "Resource isolation &mdash; preventing VMs from affecting each other"
+            "Hypervisor: Type 1 (bare metal) vs. Type 2 (hosted)",
+            "VM escape: breaking out of VM to host",
+            "VM sprawl: uncontrolled VM proliferation",
+            "Snapshot: point-in-time VM state",
+            "Resource isolation: preventing VMs from affecting each other"
           ]
         },
         {
@@ -276,17 +276,17 @@
         {
           "type": "bullet_list",
           "items": [
-            "ARP poisoning &mdash; falsifying ARP responses",
-            "MAC flooding &mdash; overwhelming switch CAM table",
-            "VLAN hopping &mdash; gaining access to other VLANs",
-            "DNS poisoning &mdash; corrupting DNS cache"
+            "ARP poisoning: falsifying ARP responses",
+            "MAC flooding: overwhelming switch CAM table",
+            "VLAN hopping: gaining access to other VLANs",
+            "DNS poisoning: corrupting DNS cache"
           ]
         }
       ],
       "subtitle": "Network devices, data protection, and virtualization defenses"
     },
     {
-      "title": "Lab Knowledge &mdash; Vulnerability Scanning",
+      "title": "Lab Knowledge: Vulnerability Scanning",
       "content": [
         {
           "type": "section_intro",
@@ -348,7 +348,7 @@
       "subtitle": "Nmap NSE, scan output, and finding what matters"
     },
     {
-      "title": "Lab Knowledge &mdash; Risk Assessment",
+      "title": "Lab Knowledge: Risk Assessment",
       "content": [
         {
           "type": "subheading",
@@ -446,6 +446,6 @@
     }
   ],
   "closing": {
-    "body": "<strong>That&rsquo;s everything.</strong> If you worked through this worksheet honestly&mdash;defining terms,\n        answering questions, recording your lab results&mdash;you&rsquo;re prepared for the Module 5 Exam\n        and you&rsquo;ve built a foundation for Security+. If you skimmed it or skipped it, that&rsquo;s your\n        choice. The exam will reveal which group you&rsquo;re in."
+    "body": "<strong>That&rsquo;s everything.</strong> If you worked through this worksheet honestly (defining terms,\n        answering questions, recording your lab results) you&rsquo;re prepared for the Module 5 Exam\n        and you&rsquo;ve built a foundation for Security+. If you skimmed it or skipped it, that&rsquo;s your\n        choice. The exam will reveal which group you&rsquo;re in."
   }
 }

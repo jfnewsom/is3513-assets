@@ -8,14 +8,14 @@
   "partial": true,
   "partialNote": "This is a <strong>partial chapter</strong> assignment. Read only the sections listed below. Networking hardware and physical media sections are covered in Module 3 and are not revisited here.",
   "readSections": [
-    "Devices &#8212; Servers and Device Security, Common Concerns only",
+    "Devices: Servers and Device Security, Common Concerns only",
     "Virtualization (full section: Hypervisor, Application Cells/Containers, VM Sprawl Avoidance, VM Escape Protection, Snapshots, Patch Compatibility, Host Availability/Elasticity, Security Control Testing, Sandboxing)",
-    "Security Devices &#8212; Firewalls, Intrusion Detection Systems, Network Access Control, Network Monitoring/Diagnostic only"
+    "Security Devices: Firewalls, Intrusion Detection Systems, Network Access Control, Network Monitoring/Diagnostic only"
   ],
   "skipSections": [
-    "Devices &#8212; Workstations, Mobile Devices, Network-Attached Storage, Removable Storage",
+    "Devices: Workstations, Mobile Devices, Network-Attached Storage, Removable Storage",
     "Networking (Network Interface Cards, Hubs, Bridges, Switches, Port Security, Routers)",
-    "Security Devices &#8212; VPN Concentrator, Wireless Devices, Modems, Telephony, Load Balancers, Proxies, Web Security Gateways, Internet Content Filters, Data Loss Prevention, Unified Threat Management",
+    "Security Devices: VPN Concentrator, Wireless Devices, Modems, Telephony, Load Balancers, Proxies, Web Security Gateways, Internet Content Filters, Data Loss Prevention, Unified Threat Management",
     "Security Device/Technology Placement (Sensors, Collectors, TAPs and Port Mirror, Correlation Engines, Filters, SSL Accelerators, DDoS Mitigator, Aggregation Switches)",
     "Tunneling/VPN",
     "Storage Area Networks",
@@ -24,6 +24,6 @@
     "Security Concerns for Transmission Media",
     "Physical Security Concerns"
   ],
-  "focusAreas": "Pay special attention to <strong>Application Cells/Containers</strong> and <strong>VM Escape Protection</strong> &#8212; you will be scanning Docker containers in Lab 5.1, and these sections explain exactly what you are looking at. The Security Devices subsections give you the conceptual vocabulary for interpreting what your scanner finds.",
+  "focusAreas": "Pay special attention to <strong>Application Cells/Containers</strong> and <strong>VM Escape Protection</strong>: you will be scanning Docker containers in Lab 5.1, and these sections explain exactly what you are looking at. The Security Devices subsections give you the conceptual vocabulary for interpreting what your scanner finds.",
   "secplus": "Domain 3.3 (Secure Infrastructure), Domain 5.2 (Risk Management)"
 }

@@ -144,6 +144,12 @@ NUM_END = r"(?![\d.])"   # don't let -5 match inside -50 or -2.5
 
 DENYLIST = [
     {
+        "id": "EM-DASH",
+        "severity": "error",
+        "why": "no em-dashes in course copy. Rewrite with a period, colon, comma, semicolon or parentheses.",
+        "patterns": [r"\u2014"],
+    },
+    {
         "id": "REF-RATE",
         "severity": "error",
         "why": "retired Spring 2026 reference rate. Canonical: −5 per missing reference.",

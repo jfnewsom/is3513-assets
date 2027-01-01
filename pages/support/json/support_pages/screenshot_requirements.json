@@ -101,7 +101,7 @@
       "paragraphs": [
         "Name your VM <strong>&lt;your abc123&gt;</strong> and give Kali the same hostname. Your abc123 is the ID you use to log into Canvas (for example, <strong>aaa000</strong>), not your Banner ID number. It then shows in your terminal prompt (<code>kali&#12927;aaa000</code>) and in the VM window&#8217;s title bar.",
         "When the prompt can&#8217;t show it (inside a container&#8217;s SSH session, a browser window, a GUI tool), capture the entire Kali VM window so your abc123 is visible in its title bar.",
-        "Without your VM name, there&#8217;s no way to verify <em>you</em> ran the commands. Screenshots without identification could be copied from anywhere &#8212; and occasionally are."
+        "Without your VM name, there&#8217;s no way to verify <em>you</em> ran the commands. Screenshots without identification could be copied from anywhere, and occasionally are."
       ]
     },
     {
@@ -120,9 +120,9 @@
         "All screenshots follow this naming pattern: <code style=\"background:#1a1f2e;padding:3px 8px;border-radius:4px;font-family:'Roboto Mono',monospace;font-size:13px;color:#4169E1;\">##-description.png</code>"
       ],
       "items": [
-        "<code style=\"background:#1a1f2e;padding:2px 8px;border-radius:4px;font-family:'Roboto Mono',monospace;font-size:13px;color:#4169E1;\">01-hypervisor-recommendation.png</code> &#8212; First screenshot, the AI&#8217;s hypervisor recommendation",
-        "<code style=\"background:#1a1f2e;padding:2px 8px;border-radius:4px;font-family:'Roboto Mono',monospace;font-size:13px;color:#4169E1;\">08-nmap-version.png</code> &#8212; Eighth screenshot, nmap output",
-        "<code style=\"background:#1a1f2e;padding:2px 8px;border-radius:4px;font-family:'Roboto Mono',monospace;font-size:13px;color:#4169E1;\">15-wireshark-tcp-stream.png</code> &#8212; Fifteenth screenshot, Wireshark analysis"
+        "<code style=\"background:#1a1f2e;padding:2px 8px;border-radius:4px;font-family:'Roboto Mono',monospace;font-size:13px;color:#4169E1;\">01-hypervisor-recommendation.png</code>: First screenshot, the AI&#8217;s hypervisor recommendation",
+        "<code style=\"background:#1a1f2e;padding:2px 8px;border-radius:4px;font-family:'Roboto Mono',monospace;font-size:13px;color:#4169E1;\">08-nmap-version.png</code>: Eighth screenshot, nmap output",
+        "<code style=\"background:#1a1f2e;padding:2px 8px;border-radius:4px;font-family:'Roboto Mono',monospace;font-size:13px;color:#4169E1;\">15-wireshark-tcp-stream.png</code>: Fifteenth screenshot, Wireshark analysis"
       ],
       "tip": "Two-digit numbers keep files sorted correctly (01, 02&#8230; not 1, 2, 10, 11). This matters when you&#8217;re compiling 20+ screenshots into a report."
     },
@@ -164,7 +164,7 @@
       "color": "#00D26A",
       "colorRgb": "0, 210, 106",
       "label": "Pro Tip:",
-      "html": "<strong>Screenshot as you go.</strong> Don&#8217;t try to recreate screenshots after the fact. Take them in real-time as you work. Missing a screenshot means redoing the work &#8212; or taking the deduction.",
+      "html": "<strong>Screenshot as you go.</strong> Don&#8217;t try to recreate screenshots after the fact. Take them in real-time as you work. Missing a screenshot means redoing the work or taking the deduction.",
       "icon": "lightbulb"
     },
     {

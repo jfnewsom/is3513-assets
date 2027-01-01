@@ -17,7 +17,7 @@
     "alt": "Gulf Coast Healthcare Partners logo",
     "cssClass": "nx-logo-glow"
   },
-  "overview": "Module 3 takes you onto the wire. You'll learn network addressing, capture and analyze packets with Wireshark, and then connect to a real Azure-hosted patient portal to perform a live network analysis &#8212; the same kind of work an OCR auditor would expect to see documented.",
+  "overview": "Module 3 takes you onto the wire. You'll learn network addressing, capture and analyze packets with Wireshark, and then connect to a real Azure-hosted patient portal to perform a live network analysis, the same kind of work an OCR auditor would expect to see documented.",
   "units_breakdown": [
     {
       "unitLabel": "LAB 3.1",
@@ -46,20 +46,20 @@
   ],
   "clientContext": {
     "label": "Client Context: Gulf Coast Healthcare Partners",
-    "body": "Gulf Coast moved their patient portal to Azure (hosted by LoneStar DevOps) after the ransomware incident 18 months ago. With an OCR audit approaching, Jennifer Walsh (CISO) wants independent validation of the network traffic patterns to and from the portal. Thomas Kowalski (VP Infrastructure) made the call to move to cloud &#8212; he wants to see it was the right one."
+    "body": "Gulf Coast moved their patient portal to Azure (hosted by LoneStar DevOps) after the ransomware incident 18 months ago. With an OCR audit approaching, Jennifer Walsh (CISO) wants independent validation of the network traffic patterns to and from the portal. Thomas Kowalski (VP Infrastructure) made the call to move to cloud. He wants to see it was the right one."
   },
   "stakeholders": [
     {
       "name": "Jennifer Walsh",
       "title": "CISO, Gulf Coast Healthcare",
       "portrait": "headshots/jennifer-walsh.png",
-      "concern": "The OCR auditors will ask about our cloud traffic. I need evidence that we know what&#8217;s flowing to Azure &#8212; not assumptions, evidence."
+      "concern": "The OCR auditors will ask about our cloud traffic. I need evidence that we know what&#8217;s flowing to Azure, not assumptions, evidence."
     },
     {
       "name": "Thomas Kowalski",
       "title": "VP Infrastructure, Gulf Coast Healthcare",
       "portrait": "headshots/thomas-kowalski.png",
-      "concern": "After the ransomware, I moved everything I could to cloud. Tell me it was the right call &#8212; and tell me what I should be watching."
+      "concern": "After the ransomware, I moved everything I could to cloud. Tell me it was the right call. And tell me what I should be watching."
     }
   ],
   "skills": {

@@ -45,14 +45,14 @@
     },
     {
       "type": "intro",
-      "html": "If you’re here to <strong style=\"color:#ffffff;\">learn</strong>, AI is one of the most powerful tools you’ll ever have. Used right, it’s a force-multiplier — it’ll accelerate your understanding, sharpen your writing, and help you produce work you couldn’t produce alone. You will leave this course better at security work AND better at working with AI. Both, at the same time.<br><br>If you’re here just for <strong style=\"color:#ffffff;\">a grade</strong>, AI can technically do most of this course for you. The catch is that we both know how that ends. You’ll get the grade. You won’t have the skills. And when a recruiter asks you to walk through a vulnerability scan you “completed” in IS3513, or to run an Nmap command in a live technical interview, you’ll be staring at a terminal you’ve never actually used. That’s the moment that decides whether you get a security career or not — and AI can’t be in the room with you."
+      "html": "If you’re here to <strong style=\"color:#ffffff;\">learn</strong>, AI is one of the most powerful tools you’ll ever have. Used right, it’s a force-multiplier; it’ll accelerate your understanding, sharpen your writing, and help you produce work you couldn’t produce alone. You will leave this course better at security work AND better at working with AI. Both, at the same time.<br><br>If you’re here just for <strong style=\"color:#ffffff;\">a grade</strong>, AI can technically do most of this course for you. The catch is that we both know how that ends. You’ll get the grade. You won’t have the skills. And when a recruiter asks you to walk through a vulnerability scan you “completed” in IS3513, or to run an Nmap command in a live technical interview, you’ll be staring at a terminal you’ve never actually used. That’s the moment that decides whether you get a security career or not, and AI can’t be in the room with you."
     },
     {
       "type": "callout_bar",
       "color": "#00D26A",
       "colorRgb": "0, 210, 106",
       "label": "The Question That Decides Everything:",
-      "html": " Before you submit any work, ask yourself one question: <em style=\"color:#ffffff;\">“Will I be able to do this work at my first job — without asking AI for help?”</em><br><br><strong style=\"color:#00D26A;\">If the answer is yes</strong>, you’ve used AI the right way. You learned something, validated it against your own knowledge, and produced work you can defend.<br><br><strong style=\"color:#E63946;\">If the answer is no</strong>, you probably won’t get that first job — and if you do, you won’t keep it. Interviews are how the industry filters out people who can’t do the work. AI can write you a great résumé. It can’t make you good at the live technical screen.",
+      "html": " Before you submit any work, ask yourself one question: <em style=\"color:#ffffff;\">“Will I be able to do this work at my first job without asking AI for help?”</em><br><br><strong style=\"color:#00D26A;\">If the answer is yes</strong>, you’ve used AI the right way. You learned something, validated it against your own knowledge, and produced work you can defend.<br><br><strong style=\"color:#E63946;\">If the answer is no</strong>, you probably won’t get that first job, and if you do, you won’t keep it. Interviews are how the industry filters out people who can’t do the work. AI can write you a great résumé. It can’t make you good at the live technical screen.",
       "icon": "help_outline"
     },
     {
@@ -60,10 +60,10 @@
       "color": "#00BCD4",
       "label": "Why Employers Care",
       "paragraphs": [
-        "<strong style=\"color:#ffffff;\">Before you even get to the job, you have to get through the interview.</strong> Security interviews include live technical screens — code-along tests, capture-the-flag exercises, hands-on lab challenges. Recruiters specifically design these to filter out candidates who can talk about security but can’t do it. You can’t bring ChatGPT to a Zoom interview where the panel is watching your screen.",
-        "When you walk into your first cybersecurity job, your manager isn’t going to grade your work on a curve. They’re going to hand you a real problem with real stakes — a client’s network, a production system, an incident in progress — and expect you to know what to do. <strong style=\"color:#ffffff;\">They’ll assume you actually learned what your transcript says you learned.</strong>",
+        "<strong style=\"color:#ffffff;\">Before you even get to the job, you have to get through the interview.</strong> Security interviews include live technical screens: code-along tests, capture-the-flag exercises, hands-on lab challenges. Recruiters specifically design these to filter out candidates who can talk about security but can’t do it. You can’t bring ChatGPT to a Zoom interview where the panel is watching your screen.",
+        "When you walk into your first cybersecurity job, your manager isn’t going to grade your work on a curve. They’re going to hand you a real problem with real stakes (a client’s network, a production system, an incident in progress) and expect you to know what to do. <strong style=\"color:#ffffff;\">They’ll assume you actually learned what your transcript says you learned.</strong>",
         "In security work, your findings have to be <strong style=\"color:#ffffff;\">defensible and reproducible</strong>. If you tell a client they have a critical vulnerability, you need to prove it with evidence from tools you actually ran. AI-generated fabrications create false positives that waste client money, false negatives that miss real threats, and either one will damage your professional reputation fast.",
-        "The skills this course builds — running tools, interpreting output, documenting methodology, writing for clients — are exactly what employers and certifications test. AI accelerates the learning; it doesn’t replace it."
+        "The skills this course builds (running tools, interpreting output, documenting methodology, writing for clients) are exactly what employers and certifications test. AI accelerates the learning; it doesn’t replace it."
       ]
     },
     {
@@ -143,7 +143,7 @@
           "items": [
             "“Write an executive summary for my Nmap scan” <em>(the writing is your work product)</em>",
             "“Generate a vulnerability assessment report” <em>(the analysis is what you’re being assessed on)</em>",
-            "“What would Wireshark show if I captured DNS traffic?” <em>(the answer is “go capture it and find out” — predicting tool output is how you avoid building the skill)</em>"
+            "“What would Wireshark show if I captured DNS traffic?” <em>(the answer is “go capture it and find out”; predicting tool output is how you avoid building the skill)</em>"
           ]
         }
       }
@@ -153,7 +153,7 @@
       "color": "#4169E1",
       "colorRgb": "65, 105, 225",
       "label": "Tutor, Not Ghostwriter:",
-      "html": " Think of AI like a tutor — someone who explains, demonstrates, and helps you think clearly. Not a ghostwriter who hands you finished work to put your name on.<br><br><strong style=\"color:#ffffff;\">Tutors make you smarter. Ghostwriters make you fragile.</strong>",
+      "html": " Think of AI like a tutor: someone who explains, demonstrates, and helps you think clearly. Not a ghostwriter who hands you finished work to put your name on.<br><br><strong style=\"color:#ffffff;\">Tutors make you smarter. Ghostwriters make you fragile.</strong>",
       "icon": "school"
     },
     {
@@ -161,7 +161,7 @@
       "color": "#7B68EE",
       "label": "AI in Engagement Packets",
       "paragraphs": [
-        "Every Engagement Packet ends with one reflection question: <strong style=\"color:#ffffff;\">where AI helped you, and how you validated what it told you</strong>. This isn’t a confession box — it’s how you build a record of working methodology over the term. Strong answers describe specific moments of help and the verification step that followed (e.g., “I asked Claude to explain ARP poisoning; I confirmed the explanation against the textbook chapter and the Ettercap documentation before writing my section.”).",
+        "Every Engagement Packet ends with one reflection question: <strong style=\"color:#ffffff;\">where AI helped you, and how you validated what it told you</strong>. This isn’t a confession box. It’s how you build a record of working methodology over the term. Strong answers describe specific moments of help and the verification step that followed (e.g., “I asked Claude to explain ARP poisoning; I confirmed the explanation against the textbook chapter and the Ettercap documentation before writing my section.”).",
         "By Module 5, you should have a clear sense of where AI helps you and where it stops being useful. That’s the methodology employers want to see."
       ]
     },
@@ -169,7 +169,7 @@
       "type": "callout_bar",
       "color": "#7B68EE",
       "label": "The Bottom Line:",
-      "html": " The goal of this course is to make you a security professional with a working AI methodology — <strong style=\"color:#ffffff;\">both at the same time</strong>.<br><br>If you can defend the work as yours, AI helped you. If you can’t, it replaced you.",
+      "html": " The goal of this course is to make you a security professional with a working AI methodology, <strong style=\"color:#ffffff;\">both at the same time</strong>.<br><br>If you can defend the work as yours, AI helped you. If you can’t, it replaced you.",
       "icon": "summarize"
     },
     {

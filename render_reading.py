@@ -106,7 +106,7 @@ def render(data):
             body = hero + read_body + ("\n\n" + focus_body if focus_body.strip() else "")
             tabs = [{"id": "reading", "name": "Reading",
                      "header": nx_tabbed.header_row("chapter", ch, h(title), accent), "body": body}]
-            return nx_tabbed.page(f"Chapter {ch} Reading &#8212; {h(title)}", f"Chapter {ch} Reading: {h(title)}",
+            return nx_tabbed.page(f"Chapter {ch} Reading: {h(title)}", f"Chapter {ch} Reading: {h(title)}",
                                   tabs, accent, aria="Reading", doc_dir_css=CSS_PATH, body_class="nx-single")
         tabs = [{"id": "reading", "name": "Reading", "name": "Reading",
                  "header": nx_tabbed.header_row("chapter", ch, h(title), accent), "body": read_body}]
@@ -114,7 +114,7 @@ def render(data):
             tabs.append({"id": "focus", "name": "Focus",
                          "header": nx_tabbed.header_row("chapter", ch, f"{h(title)}: Focus", accent),
                          "body": focus_body})
-        return nx_tabbed.page(f"Chapter {ch} Reading &#8212; {h(title)}", f"Chapter {ch} Reading: {h(title)}",
+        return nx_tabbed.page(f"Chapter {ch} Reading: {h(title)}", f"Chapter {ch} Reading: {h(title)}",
                               tabs, accent, aria="Reading sections", doc_dir_css=CSS_PATH)
 
     # ── Full page ─────────────────────────────────────────────────
@@ -123,7 +123,7 @@ def render(data):
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Chapter {ch} Reading &#8212; {h(title)}</title>
+  <title>Chapter {ch} Reading: {h(title)}</title>
   <link rel="icon" type="image/png" href="https://jfnewsom.github.io/is3513-assets/favicon.png">
   <link rel="stylesheet" href="{CSS_PATH}">
   <link rel="stylesheet" href="https://fonts.googleapis.com/icon?family=Material+Icons">

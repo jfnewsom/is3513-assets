@@ -352,7 +352,7 @@ def render(data):
     groups = [(n, b) for n, b in groups if b.strip()]
     groups[-1] = (groups[-1][0], groups[-1][1] + "\n\n" + parts[12])
     tabs = [{"id": n.lower(), "name": n, "body": b,
-             "header": nx_tabbed.header_row(course_code, title.replace("&amp; Security", "<br>&amp; Security") if k == 0 else "SP27", term.replace(" &mdash; ", "<br>", 1) if k == 0 else f"{title}: {n}", accent)}
+             "header": nx_tabbed.header_row(course_code, title.replace("&amp; Security", "<br>&amp; Security") if k == 0 else "SP27", term.replace(" &middot; ", "<br>", 1) if k == 0 else f"{title}: {n}", accent)}
             for k, (n, b) in enumerate(groups)]
     return nx_tabbed.page(f"{course_code} - Information Assurance and Security", f"{course_code} {title}",
                           tabs, accent, aria="Home sections", doc_dir_css=CSS_PATH)

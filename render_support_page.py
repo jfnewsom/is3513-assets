@@ -159,7 +159,7 @@ def render_two_column(sec):
             rows = "".join(
                 f'          <div class="nx-two-col__item">'
                 f'<span class="nx-two-col__item-title">{i["title"]}</span>'
-                f'<span class="nx-two-col__item-desc"> — {i["desc"]}</span>'
+                f'<span class="nx-two-col__item-desc">: {i["desc"]}</span>'
                 f'</div>\n'
                 for i in items
             )
@@ -529,7 +529,7 @@ def render_client_card(sec):
       {
         "type": "client_card",
         "color": "#FF9F1C",
-        "label": "Brazos Financial Group — Modules 1 & 4",
+        "label": "Brazos Financial Group: Modules 1 & 4",
         "logo": {
           "src": "branding/brazos-financial-dark.svg",
           "alt": "Brazos Financial Group logo",
@@ -616,7 +616,7 @@ def render_mentor_card(sec):
       {
         "type": "mentor_card",
         "color": "#4169E1",
-        "label": "Marcus Chen — Founder & Principal Consultant",
+        "label": "Marcus Chen: Founder & Principal Consultant",
         "portrait": {
           "src": "headshots/marcus-chen.png",
           "alt": "Marcus Chen portrait"

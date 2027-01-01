@@ -165,7 +165,7 @@
 
   function flashError(button) {
     var original = button.textContent;
-    button.textContent = 'Copy failed — select and Ctrl+C';
+    button.textContent = 'Copy failed. Select and Ctrl+C';
     setTimeout(function () { button.textContent = original; }, 2400);
   }
 

@@ -85,7 +85,7 @@ def render(data):
 
     # Chapters list
     chapters_html = "\n".join(
-        f'          <div class="nx-exam-chapter"><strong>{c["number"]}</strong> &#8212; {c["title"]}</div>'
+        f'          <div class="nx-exam-chapter"><strong>{c["number"]}</strong>: {c["title"]}</div>'
         for c in data["chapters"]
     )
 

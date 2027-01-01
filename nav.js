@@ -349,19 +349,19 @@
     <div class="nav-item">
       <div class="nav-trigger">Modules <span class="nav-caret">&#9660;</span></div>
       <div class="nav-dropdown">
-        <div class="drop-sub">Module 1 &mdash; Reconnaissance</div>
+        <div class="drop-sub">Module 1: Reconnaissance</div>
         ${link('Overview',        S + '/Module_1.html',                   'dd-purple')}
         ${link('Study Worksheet', S + '/module-1-study-worksheet.html',   'dd-purple')}
-        <div class="drop-sub">Module 2 &mdash; Cryptography &amp; Auth</div>
+        <div class="drop-sub">Module 2: Cryptography &amp; Auth</div>
         ${link('Overview',        S + '/Module_2.html',                   'dd-purple')}
         ${link('Study Worksheet', S + '/module-2-study-worksheet.html',   'dd-purple')}
-        <div class="drop-sub">Module 3 &mdash; Networks &amp; Cloud</div>
+        <div class="drop-sub">Module 3: Networks &amp; Cloud</div>
         ${link('Overview',        S + '/Module_3.html',                   'dd-purple')}
         ${link('Study Worksheet', S + '/module-3-study-worksheet.html',   'dd-purple')}
-        <div class="drop-sub">Module 4 &mdash; Threats &amp; Attacks</div>
+        <div class="drop-sub">Module 4: Threats &amp; Attacks</div>
         ${link('Overview',        S + '/Module_4.html',                   'dd-purple')}
         ${link('Study Worksheet', S + '/module-4-study-worksheet.html',   'dd-purple')}
-        <div class="drop-sub">Module 5 &mdash; Risk &amp; Infrastructure</div>
+        <div class="drop-sub">Module 5: Risk &amp; Infrastructure</div>
         ${link('Overview',        S + '/Module_5.html',                   'dd-purple')}
         ${link('Study Worksheet', S + '/module-5-study-worksheet.html',   'dd-purple')}
       </div>
@@ -372,25 +372,25 @@
     <div class="nav-item">
       <div class="nav-trigger">Labs <span class="nav-caret">&#9660;</span></div>
       <div class="nav-dropdown">
-        <div class="drop-sub">Module 1 &mdash; Reconnaissance</div>
-        ${link('Lab 1.1 &mdash; Kali Environment Setup',        L + '/Lab1_1_Kali_Environment_Setup.html',                    'dd-cyan')}
-        ${link('Lab 1.2 &mdash; Reconnaissance Tools',          L + '/Lab1_2_Reconnaissance_Tool_Exploration.html',            'dd-cyan')}
-        ${link('EP 1 &mdash; Brazos Engagement',                L + '/Lab1_3_Brazos_Financial_Reconnaissance_Engagement.html', 'dd-cyan')}
-        <div class="drop-sub">Module 2 &mdash; Cryptography &amp; Auth</div>
-        ${link('Lab 2.1 &mdash; Cryptographic Foundations',     L + '/Lab2_1_Cryptographic_Foundations.html',                  'dd-cyan')}
-        ${link('Lab 2.2 &mdash; Authentication Systems',        L + '/Lab2_2_Authentication_Systems.html',                     'dd-cyan')}
-        ${link('EP 2 &mdash; Gulf Coast Engagement',            L + '/Lab2_3_Gulf_Coast_Certificate_Remediation.html',         'dd-cyan')}
-        <div class="drop-sub">Module 3 &mdash; Networks &amp; Cloud</div>
-        ${link('Lab 3.1 &mdash; Network Addressing',            L + '/Lab3_1_Network_Addressing_Fundamentals.html',            'dd-cyan')}
-        ${link('Lab 3.2 &mdash; Protocol Analysis',             L + '/Lab3_2_Protocol_Analysis_Tools.html',                    'dd-cyan')}
-        ${link('EP 3 &mdash; Network Analysis Engagement',      L + '/Lab3_3_Network_Analysis_Engagement.html',                'dd-cyan')}
-        <div class="drop-sub">Module 4 &mdash; Threats &amp; Attacks</div>
-        ${link('Lab 4.1 &mdash; Windows Password Cracking',     L + '/Lab4_1_Windows_Password_Cracking.html',                  'dd-cyan')}
-        ${link('Lab 4.2 &mdash; Linux Password Cracking',       L + '/Lab4_2_Linux_Password_Cracking.html',                    'dd-cyan')}
-        ${link('EP 4 &mdash; Password Security Assessment',     L + '/Lab4_3_Password_Security_Assessment.html',               'dd-cyan')}
-        <div class="drop-sub">Module 5 &mdash; Risk &amp; Infrastructure</div>
-        ${link('Lab 5.1 &mdash; Vulnerability Assessment &amp; Risk Analysis', L + '/Lab5_1_Vulnerability_Assessment_Risk_Analysis.html',    'dd-cyan')}
-        ${link('EP 5 &mdash; LoneStar Engagement',                           L + '/Lab5_2_Risk_Vulnerability_Assessment_Report.html',      'dd-cyan')}
+        <div class="drop-sub">Module 1: Reconnaissance</div>
+        ${link('Lab 1.1: Kali Environment Setup',        L + '/Lab1_1_Kali_Environment_Setup.html',                    'dd-cyan')}
+        ${link('Lab 1.2: Reconnaissance Tools',          L + '/Lab1_2_Reconnaissance_Tool_Exploration.html',            'dd-cyan')}
+        ${link('EP 1: Brazos Engagement',                L + '/Lab1_3_Brazos_Financial_Reconnaissance_Engagement.html', 'dd-cyan')}
+        <div class="drop-sub">Module 2: Cryptography &amp; Auth</div>
+        ${link('Lab 2.1: Cryptographic Foundations',     L + '/Lab2_1_Cryptographic_Foundations.html',                  'dd-cyan')}
+        ${link('Lab 2.2: Authentication Systems',        L + '/Lab2_2_Authentication_Systems.html',                     'dd-cyan')}
+        ${link('EP 2: Gulf Coast Engagement',            L + '/Lab2_3_Gulf_Coast_Certificate_Remediation.html',         'dd-cyan')}
+        <div class="drop-sub">Module 3: Networks &amp; Cloud</div>
+        ${link('Lab 3.1: Network Addressing',            L + '/Lab3_1_Network_Addressing_Fundamentals.html',            'dd-cyan')}
+        ${link('Lab 3.2: Protocol Analysis',             L + '/Lab3_2_Protocol_Analysis_Tools.html',                    'dd-cyan')}
+        ${link('EP 3: Network Analysis Engagement',      L + '/Lab3_3_Network_Analysis_Engagement.html',                'dd-cyan')}
+        <div class="drop-sub">Module 4: Threats &amp; Attacks</div>
+        ${link('Lab 4.1: Windows Password Cracking',     L + '/Lab4_1_Windows_Password_Cracking.html',                  'dd-cyan')}
+        ${link('Lab 4.2: Linux Password Cracking',       L + '/Lab4_2_Linux_Password_Cracking.html',                    'dd-cyan')}
+        ${link('EP 4: Password Security Assessment',     L + '/Lab4_3_Password_Security_Assessment.html',               'dd-cyan')}
+        <div class="drop-sub">Module 5: Risk &amp; Infrastructure</div>
+        ${link('Lab 5.1: Vulnerability Assessment &amp; Risk Analysis', L + '/Lab5_1_Vulnerability_Assessment_Risk_Analysis.html',    'dd-cyan')}
+        ${link('EP 5: LoneStar Engagement',                           L + '/Lab5_2_Risk_Vulnerability_Assessment_Report.html',      'dd-cyan')}
       </div>
     </div>` : '';
 
@@ -399,22 +399,22 @@
     <div class="nav-item">
       <div class="nav-trigger">Reading <span class="nav-caret">&#9660;</span></div>
       <div class="nav-dropdown">
-        <div class="drop-sub">Module 1 &mdash; Ch. 1&ndash;2</div>
-        ${link('Chapter 1 &mdash; Intro &amp; Security Trends',         R + '/CH01-Reading.html', 'dd-yellow')}
-        ${link('Chapter 2 &mdash; General Security Concepts',           R + '/CH02-Reading.html', 'dd-yellow')}
-        <div class="drop-sub">Module 2 &mdash; Ch. 6 &amp; 11</div>
-        ${link('Chapter 6 &mdash; Applied Cryptography',                R + '/CH06-Reading.html', 'dd-yellow')}
-        ${link('Chapter 11 &mdash; Authentication &amp; Remote Access', R + '/CH11-Reading.html', 'dd-yellow')}
-        <div class="drop-sub">Module 3 &mdash; Ch. 9, 13 &amp; 18</div>
-        ${link('Chapter 9 &mdash; Network Fundamentals',                R + '/CH09-Reading.html', 'dd-yellow')}
-        ${link('Chapter 13 &mdash; IDS &amp; Network Security',         R + '/CH13-Reading.html', 'dd-yellow')}
-        ${link('Chapter 18 &mdash; Cloud Computing',                    R + '/CH18-Reading.html', 'dd-yellow')}
-        <div class="drop-sub">Module 4 &mdash; Ch. 15 &amp; 16</div>
-        ${link('Chapter 15 &mdash; Types of Attacks',                   R + '/CH15-Reading.html', 'dd-yellow')}
-        ${link('Chapter 16 &mdash; Security Tools &amp; Techniques',    R + '/CH16-Reading.html', 'dd-yellow')}
-        <div class="drop-sub">Module 5 &mdash; Ch. 10 &amp; 20</div>
-        ${link('Chapter 10 &mdash; Infrastructure Security',            R + '/CH10-Reading.html', 'dd-yellow')}
-        ${link('Chapter 20 &mdash; Risk Management',                    R + '/CH20-Reading.html', 'dd-yellow')}
+        <div class="drop-sub">Module 1: Ch. 1&ndash;2</div>
+        ${link('Chapter 1: Intro &amp; Security Trends',         R + '/CH01-Reading.html', 'dd-yellow')}
+        ${link('Chapter 2: General Security Concepts',           R + '/CH02-Reading.html', 'dd-yellow')}
+        <div class="drop-sub">Module 2: Ch. 6 &amp; 11</div>
+        ${link('Chapter 6: Applied Cryptography',                R + '/CH06-Reading.html', 'dd-yellow')}
+        ${link('Chapter 11: Authentication &amp; Remote Access', R + '/CH11-Reading.html', 'dd-yellow')}
+        <div class="drop-sub">Module 3: Ch. 9, 13 &amp; 18</div>
+        ${link('Chapter 9: Network Fundamentals',                R + '/CH09-Reading.html', 'dd-yellow')}
+        ${link('Chapter 13: IDS &amp; Network Security',         R + '/CH13-Reading.html', 'dd-yellow')}
+        ${link('Chapter 18: Cloud Computing',                    R + '/CH18-Reading.html', 'dd-yellow')}
+        <div class="drop-sub">Module 4: Ch. 15 &amp; 16</div>
+        ${link('Chapter 15: Types of Attacks',                   R + '/CH15-Reading.html', 'dd-yellow')}
+        ${link('Chapter 16: Security Tools &amp; Techniques',    R + '/CH16-Reading.html', 'dd-yellow')}
+        <div class="drop-sub">Module 5: Ch. 10 &amp; 20</div>
+        ${link('Chapter 10: Infrastructure Security',            R + '/CH10-Reading.html', 'dd-yellow')}
+        ${link('Chapter 20: Risk Management',                    R + '/CH20-Reading.html', 'dd-yellow')}
       </div>
     </div>`;
 
@@ -563,7 +563,7 @@
       ', 6th Edition &middot; Conklin &amp; White &middot; McGraw-Hill &middot; ISBN 978-1-260-47431-2</span>' +
       '</div>' +
       '<div class="site-footer__copyright">' +
-      '&copy; 2026 The University of Texas at San Antonio. Developed by John Newsom' +
+      '&copy; ' + new Date().getFullYear() + ' The University of Texas at San Antonio. Developed by John Newsom' +
       ' for IS3513: Information Assurance and Security. All rights reserved.' +
       '</div>';
     document.body.appendChild(footer);

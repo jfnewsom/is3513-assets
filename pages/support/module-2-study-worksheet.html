@@ -41,7 +41,7 @@
         <div class="nx-callout-icon"><span class="material-icons">school</span></div>
         <div class="nx-callout-body">
           <div class="nx-callout-title">How to Use This Worksheet</div>
-          <p>This worksheet covers everything you need for the Module 2 Exam&mdash;plus additional Security+ concepts that will serve you well beyond this course. If you work through this honestly, you&rsquo;ll be prepared. If you skip it, you&rsquo;re gambling. Your call.</p>
+          <p>This worksheet covers everything you need for the Module 2 Exam, plus additional Security+ concepts that will serve you well beyond this course. If you work through this honestly, you&rsquo;ll be prepared. If you skip it, you&rsquo;re gambling. Your call.</p>
           <p>Print and fill it in by hand, or use the buttons below to copy the worksheet into Word, Google Docs, or any text editor and type your answers there.</p>
           <div class="nx-worksheet-copy-bar">
             <button type="button" class="nx-worksheet-copy-btn" data-ws-copy="rich">Copy as Rich Text</button>
@@ -72,55 +72,55 @@
       <h3>Core Cryptographic Goals</h3>
 
       <ul>
-        <li>Confidentiality &mdash; keeping data secret</li>
-        <li>Integrity &mdash; ensuring data hasn&rsquo;t been altered</li>
-        <li>Authentication &mdash; verifying identity</li>
-        <li>Non-repudiation &mdash; proof of origin that cannot be denied</li>
+        <li>Confidentiality: keeping data secret</li>
+        <li>Integrity: ensuring data hasn&rsquo;t been altered</li>
+        <li>Authentication: verifying identity</li>
+        <li>Non-repudiation: proof of origin that cannot be denied</li>
       </ul>
 
       <h3>Data States</h3>
 
       <ul>
-        <li>Data at rest &mdash; stored on disk, database, backup</li>
-        <li>Data in transit &mdash; moving across network</li>
-        <li>Data in use &mdash; currently being processed by CPU</li>
+        <li>Data at rest: stored on disk, database, backup</li>
+        <li>Data in transit: moving across network</li>
+        <li>Data in use: currently being processed by CPU</li>
       </ul>
 
       <h3>Encryption Types</h3>
 
       <ul>
-        <li>Symmetric encryption &mdash; same key encrypts and decrypts</li>
-        <li>Asymmetric encryption &mdash; public key encrypts, private key decrypts (or vice versa for signing)</li>
-        <li>Stream cipher &mdash; encrypts one bit/byte at a time</li>
-        <li>Block cipher &mdash; encrypts fixed-size blocks</li>
+        <li>Symmetric encryption: same key encrypts and decrypts</li>
+        <li>Asymmetric encryption: public key encrypts, private key decrypts (or vice versa for signing)</li>
+        <li>Stream cipher: encrypts one bit/byte at a time</li>
+        <li>Block cipher: encrypts fixed-size blocks</li>
       </ul>
 
       <h3>Symmetric Algorithms</h3>
 
       <ul>
-        <li>AES (Advanced Encryption Standard) &mdash; current NIST standard, 128/192/256-bit keys</li>
-        <li>DES (Data Encryption Standard) &mdash; obsolete, 56-bit key</li>
-        <li>3DES (Triple DES) &mdash; legacy, applies DES three times</li>
-        <li>Blowfish / Twofish &mdash; alternative symmetric ciphers</li>
-        <li>RC4 &mdash; stream cipher, considered weak</li>
+        <li>AES (Advanced Encryption Standard): current NIST standard, 128/192/256-bit keys</li>
+        <li>DES (Data Encryption Standard): obsolete, 56-bit key</li>
+        <li>3DES (Triple DES): legacy, applies DES three times</li>
+        <li>Blowfish / Twofish: alternative symmetric ciphers</li>
+        <li>RC4: stream cipher, considered weak</li>
       </ul>
 
       <h3>Asymmetric Algorithms</h3>
 
       <ul>
-        <li>RSA &mdash; most common, used for encryption and digital signatures</li>
-        <li>Diffie-Hellman &mdash; key exchange only, not encryption</li>
-        <li>ECC (Elliptic Curve Cryptography) &mdash; smaller keys, equivalent security</li>
-        <li>DSA (Digital Signature Algorithm) &mdash; signatures only</li>
-        <li>Ed25519 &mdash; modern elliptic curve for SSH keys</li>
+        <li>RSA: most common, used for encryption and digital signatures</li>
+        <li>Diffie-Hellman: key exchange only, not encryption</li>
+        <li>ECC (Elliptic Curve Cryptography): smaller keys, equivalent security</li>
+        <li>DSA (Digital Signature Algorithm): signatures only</li>
+        <li>Ed25519: modern elliptic curve for SSH keys</li>
       </ul>
 
       <h3>Cipher Modes</h3>
 
       <ul>
-        <li>CBC (Cipher Block Chaining) &mdash; each block XORed with previous</li>
-        <li>GCM (Galois/Counter Mode) &mdash; provides authentication + encryption</li>
-        <li>ECB (Electronic Codebook) &mdash; insecure, patterns visible</li>
+        <li>CBC (Cipher Block Chaining): each block XORed with previous</li>
+        <li>GCM (Galois/Counter Mode): provides authentication + encryption</li>
+        <li>ECB (Electronic Codebook): insecure, patterns visible</li>
       </ul>
 
     </div>
@@ -143,40 +143,40 @@
       <h3>Hash Function Properties</h3>
 
       <ul>
-        <li>One-way function &mdash; cannot reverse hash to get input</li>
-        <li>Deterministic &mdash; same input always produces same output</li>
-        <li>Collision resistance &mdash; two different inputs should not produce same hash</li>
-        <li>Avalanche effect &mdash; small input change causes drastically different output</li>
-        <li>Fixed output length &mdash; regardless of input size</li>
+        <li>One-way function: cannot reverse hash to get input</li>
+        <li>Deterministic: same input always produces same output</li>
+        <li>Collision resistance: two different inputs should not produce same hash</li>
+        <li>Avalanche effect: small input change causes drastically different output</li>
+        <li>Fixed output length: regardless of input size</li>
       </ul>
 
       <h3>Hash Algorithms</h3>
 
       <ul>
-        <li>MD5 &mdash; 128-bit (32 hex chars), broken, do NOT use for security</li>
-        <li>SHA-1 &mdash; 160-bit (40 hex chars), deprecated, vulnerable to collisions</li>
-        <li>SHA-256 &mdash; 256-bit (64 hex chars), current standard</li>
-        <li>SHA-512 &mdash; 512-bit (128 hex chars), stronger variant</li>
-        <li>SHA-3 &mdash; newest SHA family, different internal structure</li>
+        <li>MD5: 128-bit (32 hex chars), broken, do NOT use for security</li>
+        <li>SHA-1: 160-bit (40 hex chars), deprecated, vulnerable to collisions</li>
+        <li>SHA-256: 256-bit (64 hex chars), current standard</li>
+        <li>SHA-512: 512-bit (128 hex chars), stronger variant</li>
+        <li>SHA-3: newest SHA family, different internal structure</li>
       </ul>
 
       <h3>Password Hashing</h3>
 
       <ul>
-        <li>Salting &mdash; random data added before hashing to prevent rainbow tables</li>
-        <li>Key stretching &mdash; running hash algorithm many times to slow cracking</li>
-        <li>bcrypt &mdash; adaptive password hashing with built-in salt</li>
-        <li>PBKDF2 &mdash; key derivation function with configurable iterations</li>
-        <li>Argon2 &mdash; modern password hashing, memory-hard</li>
+        <li>Salting: random data added before hashing to prevent rainbow tables</li>
+        <li>Key stretching: running hash algorithm many times to slow cracking</li>
+        <li>bcrypt: adaptive password hashing with built-in salt</li>
+        <li>PBKDF2: key derivation function with configurable iterations</li>
+        <li>Argon2: modern password hashing, memory-hard</li>
       </ul>
 
       <h3>Attacks on Hashing</h3>
 
       <ul>
-        <li>Rainbow table attack &mdash; precomputed hash lookup table</li>
-        <li>Birthday attack &mdash; exploits collision probability mathematics</li>
-        <li>Dictionary attack &mdash; trying common passwords</li>
-        <li>Brute force &mdash; trying all possible combinations</li>
+        <li>Rainbow table attack: precomputed hash lookup table</li>
+        <li>Birthday attack: exploits collision probability mathematics</li>
+        <li>Dictionary attack: trying common passwords</li>
+        <li>Brute force: trying all possible combinations</li>
       </ul>
 
     </div>
@@ -208,21 +208,21 @@
       <h3>Public Key Infrastructure (PKI)</h3>
 
       <ul>
-        <li>Certificate Authority (CA) &mdash; trusted third party that issues certificates</li>
-        <li>Digital certificate &mdash; binds public key to identity</li>
-        <li>Certificate chain &mdash; hierarchy from root CA to end certificate</li>
-        <li>Certificate revocation &mdash; invalidating compromised certificates</li>
-        <li>CRL (Certificate Revocation List) &mdash; list of revoked certificates</li>
-        <li>OCSP (Online Certificate Status Protocol) &mdash; real-time revocation checking</li>
+        <li>Certificate Authority (CA): trusted third party that issues certificates</li>
+        <li>Digital certificate: binds public key to identity</li>
+        <li>Certificate chain: hierarchy from root CA to end certificate</li>
+        <li>Certificate revocation: invalidating compromised certificates</li>
+        <li>CRL (Certificate Revocation List): list of revoked certificates</li>
+        <li>OCSP (Online Certificate Status Protocol): real-time revocation checking</li>
       </ul>
 
       <h3>Certificate Types</h3>
 
       <ul>
-        <li>Self-signed certificate &mdash; signed by own private key, not trusted by browsers</li>
-        <li>CA-signed certificate &mdash; signed by trusted CA, browser-trusted</li>
-        <li>Wildcard certificate &mdash; covers all subdomains (*.example.com)</li>
-        <li>SAN certificate &mdash; Subject Alternative Name, multiple domains</li>
+        <li>Self-signed certificate: signed by own private key, not trusted by browsers</li>
+        <li>CA-signed certificate: signed by trusted CA, browser-trusted</li>
+        <li>Wildcard certificate: covers all subdomains (*.example.com)</li>
+        <li>SAN certificate: Subject Alternative Name, multiple domains</li>
       </ul>
 
     </div>
@@ -245,11 +245,11 @@
       <h3>Authentication Factors</h3>
 
       <ul>
-        <li>Something you know &mdash; password, PIN, security questions</li>
-        <li>Something you have &mdash; smart card, token, phone (SMS/app)</li>
-        <li>Something you are &mdash; fingerprint, facial recognition, iris scan</li>
-        <li>Somewhere you are &mdash; geolocation, IP-based</li>
-        <li>Something you do &mdash; typing patterns, gait analysis</li>
+        <li>Something you know: password, PIN, security questions</li>
+        <li>Something you have: smart card, token, phone (SMS/app)</li>
+        <li>Something you are: fingerprint, facial recognition, iris scan</li>
+        <li>Somewhere you are: geolocation, IP-based</li>
+        <li>Something you do: typing patterns, gait analysis</li>
       </ul>
 
       <h3>Multi-Factor Authentication (MFA)</h3>
@@ -258,52 +258,52 @@
         <li>Combines two or more different factor types</li>
         <li>Password + SMS code = 2FA (but SMS is weak)</li>
         <li>Password + authenticator app = stronger 2FA</li>
-        <li>TOTP (Time-based One-Time Password) &mdash; changes every 30 seconds</li>
-        <li>HOTP (HMAC-based One-Time Password) &mdash; counter-based</li>
+        <li>TOTP (Time-based One-Time Password): changes every 30 seconds</li>
+        <li>HOTP (HMAC-based One-Time Password): counter-based</li>
       </ul>
 
       <h3>Authentication Protocols</h3>
 
       <ul>
-        <li>PAP (Password Authentication Protocol) &mdash; cleartext, insecure</li>
-        <li>CHAP (Challenge-Handshake Authentication Protocol) &mdash; challenge-response, more secure</li>
-        <li>EAP (Extensible Authentication Protocol) &mdash; framework for various methods</li>
-        <li>Kerberos &mdash; ticket-based, uses KDC (Key Distribution Center)</li>
+        <li>PAP (Password Authentication Protocol): cleartext, insecure</li>
+        <li>CHAP (Challenge-Handshake Authentication Protocol): challenge-response, more secure</li>
+        <li>EAP (Extensible Authentication Protocol): framework for various methods</li>
+        <li>Kerberos: ticket-based, uses KDC (Key Distribution Center)</li>
       </ul>
 
       <h3>AAA Framework</h3>
 
       <ul>
-        <li>Authentication &mdash; proving who you are</li>
-        <li>Authorization &mdash; what you&rsquo;re allowed to do</li>
-        <li>Accounting &mdash; logging what you did</li>
+        <li>Authentication: proving who you are</li>
+        <li>Authorization: what you&rsquo;re allowed to do</li>
+        <li>Accounting: logging what you did</li>
       </ul>
 
       <h3>AAA Protocols</h3>
 
       <ul>
-        <li>RADIUS &mdash; UDP, encrypts only password, common for network access</li>
-        <li>TACACS+ &mdash; TCP, encrypts entire payload, Cisco-developed</li>
-        <li>802.1X &mdash; port-based network access control using EAP</li>
+        <li>RADIUS: UDP, encrypts only password, common for network access</li>
+        <li>TACACS+: TCP, encrypts entire payload, Cisco-developed</li>
+        <li>802.1X: port-based network access control using EAP</li>
       </ul>
 
       <h3>Access Control Models</h3>
 
       <ul>
-        <li>DAC (Discretionary Access Control) &mdash; owner controls access</li>
-        <li>MAC (Mandatory Access Control) &mdash; system-enforced labels</li>
-        <li>RBAC (Role-Based Access Control) &mdash; permissions based on job role</li>
-        <li>ABAC (Attribute-Based Access Control) &mdash; policies based on attributes</li>
+        <li>DAC (Discretionary Access Control): owner controls access</li>
+        <li>MAC (Mandatory Access Control): system-enforced labels</li>
+        <li>RBAC (Role-Based Access Control): permissions based on job role</li>
+        <li>ABAC (Attribute-Based Access Control): policies based on attributes</li>
       </ul>
 
       <h3>Single Sign-On (SSO)</h3>
 
       <ul>
         <li>Authenticate once, access multiple applications</li>
-        <li>SAML &mdash; XML-based, enterprise SSO</li>
-        <li>OAuth &mdash; authorization framework (not authentication)</li>
-        <li>OpenID Connect &mdash; authentication layer on top of OAuth</li>
-        <li>Federation &mdash; trust between different organizations</li>
+        <li>SAML: XML-based, enterprise SSO</li>
+        <li>OAuth: authorization framework (not authentication)</li>
+        <li>OpenID Connect: authentication layer on top of OAuth</li>
+        <li>Federation: trust between different organizations</li>
       </ul>
 
     </div>
@@ -326,7 +326,7 @@
       <h3>SSH (Secure Shell)</h3>
 
       <ul>
-        <li>Encrypted remote access &mdash; replaces Telnet</li>
+        <li>Encrypted remote access: replaces Telnet</li>
         <li>Port 22 by default</li>
         <li>Supports password and key-based authentication</li>
         <li>Key-based auth stronger than passwords</li>
@@ -335,21 +335,21 @@
       <h3>TLS/SSL</h3>
 
       <ul>
-        <li>TLS (Transport Layer Security) &mdash; current standard, replaced SSL</li>
-        <li>SSL (Secure Sockets Layer) &mdash; deprecated, do not use</li>
-        <li>HTTPS &mdash; HTTP over TLS (port 443)</li>
-        <li>Cipher suite &mdash; combination of key exchange, encryption, and hash algorithms</li>
-        <li>Perfect Forward Secrecy &mdash; compromised key doesn&rsquo;t expose past sessions</li>
+        <li>TLS (Transport Layer Security): current standard, replaced SSL</li>
+        <li>SSL (Secure Sockets Layer): deprecated, do not use</li>
+        <li>HTTPS: HTTP over TLS (port 443)</li>
+        <li>Cipher suite: combination of key exchange, encryption, and hash algorithms</li>
+        <li>Perfect Forward Secrecy: compromised key doesn&rsquo;t expose past sessions</li>
       </ul>
 
       <h3>Other Secure Protocols</h3>
 
       <ul>
-        <li>SFTP &mdash; SSH File Transfer Protocol</li>
-        <li>FTPS &mdash; FTP over TLS</li>
-        <li>LDAPS &mdash; LDAP over TLS</li>
-        <li>DNSSEC &mdash; DNS Security Extensions</li>
-        <li>S/MIME &mdash; secure email</li>
+        <li>SFTP: SSH File Transfer Protocol</li>
+        <li>FTPS: FTP over TLS</li>
+        <li>LDAPS: LDAP over TLS</li>
+        <li>DNSSEC: DNS Security Extensions</li>
+        <li>S/MIME: secure email</li>
       </ul>
 
     </div>
@@ -455,13 +455,13 @@
     <div class="nx-card nx-worksheet-card" style="--accent: #00BCD4;">
 
       <ul>
-        <li>Man-in-the-Middle (MITM) &mdash; attacker intercepts and possibly modifies communication</li>
-        <li>Replay attack &mdash; capturing and retransmitting valid data</li>
-        <li>Downgrade attack &mdash; forcing use of weaker encryption</li>
-        <li>Side-channel attack &mdash; exploiting implementation (timing, power analysis)</li>
-        <li>Known plaintext attack &mdash; attacker has plaintext and ciphertext pairs</li>
-        <li>Chosen plaintext attack &mdash; attacker can encrypt arbitrary plaintexts</li>
-        <li>Pass-the-hash &mdash; using stolen hash without cracking it</li>
+        <li>Man-in-the-Middle (MITM): attacker intercepts and possibly modifies communication</li>
+        <li>Replay attack: capturing and retransmitting valid data</li>
+        <li>Downgrade attack: forcing use of weaker encryption</li>
+        <li>Side-channel attack: exploiting implementation (timing, power analysis)</li>
+        <li>Known plaintext attack: attacker has plaintext and ciphertext pairs</li>
+        <li>Chosen plaintext attack: attacker can encrypt arbitrary plaintexts</li>
+        <li>Pass-the-hash: using stolen hash without cracking it</li>
       </ul>
 
     </div>
@@ -516,7 +516,7 @@
       <div class="nx-worksheet-concept-q"><strong>2.</strong> How does a digital signature provide non-repudiation?</div>
       <div class="nx-worksheet-concept-q"><strong>3.</strong> Why is salting essential for password storage? What attack does it prevent?</div>
       <div class="nx-worksheet-concept-q"><strong>4.</strong> What is the avalanche effect and why is it important for hash functions?</div>
-      <div class="nx-worksheet-concept-q"><strong>5.</strong> Compare RADIUS and TACACS+ &mdash; what&rsquo;s the key difference?</div>
+      <div class="nx-worksheet-concept-q"><strong>5.</strong> Compare RADIUS and TACACS+: what&rsquo;s the key difference?</div>
       <div class="nx-worksheet-concept-q"><strong>6.</strong> Why is MD5 considered insecure but still widely used for file integrity checks?</div>
       <div class="nx-worksheet-concept-q"><strong>7.</strong> Explain why SSH key-based authentication is more secure than password authentication.</div>
       <div class="nx-worksheet-concept-q"><strong>8.</strong> What are the three authentication factors? Give an example of each.</div>
@@ -527,8 +527,8 @@
   </div>
 </div>
 <div class="nx-section">
-    <div class="nx-page-footer" style="--accent: #7B68EE;"><strong>That&rsquo;s everything.</strong> If you worked through this worksheet honestly&mdash;defining terms,
-        answering questions, recording your lab results&mdash;you&rsquo;re prepared for the Module 2 Exam
+    <div class="nx-page-footer" style="--accent: #7B68EE;"><strong>That&rsquo;s everything.</strong> If you worked through this worksheet honestly (defining terms,
+        answering questions, recording your lab results) you&rsquo;re prepared for the Module 2 Exam
         and you&rsquo;ve built a foundation for Security+. If you skimmed it or skipped it, that&rsquo;s your
         choice. The exam will reveal which group you&rsquo;re in.</div>
 </div>

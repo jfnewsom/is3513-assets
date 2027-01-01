@@ -264,7 +264,7 @@
           "number": 5,
           "description": "Combined -sV -sC scan showing services, versions, and NSE findings",
           "filename": "05-combined-scan.png",
-          "body": "Take Screenshot 05. Capture the top of the combined scan output (<code>sudo nmap -sV -sC -p- 172.17.0.2</code>): the open ports, version strings (for example Apache 2.4.x, MySQL 5.7.x, OpenSSH 7.6p1), and any CVE identifiers NSE flagged. One screenshot is enough &#8212; cap it to the most significant findings rather than scrolling for more. The full raw output goes in your Engagement Packet&#8217;s Appendix as scrubbed text, not as extra screenshots."
+          "body": "Take Screenshot 05. Capture the top of the combined scan output (<code>sudo nmap -sV -sC -p- 172.17.0.2</code>): the open ports, version strings (for example Apache 2.4.x, MySQL 5.7.x, OpenSSH 7.6p1), and any CVE identifiers NSE flagged. One screenshot is enough: cap it to the most significant findings rather than scrolling for more. The full raw output goes in your Engagement Packet&#8217;s Appendix as scrubbed text, not as extra screenshots."
         },
         {
           "type": "callout",
