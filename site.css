@@ -2976,7 +2976,7 @@ body:not(.nx-showall) .nx-tb-panel[hidden], body:not(.nx-showall) .nx-tb-cardpan
 .nx-ov-top { display: flow-root; }
 .nx-ov-top .nx-page-hero { float: right; width: 20%; margin: 0 0 14px 22px; padding: 0; }
 .nx-ov-top .nx-page-hero img { display: block; width: 100%; height: auto; max-height: none; border-radius: 8px; }
-.nx-watch { margin: 18px 0 8px; }
+.nx-watch { margin: 18px 0 8px; display: flex; flex-wrap: wrap; gap: 10px; }
 .nx-watch a.nx-watch__btn { font-size: 14px; padding: 13px 22px; border-width: 2px; }
 .nx-watch__btn .nx-rec-btn__icon { font-size: 24px; }
 @media (max-width: 700px) { .nx-ov-top .nx-page-hero { width: 34%; margin-left: 14px; } }

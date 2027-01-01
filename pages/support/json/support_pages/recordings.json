@@ -4,8 +4,82 @@
     "lastEdited": "2026-12-31",
     "schemaNotes": "Each module has overview_url, a chapters list (num, title, topics, url) and lab rows. Foundation and engagement rows use lab_walkthrough_url. Leave a url null for a placeholder."
   },
-  "homeIntro_html": "<p>Each module starts with its overview, then its chapter videos, lab walkthroughs and Engagement Packet. The same buttons appear on each module page.</p>",
+  "homeIntro_html": "<p>Course videos come first, then each module: its overview, chapter videos, lab walkthroughs and Engagement Packet. The module buttons also appear on each module page.</p>",
   "moduleIntro_html": "<p>Recordings for this module are posted here as they&rsquo;re produced.</p>",
+  "extras": [
+    {
+      "title": "Course Basics",
+      "themeColor": "#FF9F1C",
+      "rows": [
+        {
+          "label": "Welcome to IS3513",
+          "sub": "How the course works and what to do first",
+          "url": "https://utsa.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=5a5ca123-6fdf-40ca-9e49-b53101005757"
+        },
+        {
+          "label": "How to Get Help",
+          "sub": "Which channel to use, and in what order",
+          "url": "https://utsa.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=2eead0c1-952a-4043-b340-b53100fdc661"
+        },
+        {
+          "label": "Grading",
+          "sub": "How your work is evaluated",
+          "url": "https://utsa.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=3a286319-dc6b-46cb-91ac-b53100fdc511"
+        },
+        {
+          "label": "The GenAI Policy",
+          "sub": "Using AI well, and what to report",
+          "url": "https://utsa.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=00204ba6-4853-41b5-ac10-b53100fdc4d9"
+        }
+      ]
+    },
+    {
+      "title": "Documents and Evidence",
+      "themeColor": "#2E75B6",
+      "rows": [
+        {
+          "label": "Engagement Packet Guide, Part 1",
+          "sub": "The packet and template",
+          "url": "https://utsa.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=fa3b1ffe-794b-41c2-870a-b53100fdc180"
+        },
+        {
+          "label": "Engagement Packet Guide, Part 2",
+          "sub": "The internal packet",
+          "url": "https://utsa.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=507066d8-427f-4ede-ac1f-b53100fdc10f"
+        },
+        {
+          "label": "Engagement Packet Guide, Part 3",
+          "sub": "The client deliverable",
+          "url": "https://utsa.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=6a7942f1-76d3-4384-a825-b53100fdc148"
+        },
+        {
+          "label": "Microsoft Word Boot Camp",
+          "sub": "Styles, captions, citations, tables and fields",
+          "url": "https://utsa.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=db958932-9bc9-4ba5-8430-b53101006d8a"
+        },
+        {
+          "label": "Screenshot Requirements",
+          "sub": "Evidence standards",
+          "url": "https://utsa.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=281277ab-d73b-41a4-97f9-b531010040b8"
+        },
+        {
+          "label": "Citations and Sources",
+          "sub": "Which sources count and how to cite",
+          "url": "https://utsa.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=d215e505-5f19-498c-a4d9-b53100fdc0dc"
+        },
+        {
+          "label": "Scoring Your Findings",
+          "sub": "CVSS, risk matrix and priority",
+          "url": "https://utsa.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=9add2836-aecb-4633-b4ba-b53101002982"
+        },
+        {
+          "label": "Sample Engagement",
+          "sub": "See a finished packet",
+          "url": "https://utsa.hosted.panopto.com/Panopto/Pages/Viewer.aspx?id=de963ef6-329b-45aa-9056-b532012c7fa1"
+        }
+      ]
+    }
+  ],
   "modules": [
     {
       "num": 1,

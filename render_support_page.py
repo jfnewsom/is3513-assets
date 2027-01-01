@@ -83,7 +83,15 @@ def render_video_story(sec):
 
 
 def render_intro(sec):
-    return f'  <p class="nx-support-intro">{sec["html"]}</p>'
+    out = f'  <p class="nx-support-intro">{sec["html"]}</p>'
+    if sec.get("watch"):
+        btns = " ".join(
+            f'<a class="nx-rec-btn nx-rec-btn--active nx-watch__btn" href="{w["url"]}" target="_blank" rel="noopener">'
+            f'<span class="material-icons nx-rec-btn__icon" aria-hidden="true">play_circle</span>{w["label"]}'
+            f'<span class="nx-sr-only"> (opens in a new tab)</span></a>'
+            for w in sec["watch"])
+        out += f'\n  <p class="nx-watch">{btns}</p>'
+    return out
 
 
 def render_callout_bar(sec):

@@ -168,6 +168,22 @@ def _render_module_header(module):
     )
 
 
+def _render_extra_group(extra):
+    """Course-wide videos that belong to no module. Home page only."""
+    color = extra["themeColor"]
+    rows = "\n".join(
+        f'      <div class="nx-rec-row">\n'
+        f'        <div class="nx-rec-lab-label">{r["label"]}<span class="nx-rec-lab-label__sub">{r["sub"]}</span></div>\n'
+        f'        {_render_button(r.get("url"), "Watch")}\n'
+        f'      </div>' for r in extra["rows"])
+    return (
+        f'      <div class="nx-rec-mod-header" '
+        f'style="--mod-color: {color}; --mod-rgb: {_hex_to_rgb_triple(color)};">\n'
+        f'        <div class="nx-rec-mod-header__title">{extra["title"]}</div>\n'
+        f'      </div>\n'
+        f'      <div class="nx-rec-group" style="--row-color: {color};">\n{rows}\n      </div>')
+
+
 def render_module_recordings_block(module_num, accent="#FF9F1C", base_dir=None):
     """Render the Recordings section for a single Module_N.html page.
 
@@ -225,6 +241,8 @@ def render_home_recordings_block(base_dir=None):
     )
 
     blocks = []
+    for extra in data.get("extras", []):
+        blocks.append(_render_extra_group(extra))
     for module in modules:
         blocks.append(_render_module_header(module))
         blocks.append(_module_group(module))
