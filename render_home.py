@@ -280,6 +280,7 @@ def render(data):
         render_course_lead(data["narrativeIntro"]),
         render_video_story(data["videoStory"], art=data.get("heroImage")),
         render_video_story(data["epStory"]),
+        render_video_story(data["sampleStory"]) if data.get("sampleStory") else "",
         render_client_showcase(data["clientShowcase"]),
         f"""    <div class="nx-home-row">
 
@@ -344,13 +345,13 @@ def render(data):
 <script src="{ASSETS}/nav.js"></script>
 </body>
 </html>"""
-    groups = [("Overview", "\n\n".join(filter(None, parts[0:4]))),
-              ("Clients", "\n\n".join(filter(None, parts[4:5]))),
-              ("Course", "\n\n".join(filter(None, parts[5:8] + [parts[9]]))),
-              ("Modules", "\n\n".join(filter(None, [parts[8], parts[10]]))),
-              ("Recordings", "\n\n".join(filter(None, parts[11:12])))]
+    groups = [("Overview", "\n\n".join(filter(None, parts[0:5]))),
+              ("Clients", "\n\n".join(filter(None, parts[5:6]))),
+              ("Course", "\n\n".join(filter(None, parts[6:9] + [parts[10]]))),
+              ("Modules", "\n\n".join(filter(None, [parts[9], parts[11]]))),
+              ("Recordings", "\n\n".join(filter(None, parts[12:13])))]
     groups = [(n, b) for n, b in groups if b.strip()]
-    groups[-1] = (groups[-1][0], groups[-1][1] + "\n\n" + parts[12])
+    groups[-1] = (groups[-1][0], groups[-1][1] + "\n\n" + parts[13])
     tabs = [{"id": n.lower(), "name": n, "body": b,
              "header": nx_tabbed.header_row(course_code, title.replace("&amp; Security", "<br>&amp; Security") if k == 0 else "SP27", term.replace(" &middot; ", "<br>", 1) if k == 0 else f"{title}: {n}", accent)}
             for k, (n, b) in enumerate(groups)]
